@@ -936,8 +936,12 @@
     .progress-detail { font-size:var(--work-small); color:var(--text-muted); margin:.4rem 0 0; }
     .columns-axis { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; font-size:var(--work-small); color:var(--text-muted); }
     .columns-axis>span:nth-child(2) { border-top:1px solid var(--line-strong); }
-    :root[data-theme="black"] .columns-axis { color:#d4d4d4; }
-    :root[data-theme="black"] .columns-axis>span:nth-child(2) { border-top-color:#d4d4d4; }
+    :root[data-theme="dark"] .columns-axis, :root[data-theme="black"] .columns-axis { color:#A3A3A3; }
+    :root[data-theme="dark"] .columns-axis>span:nth-child(2), :root[data-theme="black"] .columns-axis>span:nth-child(2) { border-top-color:#A3A3A3; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) .columns-axis { color:#A3A3A3; }
+      :root:not([data-theme]) .columns-axis>span:nth-child(2) { border-top-color:#A3A3A3; }
+    }
     .columns { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:10px; }
     .column { min-height:130px; padding:10px 8px; border-radius:6px; border-top:3px solid var(--c); gap:8px; }
     .column-head { flex-direction:column; align-items:flex-start; gap:8px; }
@@ -2052,8 +2056,9 @@
         muted: "#bfd0d9",
         dim: "#a9bec9",
         line: "#6c8b9a",
-        axisLine: "#6c8b9a",
-        axisText: "#a9bec9",
+        axisLine: "#A3A3A3",
+        axisText: "#A3A3A3",
+        iconFrameColor: "#A3A3A3",
         labels: BASE_LABELS.map(l => l.color),
       },
       black: {
@@ -2062,8 +2067,9 @@
         muted: "#ccccd4",
         dim: "#b8b8c2",
         line: "#767682",
-        axisLine: "#d4d4d4",
-        axisText: "#d4d4d4",
+        axisLine: "#A3A3A3",
+        axisText: "#A3A3A3",
+        iconFrameColor: "#A3A3A3",
         labels: BASE_LABELS.map(l => l.color),
       },
       // "Cool mist": colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
@@ -2075,6 +2081,7 @@
         line: "#bccad2",
         axisLine: "#bccad2",
         axisText: "#52646e",
+        iconFrameColor: "#d4d4d4",
         labels: ["#6a5a2a", "#8a5a00", "#1f6670", "#a3452a", "#7b4a85"],
       },
     };
@@ -2147,7 +2154,7 @@
       if (state.iconFrame === true) {
         const f = iconFrameBounds(x,y,size);
         ctx.globalAlpha = 1;
-        ctx.fillStyle = "#d4d4d4";
+        ctx.fillStyle = (SLIDE_THEMES[state.theme] || SLIDE_THEMES.dark).iconFrameColor;
         ctx.fillRect(f.x,f.y,f.w,1);
         ctx.fillRect(f.x,f.y+f.h-1,f.w,1);
         ctx.fillRect(f.x,f.y+1,1,f.h-2);
@@ -2605,7 +2612,7 @@
         if (L.iconFrame) {
           const f = iconFrameBounds(x,y,size);
           const frameId = nextId++;
-          shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${frameId}" name="${escapeXML("Marc de " + name)}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(f.x+.5)}" y="${EMU(f.y+.5)}"/><a:ext cx="${EMU(f.w-1)}" cy="${EMU(f.h-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="D4D4D4"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
+          shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${frameId}" name="${escapeXML("Marc de " + name)}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(f.x+.5)}" y="${EMU(f.y+.5)}"/><a:ext cx="${EMU(f.w-1)}" cy="${EMU(f.h-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="${hex6(L.C.iconFrameColor)}"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
         }
       };
 
