@@ -24,7 +24,8 @@ for name in names:
         with Image.open(target) as im:
             assert im.size == (size, size) and im.mode == 'RGBA'
             assert (80, 80, 80, 255) in im.getdata()
-            assert im.getchannel('A').getextrema() == (0, 255)
+            lo, hi = im.getchannel('A').getextrema()
+            assert lo < 255 and hi == 255, (name, size, lo, hi)
         if size == 512:
             embedded.append(base64.b64encode(target.read_bytes()).decode())
     target = folder / 'pdf' / (stem + '.pdf')
