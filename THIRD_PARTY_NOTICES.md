@@ -12,7 +12,7 @@ Aquest projecte adapta i incrusta els recursos de tercers següents:
    - Termes d'ús: sistema d'etiquetes d'ús lliure i gratuït per declarar l'ús d'IA generativa.
    - Ús en aquest projecte: les cinc icones PNG incrustades a `index.html` i l'escala de participació entre humans i IA.
 
-3. **Tipografia Sansation (Light 300, Regular 400, Bold 700)**
-   - Autor: Bernd Montag
+3. **Tipografia Inter (font variable, pesos 100–900)**
+   - Autor: Rasmus Andersson
    - Llicència: [SIL Open Font License 1.1 (SIL OFL 1.1)](https://openfontlicense.org/)
-   - Ús en aquest projecte: fitxers TTF incrustats com a *data URL* dins de `index.html`.
+   - Ús en aquest projecte: fitxers WOFF2 (*latin* i *latin-ext*) incrustats com a *data URL* dins de `index.html`.
