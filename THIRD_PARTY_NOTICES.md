@@ -16,6 +16,6 @@
 
 - Autor: Rasmus Andersson.
 - Ús: fitxers WOFF2 de la tipografia variable Inter (latin i latin-ext) incrustats com a data URL.
-- Llicència: [SIL Open Font License 1.1](https://openfontlicense.org/), que permet la redistribució de la font sota les seves condicions. La font conserva la seva pròpia llicència.
+- Llicència: [SIL Open Font License 1.1](https://openfontlicense.org/), que permet la redistribució de la font sota les seves condicions. La font conserva la seva pròpia llicència. El text íntegre i l'avís de copyright originals s'inclouen a [licenses/Inter-OFL.txt](licenses/Inter-OFL.txt).
 
 Les aportacions pròpies de l'adaptació es regeixen per [LICENSE](LICENSE). La llicència no substitueix ni amplia els permisos de tercers.
