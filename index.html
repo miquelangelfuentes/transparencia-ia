@@ -937,7 +937,7 @@
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
           <span>Tot el que queda a «Sense etiquetar» s'ha creat sense IA generativa.
-            <small>Marca aquesta casella per afegir una línia «<span id="confirm-label-name">Sense IA</span>» (Creat sense IA) a la diapositiva.</small></span>
+            <small>Marca aquesta casella per afegir una línia «<span id="confirm-label-name">Sense IA</span>» (Creat sense IA generativa) a la diapositiva.</small></span>
         </label>
       </section>
     </main>
@@ -1014,11 +1014,11 @@
     };
 
     const BASE_LABELS = [
-      { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Creat sense IA", color: "#e3d6a4" },
-      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "Creat amb el suport de la IA", color: "#e5ac23" },
-      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "Cocreat amb IA", color: "#b5dcdc" },
-      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "Generat principalment per IA", color: "#f8a07b" },
-      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "Generat per IA amb una aportació humana mínima", color: "#cc9cc7" },
+      { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Creat sense IA generativa.", color: "#e3d6a4" },
+      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA t'ha ajudat, però el gruix de la feina l'has fet tu.", color: "#e5ac23" },
+      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "Ho heu anat construint conjuntament amb la IA, iteració rere iteració.", color: "#b5dcdc" },
+      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "Tu has guiat i seleccionat; la IA n'ha fet la major part.", color: "#f8a07b" },
+      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "Una sola instrucció i retocs mínims; ho ha fet la màquina.", color: "#cc9cc7" },
     ];
 
     // Seccions A–F. "subs" es mostra a l'ajuda emergent i s'inclou a la cerca; "syn" afegeix sinònims només de cerca.
@@ -1811,7 +1811,7 @@
           ctx.fillText(humanLabel.name, W / 2, midY + size / 2 + 40);
           setFont(400, 32);
           ctx.fillStyle = C.muted;
-          ctx.fillText(`${humanLabel.desc}.`, W / 2, midY + size / 2 + 92);
+          ctx.fillText(humanLabel.desc, W / 2, midY + size / 2 + 92);
         } else {
           setFont(400, 34);
           ctx.fillStyle = C.dim;
@@ -2110,7 +2110,7 @@
           });
           txBox({
             name: "Descripció Sense IA", x: L.M, y: L.midY + size / 2 + 92 - 30, w: L.contentW, h: 52, align: "ctr",
-            paragraphs: [{ text: `${L.humanLabel.desc}.`, size: 32, bold: false, color: L.C.muted }],
+            paragraphs: [{ text: L.humanLabel.desc, size: 32, bold: false, color: L.C.muted }],
           });
         } else {
           txBox({

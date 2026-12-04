@@ -18,15 +18,15 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 
 ## Escala d'etiquetes
 
-Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a la diapositiva (segons el registre triat), i l'*Etiqueta descriptiva* es mostra com a text explicatiu a la interfície. El nivell `0` s'aplica opcionalment al pas 3 per declarar que la resta de tasques sense etiquetar s'han fet sense IA.
+Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a la diapositiva (segons el registre triat), i la *Descripció* es mostra com a text explicatiu a la interfície. El nivell `0` s'aplica opcionalment al pas 3 per declarar que la resta de tasques sense etiquetar s'han fet sense IA.
 
-| Nivell | Versió informal | Versió formal | Etiqueta descriptiva |
+| Nivell | Versió informal | Versió formal | Descripció |
 | :---: | :--- | :--- | :--- |
-| 0 | De collita pròpia | Sense IA | Creat sense IA |
-| 1 | Un cop de mà | Amb suport de la IA | Creat amb el suport de la IA |
-| 2 | Colze a colze | Cocreació | Cocreat amb IA |
-| 3 | A collibè | Majoritàriament IA | Generat principalment per IA |
-| 4 | En safata | Gairebé íntegrament IA | Generat per IA amb una aportació humana mínima |
+| 0 | De collita pròpia | Sense IA | Creat sense IA generativa. |
+| 1 | Un cop de mà | Amb suport de la IA | La IA t'ha ajudat, però el gruix de la feina l'has fet tu. |
+| 2 | Colze a colze | Cocreació | Ho heu anat construint conjuntament amb la IA, iteració rere iteració. |
+| 3 | A collibè | Majoritàriament IA | Tu has guiat i seleccionat; la IA n'ha fet la major part. |
+| 4 | En safata | Gairebé íntegrament IA | Una sola instrucció i retocs mínims; ho ha fet la màquina. |
 
 ## Ús en local i allotjament web
 
