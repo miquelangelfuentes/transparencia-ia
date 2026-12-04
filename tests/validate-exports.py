@@ -48,6 +48,7 @@ for case in data['exports']:
                         ratios.append({'text':text,'ratio':round(contrast(color,bg),2)})
         assert alt and any('Prova VCER' in t for t in texts)
         assert any('Nota de prova' in t for t in texts)
+        assert 'menys mediació de la IA' in texts and 'més mediació de la IA' in texts, 'Missing mediation axis labels'
         assert all(x['ratio']>=4.5 for x in ratios), 'Text contrast below 4.5:1 on intended background'
         out.append({'file':case['pptx'],'status':'pass','slides':len(slides),'altText':alt,'titles':titles,'textRuns':len(texts),'contrastAgainstIntendedBackground':ratios,'below4_5':[x for x in ratios if x['ratio']<4.5]})
     except Exception as e:

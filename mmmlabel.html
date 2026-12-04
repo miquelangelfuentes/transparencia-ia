@@ -126,7 +126,9 @@
     .scale { padding-bottom:3.5rem; scroll-margin-top:1rem; }
     .scale-header { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem 2rem; flex-wrap:wrap; }
     .scale-header p { color:var(--text-muted); font-size:var(--small-size); }
-    .scale-axis { display:grid; grid-template-columns:auto minmax(24px,1fr) auto; align-items:center; gap:1rem; margin:1.4rem 0 1.7rem; font-size:var(--small-size); font-weight:650; color:var(--text-muted); }
+    .scale-axis { display:grid; grid-template-columns:minmax(0,auto) minmax(24px,1fr) minmax(0,auto); align-items:center; gap:1rem; margin:1.4rem 0 1.7rem; font-size:var(--small-size); font-weight:650; color:var(--text-muted); }
+    .scale-axis>span:first-child,.scale-axis>span:last-child { min-width:0; overflow-wrap:anywhere; }
+    .scale-axis>span:last-child { text-align:right; }
     .axis-line { height:1px; background:var(--line-strong); position:relative; }
     .axis-line::after { content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:1px solid var(--text-muted); border-right:1px solid var(--text-muted); transform:rotate(45deg); }
     :root[data-theme="black"] .scale-axis { color:#f4f4f5; }
@@ -275,7 +277,7 @@
         <h2 id="h-etiquetes">Les cinc etiquetes MMM</h2>
         <p>Denominació formal, informal i original en anglès.</p>
       </div>
-      <div class="scale-axis"><span>Menys IA</span><span class="axis-line" aria-hidden="true"></span><span>Més IA</span></div>
+      <div class="scale-axis"><span>menys mediació de la IA</span><span class="axis-line" aria-hidden="true"></span><span>més mediació de la IA</span></div>
       <ol class="labels-list" start="0" role="list">
         <li class="label-item" style="--c:var(--mmm-0)">
           <div class="label-symbol"><img alt="" data-icon="0" width="112" height="112"><span class="level" aria-hidden="true">0</span></div>

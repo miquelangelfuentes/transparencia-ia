@@ -944,7 +944,9 @@
     progress { width:100%; height:8px; accent-color:var(--accent); display:block; margin:.5rem 0; border:0; border-radius:4px; background:var(--line); overflow:hidden; }
     progress::-webkit-progress-bar { background:var(--line); } progress::-webkit-progress-value { background:var(--accent); } progress::-moz-progress-bar { background:var(--accent); }
     .progress-detail { font-size:var(--work-small); color:var(--text-muted); margin:.4rem 0 0; }
-    .columns-axis { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; font-size:var(--work-small); color:var(--text-muted); }
+    .columns-axis { display:grid; grid-template-columns:minmax(0,auto) minmax(12px,1fr) minmax(0,auto); align-items:center; gap:.7rem; font-size:var(--work-small); color:var(--text-muted); }
+    .columns-axis>span:first-child,.columns-axis>span:last-child { min-width:0; overflow-wrap:anywhere; }
+    .columns-axis>span:last-child { text-align:right; }
     .columns-axis>span:nth-child(2) { border-top:1px solid var(--line-strong); }
     :root[data-theme="dark"] .columns-axis, :root[data-theme="black"] .columns-axis { color:#A3A3A3; }
     :root[data-theme="dark"] .columns-axis>span:nth-child(2), :root[data-theme="black"] .columns-axis>span:nth-child(2) { border-top-color:#A3A3A3; }
@@ -1161,7 +1163,7 @@ SOFTWARE.
           <progress id="classification-progress" max="1" value="0" aria-label="Progrés de classificació"></progress>
           <p id="progress-detail" class="progress-detail"></p>
         </div>
-        <div class="columns-axis"><span>Menys IA</span><span aria-hidden="true"></span><span>Més IA</span></div>
+        <div class="columns-axis"><span>menys mediació de la IA</span><span aria-hidden="true"></span><span>més mediació de la IA</span></div>
         <div class="columns" id="columns"></div>
         <section id="not-applicable" class="not-applicable" aria-label="Tasques no aplicables" hidden></section>
         <div class="tray-head">
@@ -2425,7 +2427,7 @@ SOFTWARE.
       const {axisGap,axisTextGap,iconSize,labelStartY,descStartY,itemFont,lineH,itemGap,listTop} = spacingLayout;
       top = spacingLayout.top;
 
-      // Eix damunt les icones: fletxa "més IA".
+      // Eix damunt les icones: fletxa "més mediació de la IA".
       const axisY = top - axisGap;
       ctx.strokeStyle = C.axisLine;
       ctx.lineWidth = 2;
@@ -2443,9 +2445,9 @@ SOFTWARE.
       setFont(300, 22);
       ctx.fillStyle = C.axisText;
       ctx.textAlign = "right";
-      ctx.fillText("més IA", W - M, axisY - axisTextGap);
+      ctx.fillText("més mediació de la IA", W - M, axisY - axisTextGap);
       ctx.textAlign = "left";
-      ctx.fillText("menys IA", M, axisY - axisTextGap);
+      ctx.fillText("menys mediació de la IA", M, axisY - axisTextGap);
 
       // Calcula la disposició de les tasques d'una columna i quantes hi caben.
       function fitColumn(entries) {
@@ -2731,12 +2733,12 @@ SOFTWARE.
       } else {
         arrowLine({ x1: L.M, x2: L.W - L.M, y: L.axisY, color: L.C.axisLine });
         txBox({
-          name: "Menys IA", x: L.M, y: L.axisY - L.axisTextGap - 22, w: 260, h: 34, align: "l",
-          paragraphs: [{ text: "menys IA", size: 22, bold: false, color: L.C.axisText }],
+          name: "menys mediació de la IA", x: L.M, y: L.axisY - L.axisTextGap - 22, w: Math.min(440, L.contentW / 2), h: 34, align: "l",
+          paragraphs: [{ text: "menys mediació de la IA", size: 22, bold: false, color: L.C.axisText }],
         });
         txBox({
-          name: "Més IA", x: L.W - L.M - 260, y: L.axisY - L.axisTextGap - 22, w: 260, h: 34, align: "r",
-          paragraphs: [{ text: "més IA", size: 22, bold: false, color: L.C.axisText }],
+          name: "més mediació de la IA", x: L.W - L.M - Math.min(440, L.contentW / 2), y: L.axisY - L.axisTextGap - 22, w: Math.min(440, L.contentW / 2), h: 34, align: "r",
+          paragraphs: [{ text: "més mediació de la IA", size: 22, bold: false, color: L.C.axisText }],
         });
 
         for (const col of L.columns) {

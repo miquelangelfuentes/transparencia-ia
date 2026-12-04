@@ -25,3 +25,9 @@ const files=[{name:'à.txt',data:new Uint8Array([1,2,3])},{name:'b.txt',data:new
 const out=z.buildZip(files),dv=new DataView(out.buffer),end=out.length-22;
 assert.equal(dv.getUint32(0,true),0x04034b50);assert.equal(dv.getUint16(6,true),0x800);assert.equal(dv.getUint32(end,true),0x06054b50);assert.equal(dv.getUint16(end+10,true),2);assert.equal(dv.getUint32(dv.getUint32(end+16,true),true),0x02014b50);assert.equal(dv.getUint32(14,true),z.crc32(files[0].data));
 console.log(JSON.stringify({scripts:count,assetPaths:listed.length,groups:Object.keys(groups).length,previewCases:3,crc32:'pass',zip:'pass',invertedMaps:'identical'},null,2));
+
+for(const source of [a,b,read('examples/diapositiva-exemple.svg')]) {
+  assert.ok(source.includes('menys mediació de la IA'));
+  assert.ok(source.includes('més mediació de la IA'));
+  assert.ok(!/menys IA|més IA/i.test(source));
+}
