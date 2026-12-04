@@ -1,0 +1,28 @@
+name: Regenerate gray MMM assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/regenerate-gray.py'
+      - 'mmmlabels/MMMLABELS-color-gray/svg/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cairosvg pillow pypdf
+      - run: python tools/regenerate-gray.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mmmlabels/MMMLABELS-color-gray/png mmmlabels/MMMLABELS-color-gray/pdf index.html mmmlabel.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenera els PNG i PDF grisos i les icones incrustades"
+            git push
+          fi
