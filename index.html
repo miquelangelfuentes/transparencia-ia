@@ -77,6 +77,26 @@
       color-scheme: light;
     }
 
+    :root[data-theme="black"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0b0b0c;
+      --surface-raised: #141416;
+      --line: #27272a;
+      --line-strong: #3f3f46;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #e4e4e7;
+      --accent-hover: #ffffff;
+      --on-accent: #000000;
+      --focus-glow: rgb(255 255 255 / .22);
+      --shadow: rgb(0 0 0 / .85);
+      --notice-bg: rgb(229 172 35 / .12);
+      --checker-a: #18181b;
+      --checker-b: #09090b;
+    }
+
     body.system-font {
       --ui-font: var(--system-font);
     }
@@ -840,6 +860,7 @@
 
     .actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       margin-top: 16px;
@@ -951,6 +972,7 @@
             <legend>Tema</legend>
             <div class="segmented">
               <label><input type="radio" name="theme" value="dark" checked>Fosc</label>
+              <label><input type="radio" name="theme" value="black">Negre</label>
               <label><input type="radio" name="theme" value="light">Clar</label>
             </div>
           </fieldset>
@@ -966,6 +988,7 @@
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div class="actions">
           <button class="btn primary" id="download" type="button">Descarrega PNG</button>
+          <button class="btn" id="download-pptx" type="button">Descarrega PPTX</button>
           <button class="btn quiet" id="reset" type="button">Torna a començar</button>
           <span class="status" id="status" aria-live="polite"></span>
         </div>
@@ -1596,11 +1619,19 @@
     const SYSTEM_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     const SLIDE_THEMES = {
       dark: {
-        bg: "hsl(200, 100%, 7%)",
-        text: "hsl(200, 30%, 92%)",
-        muted: "hsl(200, 18%, 68%)",
-        dim: "hsl(200, 14%, 48%)",
-        line: "hsl(200, 30%, 26%)",
+        bg: "#001824",
+        text: "#e5edf0",
+        muted: "#9fb2bc",
+        dim: "#697f8b",
+        line: "#2e4a57",
+        labels: BASE_LABELS.map(l => l.color),
+      },
+      black: {
+        bg: "#000000",
+        text: "#f4f4f5",
+        muted: "#b4b4bc",
+        dim: "#7a7a85",
+        line: "#333338",
         labels: BASE_LABELS.map(l => l.color),
       },
       // «Cool mist»: colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
@@ -1612,6 +1643,10 @@
         line: "#bccad2",
         labels: ["#6a5a2a", "#8a5a00", "#1f6670", "#a3452a", "#7b4a85"],
       },
+    };
+    const exportBaseName = () => {
+      const themePart = state.theme === "dark" ? "" : state.theme === "black" ? "-negre" : "-clar";
+      return `transparencia-ia-${state.register}-${state.shape.replace(":", "x")}${themePart}${state.transparent ? "-transparent" : ""}`;
     };
 
     const fontsReady = Promise.all([
@@ -1664,6 +1699,8 @@
       ctx.restore();
     }
 
+    let lastLayout = null;
+
     function render() {
       const C = SLIDE_THEMES[state.theme] || SLIDE_THEMES.dark;
       const W = state.shape === "4:3" ? 1440 : 1920;
@@ -1683,7 +1720,9 @@
       ctx.textAlign = "left";
 
       const markedCount = countMarked();
-      $("#download").disabled = markedCount === 0 && !state.confirm;
+      const canExport = markedCount > 0 || state.confirm;
+      $("#download").disabled = !canExport;
+      $("#download-pptx").disabled = !canExport;
       const notes = [];
       const showNotes = () => {
         $("#slide-notes").innerHTML = notes.map(n => `<p>${escapeHTML(n)}</p>`).join("");
@@ -1702,10 +1741,12 @@
 
       const byline = [state.title.trim(), state.presenter.trim()].filter(Boolean).join("   ·   ");
       let y = 168;
+      let bylineLines = [];
       if (byline) {
         setFont(400, 34);
         ctx.fillStyle = C.muted;
-        wrapLines(byline, contentW, 2).forEach(line => { y += 52; ctx.fillText(line, M, y); });
+        bylineLines = wrapLines(byline, contentW, 2);
+        bylineLines.forEach(line => { y += 52; ctx.fillText(line, M, y); });
       }
 
       /*__ Peu: línia sense IA i crèdits. __*/
@@ -1714,11 +1755,11 @@
       const credit = "Etiquetes: Me & My Machine (Fontys)  ·  mmmlabel.tech";
       const creditW = ctx.measureText(credit).width;
       const showHumanLine = state.confirm && markedCount > 0;
+      const humanText = "La resta: creat sense IA.";
       let creditY = footerBaseline;
       let humanLineY = footerBaseline;
       if (showHumanLine) {
         setFont(400, 30);
-        const humanText = "La resta: creat sense IA.";
         const humanW = 64 + ctx.measureText(humanText).width;
         // Si no caben a la mateixa línia, col·loca els crèdits a sota.
         if (humanW + creditW + 60 > contentW) { humanLineY = footerBaseline - 20; creditY = H - 44; }
@@ -1735,24 +1776,34 @@
       /*__ Nota, damunt del peu. __*/
       let bottom = (showHumanLine ? humanLineY - 38 : footerBaseline - 30) - 44;
       const note = state.note.trim();
+      let noteLines = [];
+      const noteLineH = 46;
+      let noteTop = bottom;
       if (note) {
         setFont(300, 34);
-        const lines = wrapLines(note, contentW, 2);
-        const lineH = 46;
-        const noteTop = bottom - lines.length * lineH + 10;
+        noteLines = wrapLines(note, contentW, 2);
+        noteTop = bottom - noteLines.length * noteLineH + 10;
         ctx.fillStyle = C.muted;
-        lines.forEach((line, i) => ctx.fillText(line, M, noteTop + (i + 1) * lineH - 10));
+        noteLines.forEach((line, i) => ctx.fillText(line, M, noteTop + (i + 1) * noteLineH - 10));
         bottom = noteTop - 36;
       }
 
       const top = Math.max(y + 96, 300);
+      const fontName = state.font === "system" ? "Arial" : "Inter";
+      const humanLabel = getLabel(0);
+      const layoutBase = {
+        W, H, M, contentW, wide, C, transparent: state.transparent, fontName,
+        heading, headSize, byline, bylineLines, y,
+        credit, creditY, showHumanLine, humanText, humanLineY,
+        note, noteLines, noteTop, noteLineH,
+        top, bottom, markedCount, confirm: state.confirm, humanLabel,
+      };
 
       /*__ Estats buits. __*/
       if (markedCount === 0) {
         ctx.textAlign = "center";
         const midY = (top + bottom) / 2;
         if (state.confirm) {
-          const humanLabel = getLabel(0);
           const size = 200;
           drawIcon(0, W / 2 - size / 2, midY - size / 2 - 40, size);
           setFont(700, 52);
@@ -1767,6 +1818,7 @@
           ctx.fillText("Marca les parts del procés de creació on has utilitzat la IA.", W / 2, midY);
         }
         ctx.textAlign = "left";
+        lastLayout = { ...layoutBase, midY, columns: [] };
         showNotes();
         return;
       }
@@ -1826,6 +1878,7 @@
         return { laidOut, drawn };
       }
 
+      const layoutCols = [];
       for (let level = 1; level <= 4; level++) {
         const x = M + (level - 1) * (colW + gap);
         const labelName = getLabel(level).name;
@@ -1860,6 +1913,13 @@
         const empty = items.length === 0;
         const alpha = empty ? (state.transparent ? 0.35 : 0.25) : 1;
 
+        layoutCols.push({
+          level, x, labelName,
+          wrappedLabel: wrappedLabels[level - 1],
+          drawnItems: items.slice(0, fit.drawn),
+          hidden, empty, alpha,
+        });
+
         drawIcon(level, x, top, iconSize, alpha);
 
         ctx.save();
@@ -1892,23 +1952,398 @@
           ctx.fillText(`+${hidden} més`, x, iy);
         }
       }
+      lastLayout = {
+        ...layoutBase, gap, colW, iconSize, axisY,
+        labelFont, labelLineH, labelStartY, itemFont, lineH, itemGap, listTop,
+        columns: layoutCols,
+      };
       showNotes();
     }
 
+    /*__________ Escriptor ZIP (PKZIP STORE) i generador OOXML per a PPTX. __________*/
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+    const crc32 = bytes => {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    };
+    const strToBytes = s => new TextEncoder().encode(s);
+    const dataUrlToBytes = url => {
+      const bin = atob(url.split(",")[1]);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    };
+
+    function buildZip(files) {
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = strToBytes(f.name);
+        const data = f.data;
+        const crc = crc32(data);
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // Noms en UTF-8
+        lv.setUint16(8, 0, true); // STORE (sense compressió)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+
+        offset += lh.length + data.length;
+      }
+
+      const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const total = offset + cdSize + eocd.length;
+      const out = new Uint8Array(total);
+      let pos = 0;
+      for (const p of [...localParts, ...centralParts, eocd]) {
+        out.set(p, pos);
+        pos += p.length;
+      }
+      return out;
+    }
+
+    function buildPptxBlob() {
+      const L = lastLayout;
+      const EMU = px => Math.round(px * 6350);
+      const SZ = px => Math.round(px * 50);
+      const hex6 = c => c.replace("#", "").toUpperCase();
+      const escapeXML = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+
+      let nextId = 2;
+      const shapes = [];
+
+      const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", spaceAfterPt = 0 }) => {
+        const id = nextId++;
+        const ps = paragraphs.map(p => {
+          const alphaTag = p.alpha !== undefined && p.alpha < 1 ? `<a:alpha val="${Math.round(p.alpha * 100000)}"/>` : "";
+          const spcTag = spaceAfterPt ? `<a:spcAft><a:spcPts val="${Math.round(spaceAfterPt * 100)}"/></a:spcAft>` : "";
+          return `<a:p><a:pPr algn="${align}">${spcTag}</a:pPr><a:r><a:rPr lang="ca-ES" sz="${SZ(p.size)}" b="${p.bold ? 1 : 0}" dirty="0"><a:solidFill><a:srgbClr val="${hex6(p.color)}">${alphaTag}</a:srgbClr></a:solidFill><a:latin typeface="${escapeXML(L.fontName)}"/><a:cs typeface="${escapeXML(L.fontName)}"/></a:rPr><a:t>${escapeXML(p.text)}</a:t></a:r></a:p>`;
+        }).join("");
+        shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(w)}" cy="${EMU(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${valign}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${ps}</p:txBody></p:sp>`);
+      };
+
+      const picBox = ({ rId, name, x, y, size, alpha = 1 }) => {
+        const id = nextId++;
+        const alphaTag = alpha < 1 ? `<a:alphaModFix amt="${Math.round(alpha * 100000)}"/>` : "";
+        shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+      };
+
+      const arrowLine = ({ x1, x2, y, color }) => {
+        const id = nextId++;
+        shapes.push(`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Eix IA"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EMU(x1)}" y="${EMU(y)}"/><a:ext cx="${EMU(x2 - x1)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="${hex6(color)}"/></a:solidFill><a:tailEnd type="triangle" w="med" len="med"/></a:ln></p:spPr></p:cxnSp>`);
+      };
+
+      // Títol i subtítol
+      txBox({
+        name: "Títol", x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
+        paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
+      });
+      if (L.byline) {
+        txBox({
+          name: "Subtítol", x: L.M, y: 220 - Math.round(34 * 0.92), w: L.contentW, h: 120,
+          paragraphs: [{ text: L.byline, size: 34, bold: false, color: L.C.muted }],
+        });
+      }
+
+      // Contingut principal: estat buit o 4 columnes
+      if (L.markedCount === 0) {
+        if (L.confirm) {
+          const size = 200;
+          picBox({ rId: "rId2", name: L.humanLabel.name, x: L.W / 2 - size / 2, y: L.midY - size / 2 - 40, size });
+          txBox({
+            name: "Sense IA", x: L.M, y: L.midY + size / 2 + 40 - 48, w: L.contentW, h: 72, align: "ctr",
+            paragraphs: [{ text: L.humanLabel.name, size: 52, bold: true, color: L.C.labels[0] }],
+          });
+          txBox({
+            name: "Descripció Sense IA", x: L.M, y: L.midY + size / 2 + 92 - 30, w: L.contentW, h: 52, align: "ctr",
+            paragraphs: [{ text: `${L.humanLabel.desc}.`, size: 32, bold: false, color: L.C.muted }],
+          });
+        } else {
+          txBox({
+            name: "Indicació", x: L.M, y: L.midY - 32, w: L.contentW, h: 64, align: "ctr",
+            paragraphs: [{ text: "Marca les parts del procés de creació on has utilitzat la IA.", size: 34, bold: false, color: L.C.dim }],
+          });
+        }
+      } else {
+        arrowLine({ x1: L.M, x2: L.W - L.M, y: L.axisY, color: L.C.line });
+        txBox({
+          name: "Menys IA", x: L.M, y: L.axisY - 14 - 22, w: 260, h: 34, align: "l",
+          paragraphs: [{ text: "menys IA", size: 22, bold: false, color: L.C.dim }],
+        });
+        txBox({
+          name: "Més IA", x: L.W - L.M - 260, y: L.axisY - 14 - 22, w: 260, h: 34, align: "r",
+          paragraphs: [{ text: "més IA", size: 22, bold: false, color: L.C.dim }],
+        });
+
+        for (const col of L.columns) {
+          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.alpha });
+          txBox({
+            name: `Etiqueta ${col.level}`,
+            x: col.x, y: L.labelStartY - Math.round(L.labelFont * 0.92), w: L.colW, h: L.labelLineH * 2 + 12,
+            paragraphs: [{ text: col.labelName, size: L.labelFont, bold: true, color: L.C.labels[col.level], alpha: col.alpha }],
+          });
+          if (col.empty) {
+            txBox({
+              name: `Tasques ${col.level}`,
+              x: col.x, y: L.listTop + L.lineH - Math.round(L.itemFont * 0.92), w: L.colW, h: L.lineH + 16,
+              paragraphs: [{ text: "—", size: L.itemFont, bold: false, color: L.C.dim, alpha: 0.6 }],
+            });
+          } else {
+            const ps = col.drawnItems.map(t => ({ text: t, size: L.itemFont, bold: false, color: L.C.text }));
+            if (col.hidden > 0) ps.push({ text: `+${col.hidden} més`, size: L.itemFont, bold: false, color: L.C.muted });
+            txBox({
+              name: `Tasques ${col.level}`,
+              x: col.x, y: L.listTop + L.lineH - Math.round(L.itemFont * 0.92), w: L.colW, h: Math.max(80, L.bottom - L.listTop + 20),
+              paragraphs: ps, spaceAfterPt: 7,
+            });
+          }
+        }
+      }
+
+      // Nota
+      if (L.note) {
+        txBox({
+          name: "Nota", x: L.M, y: L.noteTop + L.noteLineH - 10 - Math.round(34 * 0.92), w: L.contentW, h: L.noteLines.length * L.noteLineH + 20,
+          paragraphs: [{ text: L.note, size: 34, bold: false, color: L.C.muted }],
+        });
+      }
+
+      // Peu sense IA i crèdits
+      if (L.showHumanLine) {
+        picBox({ rId: "rId2", name: "Icona Sense IA", x: L.M, y: L.humanLineY - 38, size: 48 });
+        txBox({
+          name: "Text Sense IA", x: L.M + 64, y: L.humanLineY - Math.round(30 * 0.92), w: L.contentW - 64, h: 48,
+          paragraphs: [{ text: L.humanText, size: 30, bold: false, color: L.C.text }],
+        });
+      }
+      txBox({
+        name: "Crèdits", x: L.M, y: L.creditY - Math.round(22 * 0.92), w: L.contentW, h: 36, align: "r",
+        paragraphs: [{ text: L.credit, size: 22, bold: false, color: L.C.dim }],
+      });
+
+      const bgXml = L.transparent ? "" : `<p:bg><p:bgPr><a:solidFill><a:srgbClr val="${hex6(L.C.bg)}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>`;
+      const sldSzAttr = L.W < 1500 ? ` cx="${EMU(L.W)}" cy="${EMU(L.H)}" type="screen4x3"` : ` cx="${EMU(L.W)}" cy="${EMU(L.H)}"`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  <Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`;
+
+      const presentationXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>
+  <p:sldIdLst><p:sldId id="256" r:id="rId2"/></p:sldIdLst>
+  <p:sldSz${sldSzAttr}/>
+  <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`;
+
+      const presentationRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+</Relationships>`;
+
+      const themeXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="TransparenciaIA">
+  <a:themeElements>
+    <a:clrScheme name="TransparenciaIA">
+      <a:dk1><a:srgbClr val="000000"/></a:dk1>
+      <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+      <a:dk2><a:srgbClr val="13262F"/></a:dk2>
+      <a:lt2><a:srgbClr val="EDF2F5"/></a:lt2>
+      <a:accent1><a:srgbClr val="E5AC23"/></a:accent1>
+      <a:accent2><a:srgbClr val="B5DCDC"/></a:accent2>
+      <a:accent3><a:srgbClr val="F8A07B"/></a:accent3>
+      <a:accent4><a:srgbClr val="CC9CC7"/></a:accent4>
+      <a:accent5><a:srgbClr val="E3D6A4"/></a:accent5>
+      <a:accent6><a:srgbClr val="4A5E68"/></a:accent6>
+      <a:hlink><a:srgbClr val="1F6670"/></a:hlink>
+      <a:folHlink><a:srgbClr val="7B4A85"/></a:folHlink>
+    </a:clrScheme>
+    <a:fontScheme name="TransparenciaIA">
+      <a:majorFont><a:latin typeface="${escapeXML(L.fontName)}"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
+      <a:minorFont><a:latin typeface="${escapeXML(L.fontName)}"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
+    </a:fontScheme>
+    <a:fmtScheme name="TransparenciaIA">
+      <a:fillStyleLst>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+      </a:fillStyleLst>
+      <a:lnStyleLst>
+        <a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+        <a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+        <a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+      </a:lnStyleLst>
+      <a:effectStyleLst>
+        <a:effectStyle><a:effectLst/></a:effectStyle>
+        <a:effectStyle><a:effectLst/></a:effectStyle>
+        <a:effectStyle><a:effectLst/></a:effectStyle>
+      </a:effectStyleLst>
+      <a:bgFillStyleLst>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+      </a:bgFillStyleLst>
+    </a:fmtScheme>
+  </a:themeElements>
+</a:theme>`;
+
+      const slideMasterXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+  <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`;
+
+      const slideMasterRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`;
+
+      const slideLayoutXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+  <p:cSld name="En blanc"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+</p:sldLayout>`;
+
+      const slideLayoutRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`;
+
+      const slideRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  ${[0, 1, 2, 3, 4].map(i => `<Relationship Id="rId${i + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/icon${i}.png"/>`).join("\n  ")}
+</Relationships>`;
+
+      const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    ${bgXml}
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr/>
+      ${shapes.join("\n      ")}
+    </p:spTree>
+  </p:cSld>
+</p:sld>`;
+
+      const files = [
+        { name: "[Content_Types].xml", data: strToBytes(contentTypesXml) },
+        { name: "_rels/.rels", data: strToBytes(rootRelsXml) },
+        { name: "ppt/presentation.xml", data: strToBytes(presentationXml) },
+        { name: "ppt/_rels/presentation.xml.rels", data: strToBytes(presentationRelsXml) },
+        { name: "ppt/theme/theme1.xml", data: strToBytes(themeXml) },
+        { name: "ppt/slideMasters/slideMaster1.xml", data: strToBytes(slideMasterXml) },
+        { name: "ppt/slideMasters/_rels/slideMaster1.xml.rels", data: strToBytes(slideMasterRelsXml) },
+        { name: "ppt/slideLayouts/slideLayout1.xml", data: strToBytes(slideLayoutXml) },
+        { name: "ppt/slideLayouts/_rels/slideLayout1.xml.rels", data: strToBytes(slideLayoutRelsXml) },
+        { name: "ppt/slides/slide1.xml", data: strToBytes(slideXml) },
+        { name: "ppt/slides/_rels/slide1.xml.rels", data: strToBytes(slideRelsXml) },
+        ...[0, 1, 2, 3, 4].map(i => ({ name: `ppt/media/icon${i}.png`, data: dataUrlToBytes(ICONS[i]) })),
+      ];
+
+      return new Blob([buildZip(files)], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
+    }
+
     /*__________ Exportació. __________*/
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+
     $("#download").addEventListener("click", () => {
       render();
       canvas.toBlob(blob => {
         if (!blob) { $("#status").textContent = "Ho sentim, aquest navegador no ha pogut generar la imatge."; return; }
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `transparencia-ia-${state.register}-${state.shape.replace(":", "x")}${state.theme === "light" ? "-clar" : ""}${state.transparent ? "-transparent" : ""}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        triggerDownload(blob, `${exportBaseName()}.png`);
         $("#status").textContent = `Imatge PNG desada (${canvas.width}×${canvas.height}).`;
       }, "image/png");
+    });
+
+    $("#download-pptx").addEventListener("click", () => {
+      try {
+        render();
+        const blob = buildPptxBlob();
+        triggerDownload(blob, `${exportBaseName()}.pptx`);
+        $("#status").textContent = `Presentació PPTX desada (${state.shape}).`;
+      } catch (e) {
+        $("#status").textContent = "Ho sentim, aquest navegador no ha pogut generar el PPTX.";
+      }
     });
 
     /*__________ Inici. __________*/

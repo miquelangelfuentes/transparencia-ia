@@ -6,11 +6,12 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 
 1. **Dades de la presentació (opcional):** afegeix el títol, el teu nom i una nota breu.
 2. **Classificació de tasques:** parteix d'una llista de tasques habituals d'una presentació (agrupades en blocs com recerca, planificació, redacció, elements visuals o accessibilitat) o afegeix-ne de pròpies; per a cadascuna on hagi intervingut la IA, fes-hi clic per triar-ne el nivell, arrossega-la fins a la columna d'etiqueta corresponent o prem `1`–`4` per assignar-li un nivell (`0` per tornar-la a *Sense etiquetar*).
-3. **Confirmació i exportació:** marca si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), tria el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Clar** o fons transparent), i descarrega la diapositiva en PNG tal com es veu a la previsualització (també pots reiniciar-ho tot amb *Torna a començar*).
+3. **Confirmació i exportació:** marca si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), tria el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Negre**, **Clar** o fons transparent), i descarrega la diapositiva en **PNG** o en **PPTX** editable (també pots reiniciar-ho tot amb *Torna a començar*).
 
 ## Característiques
 
 - **Fitxer HTML únic i autònom ([`index.html`](index.html)):** inclou la tipografia *Inter* i les icones *Me & My Machine* incrustades en base64; funciona directament obrint-lo en qualsevol navegador modern, sense servidor ni connexió.
+- **Exportació en PNG i PPTX editable:** genera directament al navegador tant imatges PNG fidels a la previsualització com presentacions `.pptx` editables compatibles amb PowerPoint, Google Slides i LibreOffice Impress.
 - **Doble registre lingüístic:** permet alternar entre la **versió formal** (per defecte) i la **versió informal** dels noms de les etiquetes, acompanyats d'una descripció explicativa a la interfície.
 - **Cerca i accessibilitat:** filtre de cerca sense distinció d'accents i navegació completa amb teclat.
 - **Persistència local:** desa automàticament les seleccions al navegador mitjançant `localStorage`.
