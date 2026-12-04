@@ -128,6 +128,9 @@
     .scale-axis { display:grid; grid-template-columns:auto minmax(24px,1fr) auto; align-items:center; gap:1rem; margin:1.4rem 0 1.7rem; font-size:var(--small-size); font-weight:650; color:var(--text-muted); }
     .axis-line { height:1px; background:var(--line-strong); position:relative; }
     .axis-line::after { content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:1px solid var(--text-muted); border-right:1px solid var(--text-muted); transform:rotate(45deg); }
+    :root[data-theme="black"] .scale-axis { color:#f4f4f5; }
+    :root[data-theme="black"] .axis-line { background:#f4f4f5; }
+    :root[data-theme="black"] .axis-line::after { border-top-color:#f4f4f5; border-right-color:#f4f4f5; }
     .labels-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 1.3rem; grid-auto-rows:auto; padding:0; margin:0; list-style:none; }
     .label-item { min-width:0; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:1rem; padding:1.2rem 0 1.4rem; border-top:3px solid var(--c); }
     .label-symbol { display:flex; gap:.65rem; align-items:flex-start; justify-content:space-between; }

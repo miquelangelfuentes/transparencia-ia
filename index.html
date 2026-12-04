@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Generador de diapositives de transparència d'IA (adaptació al català de learnwithai.org/ai_discloser/ v1.4).
-     Genera una diapositiva inicial "Ús de la IA en l'elaboració de la presentació" a partir de les etiquetes Me & My Machine (MMM).
+     Genera una diapositiva inicial "Ús de la IA en el procés de creació" a partir de les etiquetes Me & My Machine (MMM).
      Inclou selector de registre (formal / informal) i descripcions adaptades al català.
      Fitxer únic autònom: la tipografia Inter (SIL OFL 1.1, Rasmus Andersson) i les icones MMM
      (mmmlabel.tech, Fontys University of Applied Sciences) estan incrustades en base64.
@@ -936,6 +936,8 @@
     .progress-detail { font-size:var(--work-small); color:var(--text-muted); margin:.4rem 0 0; }
     .columns-axis { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; font-size:var(--work-small); color:var(--text-muted); }
     .columns-axis>span:nth-child(2) { border-top:1px solid var(--line-strong); }
+    :root[data-theme="black"] .columns-axis { color:#f4f4f5; }
+    :root[data-theme="black"] .columns-axis>span:nth-child(2) { border-top-color:#f4f4f5; }
     .columns { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:10px; }
     .column { min-height:130px; padding:10px 8px; border-radius:6px; border-top:3px solid var(--c); gap:8px; }
     .column-head { flex-direction:column; align-items:flex-start; gap:8px; }
@@ -1885,6 +1887,8 @@
         muted: "#bfd0d9",
         dim: "#a9bec9",
         line: "#6c8b9a",
+        axisLine: "#6c8b9a",
+        axisText: "#a9bec9",
         labels: BASE_LABELS.map(l => l.color),
       },
       black: {
@@ -1893,6 +1897,8 @@
         muted: "#ccccd4",
         dim: "#b8b8c2",
         line: "#767682",
+        axisLine: "#f4f4f5",
+        axisText: "#f4f4f5",
         labels: BASE_LABELS.map(l => l.color),
       },
       // "Cool mist": colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
@@ -1902,6 +1908,8 @@
         muted: "#4a5e68",
         dim: "#52646e",
         line: "#bccad2",
+        axisLine: "#bccad2",
+        axisText: "#52646e",
         labels: ["#6a5a2a", "#8a5a00", "#1f6670", "#a3452a", "#7b4a85"],
       },
     };
@@ -2013,7 +2021,7 @@
       };
 
       /*__ Capçalera. __*/
-      const heading = "Ús de la IA en l'elaboració de la presentació";
+      const heading = "Ús de la IA en el procés de creació";
       let headSize = wide ? 64 : 52;
       setFont(700, headSize);
       while (headSize > 36 && ctx.measureText(heading).width > contentW) {
@@ -2159,13 +2167,13 @@
 
       // Eix damunt les icones: fletxa "més IA".
       const axisY = top - axisGap;
-      ctx.strokeStyle = C.line;
+      ctx.strokeStyle = C.axisLine;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(M, axisY);
       ctx.lineTo(W - M, axisY);
       ctx.stroke();
-      ctx.fillStyle = C.line;
+      ctx.fillStyle = C.axisLine;
       ctx.beginPath();
       ctx.moveTo(W - M + 2, axisY);
       ctx.lineTo(W - M - 14, axisY - 8);
@@ -2173,7 +2181,7 @@
       ctx.closePath();
       ctx.fill();
       setFont(300, 22);
-      ctx.fillStyle = C.dim;
+      ctx.fillStyle = C.axisText;
       ctx.textAlign = "right";
       ctx.fillText("més IA", W - M, axisY - axisTextGap);
       ctx.textAlign = "left";
@@ -2454,14 +2462,14 @@
           });
         }
       } else {
-        arrowLine({ x1: L.M, x2: L.W - L.M, y: L.axisY, color: L.C.line });
+        arrowLine({ x1: L.M, x2: L.W - L.M, y: L.axisY, color: L.C.axisLine });
         txBox({
           name: "Menys IA", x: L.M, y: L.axisY - L.axisTextGap - 22, w: 260, h: 34, align: "l",
-          paragraphs: [{ text: "menys IA", size: 22, bold: false, color: L.C.dim }],
+          paragraphs: [{ text: "menys IA", size: 22, bold: false, color: L.C.axisText }],
         });
         txBox({
           name: "Més IA", x: L.W - L.M - 260, y: L.axisY - L.axisTextGap - 22, w: 260, h: 34, align: "r",
-          paragraphs: [{ text: "més IA", size: 22, bold: false, color: L.C.dim }],
+          paragraphs: [{ text: "més IA", size: 22, bold: false, color: L.C.axisText }],
         });
 
         for (const col of L.columns) {
