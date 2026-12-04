@@ -149,7 +149,7 @@
     .actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.3rem 2rem; padding:1.5rem 0 0; border-top:1px solid var(--line); align-items:center; }
     .actions p { max-width:64ch; color:var(--text-muted); }
     .action-links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; }
-    .primary { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:.8rem 1.15rem; transition:background-color .18s ease-out; }
+    .primary { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:.8rem 1.15rem; transition:none; }
     .primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
     .download-link { font-size:var(--small-size); font-weight:600; }
     .block { padding:clamp(2.4rem,5vw,4.25rem) 0; border-top:1px solid var(--line); scroll-margin-top:1rem; }
@@ -329,7 +329,7 @@
           <label for="download-size" id="download-size-label">Mida</label>
           <select id="download-size"></select>
         </div>
-        <div class="download-icons" id="download-icons" aria-label="Descarregueu una etiqueta individual"></div>
+        <div class="download-icons" id="download-icons" role="group" aria-label="Descarregueu una etiqueta individual"></div>
         <p class="download-summary" id="download-summary"></p>
         <div class="download-buttons">
           <button type="button" class="primary" id="download-selection">Descarregueu les cinc etiquetes (ZIP)</button>

@@ -833,6 +833,9 @@
       position: absolute;
       opacity: 0;
       pointer-events: none;
+      width:1px;
+      height:1px;
+      clip-path:inset(50%);
     }
 
     .segmented label:has(input:checked) {
@@ -979,22 +982,28 @@
     .group.is-collapsed .chips { display:none; }
     .label-all { border:0; color:var(--accent); border-radius:0; padding:.35rem 0; flex:none; margin:0; }
     .label-all:hover { text-decoration:underline; }
-    .preview-column { top:18px; min-width:0; max-height:calc(100dvh - 36px); overflow:auto; scrollbar-width:thin; padding:2px 6px 6px 2px; }
+    .preview-column { top:18px; min-width:0; max-width:100%; max-height:calc(100dvh - 36px); overflow:auto; scrollbar-width:thin; padding:2px 6px 6px 2px; background:var(--bg); }
     .preview-heading { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin:0 0 .8rem; }
     .preview-heading h2 { margin:0; }
     .expand-preview { display:flex; align-items:center; gap:.4rem; }
     .expand-preview svg,.mobile-workspace svg { width:19px; height:19px; }
-    .preview-card { border:0; padding:0; background:transparent; }
+    .preview-card { border:0; padding:0; background:var(--bg); min-width:0; max-width:100%; }
     .preview-card canvas { border-radius:4px; }
     .export-panel,.appearance-panel { border-top:1px solid var(--line); padding-top:1rem; margin-top:1rem; }
     .export-panel h3,.appearance-panel h3 { font-size:var(--work-body); margin:0 0 .65rem; }
-    .export-panel .actions { margin-top:0; display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
-    .export-panel .actions .btn { justify-content:center; min-height:42px; }
+    .export-panel .actions { margin-top:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+    .export-panel .actions .btn { justify-content:center; min-height:44px; min-width:0; white-space:normal; overflow-wrap:anywhere; text-align:center; padding-inline:.65rem; }
     .export-panel .status { grid-column:1/-1; }
-    .appearance-panel .options { display:grid; grid-template-columns:1fr; gap:12px; margin-top:0; }
-    .appearance-panel fieldset.option-set { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+    .appearance-panel .options { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:0; }
+    .appearance-panel fieldset.option-set { display:flex; min-inline-size:0; max-width:100%; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
     .appearance-panel fieldset.option-set>legend { float:none; margin-right:auto; }
-    .appearance-panel .segmented { flex-wrap:wrap; max-width:100%; }
+    .appearance-panel .segmented { flex-wrap:wrap; min-width:0; max-width:100%; }
+    .appearance-panel .segmented label { min-width:0; overflow-wrap:anywhere; }
+    .form-column,.preview-heading h2,.text-preview,.license-scope { min-width:0; overflow-wrap:anywhere; }
+    .preview-heading { flex-wrap:wrap; }
+    .preview-card canvas { max-width:100%; }
+    footer.credits { overflow-wrap:anywhere; }
+    .page-nav { flex-wrap:wrap; }
     .custom-register { flex:1 1 100%; min-width:0; display:grid; gap:.55rem; padding:.7rem 0 .25rem; }
     .custom-register[hidden] { display:none; }
     .custom-register p { margin:0; font-size:var(--work-small); color:var(--text-muted); }
@@ -1045,7 +1054,13 @@
       .column-head { flex-direction:row; align-items:center; }
       .column-head img { width:34px; height:34px; }
       .column { min-height:108px; }
+      .workspace-header .ui-theme { min-inline-size:0; max-width:100%; }
+      .workspace-header .ui-theme .segmented { flex-wrap:wrap; max-width:100%; }
       .workspace-header .ui-theme .segmented label { padding:.35rem .55rem; }
+      .mobile-workspace button { min-width:0; gap:4px; padding-inline:4px; overflow-wrap:anywhere; }
+      .mobile-workspace button svg { flex:none; }
+      .export-panel .actions { grid-template-columns:minmax(0,1fr); }
+      .appearance-panel .segmented label { padding:.45rem .65rem; }
       .fields { grid-template-columns:1fr; }
       .chip { min-height:44px; }
       #picker .opt { min-height:60px; }
