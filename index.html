@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Generador de diapositives de transparència d'IA (adaptació al català de learnwithai.org/ai_discloser/ v1.4).
-     Genera una diapositiva inicial "Com s'ha utilitzat la IA en el procés de creació" a partir de les etiquetes Me & My Machine (MMM).
+     Genera una diapositiva inicial "Ús de la IA en l'elaboració de la presentació" a partir de les etiquetes Me & My Machine (MMM).
      Inclou selector de registre (formal / informal) i descripcions adaptades al català.
      Fitxer únic autònom: la tipografia Inter (SIL OFL 1.1, Rasmus Andersson) i les icones MMM
      (mmmlabel.tech, Fontys University of Applied Sciences) estan incrustades en base64.
@@ -17,7 +17,7 @@
   <script>
     try {
       const saved = JSON.parse(localStorage.getItem("transparencia-ia-diapositiva-v1"));
-      if (saved && saved.theme) document.documentElement.dataset.theme = saved.theme;
+      if (saved && saved.uiTheme && saved.uiTheme !== "system") document.documentElement.dataset.theme = saved.uiTheme;
     } catch (e) { }
   </script>
   <style id="fonts">
@@ -50,7 +50,7 @@
       --line-strong: light-dark(#aebec7, hsl(200 30% 34%));
       --text: light-dark(#13262f, hsl(200 30% 90%));
       --text-muted: light-dark(#4a5e68, hsl(200 15% 64%));
-      --text-dim: light-dark(#6f7f88, hsl(200 12% 46%));
+      --text-dim: light-dark(#52646e, hsl(200 15% 65%));
       --accent: light-dark(hsl(205 65% 32%), hsl(207 80% 80%));
       --accent-hover: light-dark(hsl(205 65% 25%), hsl(207 80% 86%));
       --on-accent: light-dark(#ffffff, hsl(200 100% 8%));
@@ -88,7 +88,7 @@
       --line-strong: #3f3f46;
       --text: #f4f4f5;
       --text-muted: #a1a1aa;
-      --text-dim: #71717a;
+      --text-dim: #a1a1aa;
       --accent: #e4e4e7;
       --accent-hover: #ffffff;
       --on-accent: #000000;
@@ -424,7 +424,7 @@
       margin: 0;
       background: var(--surface-raised);
       box-shadow: 0 8px 24px var(--shadow);
-      transform: rotate(-2deg);
+      transform: none;
     }
 
     body.dragging .column {
@@ -882,6 +882,21 @@
     footer.credits a {
       color: var(--text-muted);
     }
+    .not-applicable { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .not-applicable h3 { margin: 0 0 8px; font-size: .9rem; }
+    .chip[data-level="-1"] img { display: none; }
+    .page-nav { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
+    .page-nav[hidden], .not-applicable[hidden] { display: none; }
+    .ui-theme { margin-top: 12px; flex-wrap: wrap; }
+    .mobile-preview-link { display: none; }
+    @media (max-width: 1000px) {
+      .mobile-preview-link { display: inline-block; margin-bottom: 12px; }
+      .page { gap: 22px; }
+      .preview-card { padding: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 
@@ -889,12 +904,12 @@
   <div class="page">
     <main class="form-column">
       <header class="intro">
-        <h1>Diapositiva de transparència d'IA</h1>
-        <p>Marqueu les parts del procés de creació on ha intervingut la IA i aquest generador crearà una diapositiva de transparència llesta per afegir a la vostra presentació.</p>
+        <h1>Transparència en l'ús de la IA</h1>
+        <p>Indiqueu com heu utilitzat la IA per elaborar la vostra presentació i genereu una diapositiva que ho expliqui.</p>
       </header>
 
       <section class="step" aria-labelledby="step1">
-        <h2 id="step1"><span class="num">1</span>La vostra presentació</h2>
+        <h2 id="step1"><span class="num">1</span>Dades de la presentació</h2>
         <div class="fields">
           <div class="field">
             <label for="talk-title">Títol de la presentació <span class="optional">(opcional)</span></label>
@@ -905,16 +920,18 @@
             <input type="text" id="presenter" maxlength="60" placeholder="Pere Cullera" autocomplete="name">
           </div>
           <div class="field wide">
-            <label for="note">Nota d'una línia <span class="optional">(opcional)</span></label>
+            <label for="note">Nota complementària <span class="optional">(opcional)</span></label>
             <input type="text" id="note" maxlength="110" placeholder="La IA ha fet l'esborrany de les notes; s'ha reescrit cada frase manualment." autocomplete="off">
           </div>
         </div>
       </section>
 
       <section class="step" aria-labelledby="step2">
-        <h2 id="step2"><span class="num">2</span>Classifiqueu les parts de la creació</h2>
-        <p class="help">Feu clic en una tasca i trieu quin paper hi ha tingut la IA<span class="drag-hint"> o arrossegueu-la fins a una etiqueta</span>. Dubteu entre dues etiquetes? Trieu la que impliqui més participació de la màquina.</p>
+        <a class="mobile-preview-link" href="#preview">Aneu a la previsualització</a>
+        <h2 id="step2"><span class="num">2</span>Classificació de les tasques</h2>
+        <p class="help">Feu clic en una tasca i trieu quin paper hi ha tingut la IA<span class="drag-hint"> o arrossegueu-la fins a una etiqueta</span>. En cas de dubte entre dues etiquetes, trieu la que indiqui més intervenció de la IA. Si una tasca no forma part de la presentació, marqueu-la com a no aplicable.</p>
         <div class="columns" id="columns"></div>
+        <section id="not-applicable" class="not-applicable" aria-label="Tasques no aplicables" hidden></section>
         <div class="tray-head">
           <h3 id="tray-title">Sense etiquetar <span class="count" id="tray-count"></span></h3>
           <div class="search">
@@ -923,28 +940,28 @@
           </div>
         </div>
         <div id="aspects" role="group" aria-labelledby="tray-title"></div>
-        <p class="no-results" id="no-results" hidden>No hi ha cap coincidència. Podeu afegir la vostra tasca aquí sota.</p>
-        <p class="no-results" id="all-sorted" hidden>Tot està etiquetat.</p>
+        <p class="no-results" id="no-results" hidden>No hi ha cap coincidència. Podeu afegir una tasca al camp següent.</p>
+        <p class="no-results" id="all-sorted" hidden>No queden tasques sense etiquetar.</p>
         <form class="custom-add" id="custom-form">
           <label for="custom-name" class="visually-hidden">Afegiu una altra tasca</label>
-          <input type="text" id="custom-name" maxlength="40" placeholder="Alguna altra cosa? p. ex. Preguntes del qüestionari" autocomplete="off">
+          <input type="text" id="custom-name" maxlength="40" placeholder="Afegiu una tasca personalitzada" autocomplete="off">
           <button class="btn" type="submit">Afegiu</button>
         </form>
-        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a "Sense etiquetar".</p>
+        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la, <kbd>N</kbd> per indicar que no és aplicable o <kbd>0</kbd> per tornar-la a "Sense etiquetar".</p>
       </section>
 
       <section class="step" aria-labelledby="step3">
-        <h2 id="step3"><span class="num">3</span>Tota la resta</h2>
+        <h2 id="step3"><span class="num">3</span>Tasques fetes sense IA</h2>
         <label class="confirm">
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
-          <span>Tot el que queda a "Sense etiquetar" s'ha creat sense IA generativa.
-            <small>Marqueu aquesta casella per afegir una línia "<span id="confirm-label-name">Sense IA</span>" (Creat sense IA generativa) a la diapositiva.</small></span>
+          <span>Confirmo que he fet sense IA generativa totes les tasques que he deixat sense etiquetar.
+            <small>La diapositiva inclourà la declaració «<span id="confirm-label-name">Sense IA</span>». Les tasques no aplicables en queden excloses.</small></span>
         </label>
       </section>
     </main>
 
-    <aside class="preview-column" aria-label="Previsualització de la diapositiva">
+    <aside id="preview" class="preview-column" aria-label="Previsualització de la diapositiva">
       <h2 class="visually-hidden">Previsualització i opcions de la diapositiva</h2>
       <div class="preview-card">
         <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA"></canvas>
@@ -971,7 +988,7 @@
             </div>
           </fieldset>
           <fieldset class="option-set">
-            <legend>Tema</legend>
+            <legend>Tema de la diapositiva</legend>
             <div class="segmented">
               <label><input type="radio" name="theme" value="dark" checked>Fosc</label>
               <label><input type="radio" name="theme" value="black">Negre</label>
@@ -979,23 +996,37 @@
             </div>
           </fieldset>
         </div>
+        <fieldset class="option-set ui-theme">
+          <legend>Tema de la interfície</legend>
+          <div class="segmented">
+            <label><input type="radio" name="ui-theme" value="system" checked>Sistema</label>
+            <label><input type="radio" name="ui-theme" value="light">Clar</label>
+            <label><input type="radio" name="ui-theme" value="dark">Fosc</label>
+            <label><input type="radio" name="ui-theme" value="black">Negre</label>
+          </div>
+        </fieldset>
         <label class="toggle group-toggle">
           <input type="checkbox" id="transparent">
           <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la vostra presentació)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
-          <span>Agrupeu blocs de tasques sencers sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
+          <span>Agrupeu les tasques per blocs <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="show-descriptions">
-          <span>Mostreu la descripció de cada etiqueta <span class="example">(explica què significa cada nivell a la diapositiva)</span></span>
+          <span>Incloeu les descripcions de les etiquetes <span class="example">(explica què significa cada nivell a la diapositiva)</span></span>
         </label>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
+        <div id="page-nav" class="page-nav" hidden>
+          <button type="button" class="btn" id="prev-page" aria-label="Diapositiva anterior">Anterior</button>
+          <span id="page-count" aria-live="polite"></span>
+          <button type="button" class="btn" id="next-page" aria-label="Diapositiva següent">Següent</button>
+        </div>
         <div class="actions">
           <button class="btn primary" id="download" type="button">Descarregueu PNG</button>
           <button class="btn" id="download-pptx" type="button">Descarregueu PPTX</button>
-          <button class="btn quiet" id="reset" type="button">Torneu a començar</button>
+          <button class="btn quiet" id="reset" type="button">Reinicieu el formulari</button>
           <span class="status" id="status" aria-live="polite"></span>
         </div>
       </div>
@@ -1020,39 +1051,39 @@
     };
 
     const BASE_LABELS = [
-      { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Creat sense IA generativa.", color: "#e3d6a4" },
-      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA hi ha ajudat, però el gruix de la feina s'ha fet de manera humana.", color: "#e5ac23" },
-      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "S'ha anat construint conjuntament amb la IA, iteració rere iteració.", color: "#b5dcdc" },
-      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "S'ha guiat i seleccionat el resultat, però la IA n'ha fet la major part.", color: "#f8a07b" },
-      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "Amb una sola instrucció i retocs mínims; la IA ha pres gairebé totes les decisions.", color: "#cc9cc7" },
+      { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Elaborat sense utilitzar IA generativa.", color: "#e3d6a4" },
+      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA ha donat suport a la tasca, però la persona ha fet la major part de la feina.", color: "#e5ac23" },
+      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "La persona i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu.", color: "#b5dcdc" },
+      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "La IA ha fet la major part de la feina sota l'orientació de la persona, que n'ha seleccionat el resultat.", color: "#f8a07b" },
+      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "La IA ha generat el contingut amb indicacions i retocs humans mínims; la persona ha delegat gairebé totes les decisions.", color: "#cc9cc7" },
     ];
 
     // Seccions A–F. "subs" es mostra a l'ajuda emergent i s'inclou a la cerca; "syn" afegeix sinònims només de cerca.
     const SECTIONS = [
       {
-        id: "A", name: "Recerca i evidències", items: [
+        id: "A", name: "Recerca i documentació", items: [
           { id: "A1", name: "Recerca", subs: ["Cercar fonts", "Resumir bibliografia", "Recopilar informació de context"], syn: "lectura cerca referències documentació articles" },
-          { id: "A2", name: "Verificació de dades", subs: ["Comprovar afirmacions", "Comprovar estadístiques", "Comprovar citacions"], syn: "fact-checking verificar exactitud rigor cites" },
+          { id: "A2", name: "Verificació de la informació", subs: ["Comprovar afirmacions", "Comprovar estadístiques", "Comprovar citacions"], syn: "fact-checking verificar exactitud rigor cites" },
           { id: "A3", name: "Anàlisi de dades", subs: ["Netejar dades", "Fer càlculs", "Crear gràfics"], syn: "estadística full de càlcul nombres visualització taules" },
         ]
       },
       {
         id: "B", name: "Planificació", items: [
-          { id: "B1", name: "Idees", subs: ["Pluja d'idees sobre el tema", "Triar l'enfocament", "Definir l'argument principal"], syn: "ideació concepte tesi brainstorming enfocament" },
+          { id: "B1", name: "Generació d'idees", subs: ["Pluja d'idees sobre el tema", "Triar l'enfocament", "Definir l'argument principal"], syn: "ideació concepte tesi brainstorming enfocament" },
           { id: "B2", name: "Estructura", subs: ["Planificar l'estructura de la presentació", "Ordenar els continguts"], syn: "esquema guió índex seqüència organització" },
         ]
       },
       {
         id: "C", name: "Redacció", items: [
           { id: "C1", name: "Text de les diapositives", subs: ["Redactar el text de les diapositives", "Polir i corregir el text"], syn: "redacció punts correcció estil revisió lingüística" },
-          { id: "C2", name: "Notes de ponent", subs: ["Escriure el guió", "Redactar els punts clau per parlar"], syn: "guió discurs notes orador xerrada" },
+          { id: "C2", name: "Notes del presentador", subs: ["Escriure el guió", "Preparar els punts clau de l'exposició"], syn: "guió discurs notes orador xerrada" },
           { id: "C3", name: "Traducció", subs: ["Traduir el contingut", "Adaptar-lo a un altre públic"], syn: "idioma llengua localització adaptació" },
         ]
       },
       {
         id: "D", name: "Elements visuals i multimèdia", items: [
           { id: "D1", name: "Imatges", subs: ["Generar imatges", "Generar il·lustracions", "Generar diagrames"], syn: "imatge foto fotografia gràfics figures dibuixos" },
-          { id: "D2", name: "Disseny de diapositives", subs: ["Triar disposicions", "Triar colors", "Triar plantilles"], syn: "tema maquetació disseny estil estètica" },
+          { id: "D2", name: "Disseny de diapositives", subs: ["Definir la maquetació", "Triar colors", "Triar plantilles"], syn: "tema maquetació disseny estil estètica" },
           { id: "D3", name: "Codi i demostracions", subs: ["Escriure codi mostrat a la presentació", "Escriure codi executat en directe"], syn: "programació programari demo aplicació script" },
           { id: "D4", name: "Àudio i vídeo", subs: ["Crear narracions", "Crear música", "Utilitzar veus clonades", "Crear clips de vídeo"], syn: "so locució veu pel·lícula clip música" },
         ]
@@ -1066,8 +1097,8 @@
       },
       {
         id: "F", name: "Revisió i exposició", items: [
-          { id: "F1", name: "Retroacció", subs: ["Rebre crítiques constructives", "Respondre preguntes de pràctica", "Entrenar l'exposició"], syn: "feedback retorn revisió assaig coaching pràctica" },
-          { id: "F2", name: "Preparació de preguntes", subs: ["Preveure preguntes del públic", "Preparar respostes"], syn: "preguntes respostes torn obert debat" },
+          { id: "F1", name: "Retroacció", subs: ["Obtenir retroacció", "Assajar respostes a possibles preguntes", "Assajar l'exposició oral"], syn: "feedback retorn revisió assaig coaching pràctica" },
+          { id: "F2", name: "Preparació del torn de preguntes", subs: ["Preveure preguntes del públic", "Preparar respostes"], syn: "preguntes respostes torn obert debat" },
         ]
       },
     ];
@@ -1082,7 +1113,7 @@
       shape: "16:9", font: "inter",
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      transparent: false,
+      transparent: false, uiTheme: "system",
       groupSections: false, // false: llista les tasques; agrupa seccions senceres només quan una columna desborda.
       showDescriptions: false,
     });
@@ -1141,7 +1172,12 @@
       const level = state.marks[chip.dataset.id];
       const { item } = findItem(chip.dataset.id);
       const img = chip.querySelector("img");
-      if (level) {
+      if (level === -1) {
+        chip.dataset.level = "-1";
+        chip.style.setProperty("--c", "var(--text-muted)");
+        img.removeAttribute("src");
+        chip.setAttribute("aria-label", `${item.name}, no aplicable. Canvieu l'etiqueta`);
+      } else if (level > 0) {
         chip.dataset.level = level;
         chip.style.setProperty("--c", `var(--mmm-${level})`);
         img.src = ICONS[level];
@@ -1161,7 +1197,7 @@
         return `<div class="column${mine.length ? " has-items" : ""}" data-level="${l.level}" style="--c:var(--mmm-${l.level})" role="group" aria-label="${l.name}, ${mine.length} ${mine.length === 1 ? "tasca" : "tasques"}">
           <div class="column-head"><img src="${ICONS[l.level]}" alt=""><span class="name">${l.name}</span></div>
           <p class="desc">${l.desc}</p>
-          <div class="chips">${mine.length ? mine.map(chipHTML).join("") : `<span class="empty">Encara res</span>`}</div>
+          <div class="chips">${mine.length ? mine.map(chipHTML).join("") : `<span class="empty">Cap tasca assignada</span>`}</div>
         </div>`;
       }).join("");
     }
@@ -1180,6 +1216,10 @@
 
     function refreshAspects() {
       buildColumns();
+      const excluded = allSections().flatMap(s => s.items).filter(i => state.marks[i.id] === -1);
+      const zone = $("#not-applicable");
+      zone.hidden = !excluded.length;
+      zone.innerHTML = excluded.length ? `<h3>No aplicable (${excluded.length})</h3><div class="chips">${excluded.map(chipHTML).join("")}</div>` : "";
       buildTray();
       document.querySelectorAll(".chip").forEach(updateChip);
       applyFilter();
@@ -1246,11 +1286,12 @@
         <button type="button" class="opt" data-level="${l.level}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === l.level}" title="${l.desc}">
           <img src="${ICONS[l.level]}" alt=""><span>${l.name}</span><kbd>${l.level}</kbd>
         </button>`).join("");
-      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torneu a "Sense etiquetar" <kbd>0</kbd></button>` : "";
+      const back = current !== 0 ? `<button type="button" class="btn quiet" data-level="0">Retireu l'etiqueta <kbd>0</kbd></button>` : "";
+      const na = `<button type="button" class="btn quiet" data-level="-1" aria-pressed="${current === -1}">No aplicable <kbd>N</kbd></button>`;
       const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimineu aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
         <div class="picker-options">${options}</div>
-        ${back || del ? `<div class="picker-extra">${back}${del}</div>` : ""}`;
+        ${`<div class="picker-extra">${na}${back}${del}</div>`}`;
       makeTabbable(picker);
       picker.hidden = false;
       positionPicker();
@@ -1272,12 +1313,13 @@
       const trayChips = [...document.querySelectorAll("#aspects .chip:not(.is-hidden)")];
       const fromTray = trigger && trigger.closest("#aspects");
       const start = trayChips.indexOf(trigger);
+      if (ids.some(id => Boolean(state.marks[id]) !== Boolean(level))) { state.confirm = false; $("#confirm").checked = false; }
       ids.forEach(id => { if (level) state.marks[id] = level; else delete state.marks[id]; });
       save();
       refreshAspects();
       render();
       const names = ids.map(id => findItem(id).item.name);
-      announce(`${names.join(", ")}: ${level ? `etiquetat com a ${getLabel(level).name}` : "tornat a Sense etiquetar"}.`);
+      announce(`${names.join(", ")}: ${level === -1 ? "no aplicable" : level > 0 ? `etiquetat com a ${getLabel(level).name}` : "tornat a Sense etiquetar"}.`);
 
       let target = null;
       if (fromTray && level) {
@@ -1293,6 +1335,7 @@
 
     function deleteCustom(id) {
       const { item } = findItem(id);
+      if (!state.marks[id]) { state.confirm = false; $("#confirm").checked = false; }
       state.custom = state.custom.filter(i => i.id !== id);
       delete state.marks[id];
       save();
@@ -1356,8 +1399,8 @@
 
       // 1–4 etiqueta, 0 / Supr / Retrocés treu l'etiqueta: al selector o sobre una tasca enfocada.
       const key = e.key === "Delete" || e.key === "Backspace" ? "0" : e.key;
-      if (!/^[0-4]$/.test(key)) return;
-      const level = Number(key);
+      if (!/^[0-4n]$/i.test(key)) return;
+      const level = key.toLowerCase() === "n" ? -1 : Number(key);
       if (inPicker) {
         if (level === 0 && !picker.querySelector('[data-level="0"]')) return;
         e.preventDefault();
@@ -1489,6 +1532,7 @@
       if (!name) return;
       const id = "G" + Date.now().toString(36);
       state.custom.push({ id, name, subs: [], syn: "" });
+      state.confirm = false; $("#confirm").checked = false;
       input.value = "";
       $("#search").value = "";
       save();
@@ -1586,15 +1630,19 @@
     bindRadio("shape", "shape");
     bindRadio("font", "font", applyFontClass);
     applyFontClass();
-    const applyTheme = () => { document.documentElement.dataset.theme = state.theme; };
-    bindRadio("theme", "theme", applyTheme);
+    const applyTheme = () => {
+      if (state.uiTheme === "system") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = state.uiTheme;
+    };
+    bindRadio("theme", "theme");
+    bindRadio("ui-theme", "uiTheme", applyTheme);
     applyTheme();
     $("#transparent").checked = state.transparent;
     $("#transparent").addEventListener("change", e => { state.transparent = e.target.checked; save(); render(); });
 
     $("#reset").addEventListener("click", () => {
       if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
-      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, transparent: state.transparent, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
+      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, uiTheme: state.uiTheme, transparent: state.transparent, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
       state = Object.assign(defaultState(), keep);
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
       $("#confirm").checked = false;
@@ -1602,7 +1650,8 @@
     });
 
     /*__________ Contingut de la diapositiva: quines tasques van a cada columna. __________*/
-    const countMarked = () => allSections().reduce((n, s) => n + s.items.filter(i => state.marks[i.id]).length, 0);
+    const countMarked = () => allSections().reduce((n, s) => n + s.items.filter(i => state.marks[i.id] > 0).length, 0);
+    const countUnmarked = () => allSections().reduce((n, s) => n + s.items.filter(i => !state.marks[i.id]).length, 0);
 
     // Una secció es pot mostrar pel seu nom quan té 2 o més tasques, totes amb la mateixa etiqueta.
     function fullSectionLevel(section) {
@@ -1649,7 +1698,7 @@
         bg: "#edf2f5",
         text: "#13262f",
         muted: "#4a5e68",
-        dim: "#6f7f88",
+        dim: "#52646e",
         line: "#bccad2",
         labels: ["#6a5a2a", "#8a5a00", "#1f6670", "#a3452a", "#7b4a85"],
       },
@@ -1673,7 +1722,16 @@
     }
 
     function wrapLines(text, maxWidth, maxLines = Infinity) {
-      const words = text.split(/\s+/).filter(Boolean);
+      const words = text.split(/\s+/).filter(Boolean).flatMap(word => {
+        if (maxLines !== Infinity || ctx.measureText(word).width <= maxWidth) return [word];
+        const chunks = []; let part = "";
+        for (const ch of word) {
+          if (part && ctx.measureText(part + ch).width > maxWidth) { chunks.push(part); part = ""; }
+          part += ch;
+        }
+        if (part) chunks.push(part);
+        return chunks;
+      });
       const lines = [];
       let line = "";
       for (const word of words) {
@@ -1710,8 +1768,20 @@
     }
 
     let lastLayout = null;
-
-    function render() {
+    let pageTotal = 1, currentPage = 0;
+    function pageNavigation(page, total) {
+      currentPage = page; pageTotal = total;
+      $("#page-nav").hidden = total <= 1;
+      $("#page-count").textContent = `${page + 1} de ${total}`;
+      $("#prev-page").disabled = page === 0;
+      $("#next-page").disabled = page + 1 >= total;
+      $("#download").textContent = total > 1 ? "Descarregueu PNG (ZIP)" : "Descarregueu PNG";
+      canvas.setAttribute("aria-label", `Previsualització: diapositiva ${page + 1} de ${total}`);
+    }
+    $("#prev-page").addEventListener("click", () => render(currentPage - 1));
+    $("#next-page").addEventListener("click", () => render(currentPage + 1));
+    function render(requestedPage = 0) {
+      if (!Number.isInteger(requestedPage)) requestedPage = 0;
       const C = SLIDE_THEMES[state.theme] || SLIDE_THEMES.dark;
       const W = state.shape === "4:3" ? 1440 : 1920;
       const H = 1080;
@@ -1730,7 +1800,8 @@
       ctx.textAlign = "left";
 
       const markedCount = countMarked();
-      const canExport = markedCount > 0 || state.confirm;
+      const canExport = markedCount > 0 || (state.confirm && countUnmarked() > 0);
+      $("#confirm").disabled = countUnmarked() === 0;
       $("#download").disabled = !canExport;
       $("#download-pptx").disabled = !canExport;
       const notes = [];
@@ -1739,7 +1810,7 @@
       };
 
       /*__ Capçalera. __*/
-      const heading = "Com s'ha utilitzat la IA en el procés de creació";
+      const heading = "Ús de la IA en l'elaboració de la presentació";
       let headSize = wide ? 64 : 52;
       setFont(700, headSize);
       while (headSize > 36 && ctx.measureText(heading).width > contentW) {
@@ -1764,8 +1835,9 @@
       setFont(300, 22);
       const credit = "Etiquetes: Me & My Machine (Fontys) - mmmlabel.tech";
       const creditW = ctx.measureText(credit).width;
-      const showHumanLine = state.confirm && markedCount > 0;
-      const humanText = "La resta: creat sense IA.";
+      const confirmed = state.confirm && countUnmarked() > 0;
+      const showHumanLine = confirmed && markedCount > 0;
+      const humanText = `La resta de tasques aplicables: ${getLabel(0).name}.`;
       let creditY = footerBaseline;
       let humanLineY = footerBaseline;
       if (showHumanLine) {
@@ -1806,14 +1878,14 @@
         heading, headSize, byline, bylineLines, y,
         credit, creditY, showHumanLine, humanText, humanLineY,
         note, noteLines, noteTop, noteLineH,
-        top, bottom, markedCount, confirm: state.confirm, humanLabel,
+        top, bottom, markedCount, confirm: confirmed, humanLabel,
       };
 
       /*__ Estats buits. __*/
       if (markedCount === 0) {
         ctx.textAlign = "center";
         const midY = (top + bottom) / 2;
-        if (state.confirm) {
+        if (confirmed) {
           const size = 200;
           drawIcon(0, W / 2 - size / 2, midY - size / 2 - 40, size);
           setFont(700, 52);
@@ -1825,10 +1897,11 @@
         } else {
           setFont(400, 34);
           ctx.fillStyle = C.dim;
-          ctx.fillText("Marqueu les parts del procés de creació on s'ha utilitzat la IA.", W / 2, midY);
+          ctx.fillText("Classifiqueu les tasques o confirmeu que les heu fet sense IA.", W / 2, midY);
         }
         ctx.textAlign = "left";
-        lastLayout = { ...layoutBase, midY, columns: [] };
+        lastLayout = { ...layoutBase, midY, columns: [], page: 0, pageTotal: 1 };
+        pageNavigation(0, 1);
         showNotes();
         return;
       }
@@ -1870,7 +1943,7 @@
       const descFont = wide ? 21 : 18;
       const descLineH = Math.round(descFont * 1.3);
       setFont(400, descFont);
-      const wrappedDescs = state.showDescriptions ? [1, 2, 3, 4].map(level => wrapLines(getLabel(level).desc, colW, 4)) : [];
+      const wrappedDescs = state.showDescriptions ? [1, 2, 3, 4].map(level => wrapLines(getLabel(level).desc, colW)) : [];
       const maxDescLines = wrappedDescs.length ? Math.max(...wrappedDescs.map(lines => lines.length)) : 0;
       const descStartY = labelStartY + (maxLabelLines - 1) * labelLineH + 34;
 
@@ -1885,52 +1958,62 @@
       // Calcula la disposició de les tasques d'una columna i quantes hi caben.
       function fitColumn(entries) {
         setFont(400, itemFont);
-        const laidOut = entries.map(t => wrapLines(t, colW, 2));
+        const laidOut = entries.map(t => wrapLines(t, colW));
         let iy = listTop, drawn = 0;
         for (let i = 0; i < laidOut.length; i++) {
           const need = laidOut[i].length * lineH + (i ? itemGap : 0);
-          const reserve = i < laidOut.length - 1 ? lineH + itemGap : 0; // Espai per a "+N més".
-          if (iy + need + reserve > bottom) break;
+          const reserve = 0;
+          if (iy + need + reserve > bottom && drawn > 0) break;
           iy += need;
           drawn++;
         }
         return { laidOut, drawn };
       }
 
+      const groups = [];
+      for (let level = 1; level <= 4; level++) {
+        const candidates = SECTIONS.filter(s => fullSectionLevel(s) === level).sort((a,b) => b.items.length-a.items.length);
+        const grouped = new Set(state.groupSections ? candidates.map(s => s.id) : []);
+        let items = columnEntries(level, grouped);
+        const autoGrouped = [];
+        if (!state.groupSections) {
+          for (const section of candidates) {
+            if (fitColumn(items).drawn === items.length) break;
+            grouped.add(section.id);
+            autoGrouped.push(section.name);
+            items = columnEntries(level, grouped);
+          }
+        }
+        if (autoGrouped.length) notes.push(`A «${getLabel(level).name}», es mostren aquests blocs sencers amb el seu nom: ${joinWords(autoGrouped)}.`);
+        const pages = [];
+        for (let offset = 0; offset < items.length;) {
+          const fit = fitColumn(items.slice(offset));
+          const size = Math.max(1, fit.drawn);
+          pages.push(items.slice(offset, offset + size));
+          offset += size;
+        }
+        groups.push(pages);
+      }
+      const total = Math.max(1, ...groups.map(g => g.length));
+      const page = Math.max(0, Math.min(requestedPage, total - 1));
+      pageNavigation(page, total);
+      if (total > 1) {
+        notes.push(`Les tasques es reparteixen en ${total} diapositives per conservar la informació. El PPTX inclou totes les diapositives; el ZIP conté un PNG per diapositiva.`);
+        setFont(400, 22);
+        ctx.fillStyle = C.muted;
+        ctx.textAlign = "right";
+        ctx.fillText(`${page + 1}/${total}`, W - M, 100);
+        ctx.textAlign = "left";
+      }
       const layoutCols = [];
       for (let level = 1; level <= 4; level++) {
         const x = M + (level - 1) * (colW + gap);
         const labelName = getLabel(level).name;
-
-        // Agrupa seccions completes sempre (si la casella està marcada) o, de més gran a més petita, fins que càpiga.
-        const candidates = SECTIONS.filter(s => fullSectionLevel(s) === level).sort((a, b) => b.items.length - a.items.length);
-        const grouped = new Set(state.groupSections ? candidates.map(s => s.id) : []);
-        let items = columnEntries(level, grouped);
-        let fit = fitColumn(items);
-        const autoGrouped = [];
-        if (!state.groupSections) {
-          for (const section of candidates) {
-            if (fit.drawn === items.length) break;
-            grouped.add(section.id);
-            autoGrouped.push(section);
-            items = columnEntries(level, grouped);
-            fit = fitColumn(items);
-          }
-        }
-        if (autoGrouped.length === 1) {
-          const s = autoGrouped[0];
-          notes.push(`Per encabir-ho a la columna "${labelName}", ${joinWords(s.items.map(i => i.name))} es mostren com a "${s.name}". Marqueu "Agrupeu blocs de tasques sencers" per fer-ho sempre.`);
-        } else if (autoGrouped.length > 1) {
-          notes.push(`Per encabir-ho a la columna "${labelName}", algunes tasques es mostren pel nom del bloc: ${joinWords(autoGrouped.map(s => `"${s.name}"`))}.`);
-        }
-        const hidden = items.length - fit.drawn;
-        if (hidden > 0) {
-          const tip = state.shape === "4:3" ? " Canvieu a 16:9 o etiqueteu menys tasques per mostrar-los tots." : " Etiqueteu menys tasques per mostrar-los tots.";
-          notes.push(`${plural(hidden, "element", "elements")} de la columna "${labelName}" no ${hidden === 1 ? "hi cap" : "hi caben"} i ${hidden === 1 ? "apareix" : "apareixen"} com a "+${hidden} més".${tip}`);
-        }
-
+        const items = groups[level - 1][page] || [];
+        const fit = fitColumn(items);
+        const hidden = 0;
         const empty = items.length === 0;
-        const alpha = empty ? (state.transparent ? 0.35 : 0.25) : 1;
+        const alpha = empty ? 0.55 : 1;
 
         layoutCols.push({
           level, x, labelName,
@@ -1985,7 +2068,7 @@
         ...layoutBase, gap, colW, iconSize, axisY,
         labelFont, labelLineH, labelStartY, itemFont, lineH, itemGap, listTop,
         showDescriptions: state.showDescriptions, descFont, descLineH, descStartY, maxDescLines,
-        columns: layoutCols,
+        columns: layoutCols, page, pageTotal: total,
       };
       showNotes();
     }
@@ -2086,8 +2169,7 @@
       return out;
     }
 
-    function buildPptxBlob() {
-      const L = lastLayout;
+    function buildPptxParts(L) {
       const EMU = px => Math.round(px * 6350);
       const SZ = px => Math.round(px * 50);
       const hex6 = c => c.replace("#", "").toUpperCase();
@@ -2118,6 +2200,10 @@
       };
 
       // Títol i subtítol
+      if (L.pageTotal > 1) txBox({
+        name: "Número de diapositiva", x: L.W - L.M - 200, y: 76, w: 200, h: 36, align: "r",
+        paragraphs: [{ text: `${L.page + 1}/${L.pageTotal}`, size: 22, bold: false, color: L.C.muted }],
+      });
       txBox({
         name: "Títol", x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
         paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
@@ -2145,7 +2231,7 @@
         } else {
           txBox({
             name: "Indicació", x: L.M, y: L.midY - 32, w: L.contentW, h: 64, align: "ctr",
-            paragraphs: [{ text: "Marqueu les parts del procés de creació on s'ha utilitzat la IA.", size: 34, bold: false, color: L.C.dim }],
+            paragraphs: [{ text: "Classifiqueu les tasques o confirmeu que les heu fet sense IA.", size: 34, bold: false, color: L.C.dim }],
           });
         }
       } else {
@@ -2349,6 +2435,25 @@
         ...[0, 1, 2, 3, 4].map(i => ({ name: `ppt/media/icon${i}.png`, data: dataUrlToBytes(ICONS[i]) })),
       ];
 
+      return { files, slideXml, slideRelsXml, contentTypesXml, presentationXml, presentationRelsXml };
+    }
+    function buildPptxBlob() {
+      const restore = currentPage;
+      const total = pageTotal;
+      const parts = [];
+      try {
+        for (let i = 0; i < total; i++) { render(i); parts.push(buildPptxParts(lastLayout)); }
+      } finally { render(restore); }
+      const first = parts[0];
+      const files = first.files.filter(f => !["[Content_Types].xml","ppt/presentation.xml","ppt/_rels/presentation.xml.rels","ppt/slides/slide1.xml","ppt/slides/_rels/slide1.xml.rels"].includes(f.name));
+      const ids = parts.map((p,i) => `<p:sldId id="${256+i}" r:id="rId${4+i}"/>`).join("");
+      const rels = parts.map((p,i) => `<Relationship Id="rId${4+i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i+1}.xml"/>`).join("");
+      const overrides = parts.map((p,i) => `<Override PartName="/ppt/slides/slide${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("");
+      const add = (name, value) => files.push({name,data:strToBytes(value)});
+      add("[Content_Types].xml", first.contentTypesXml.replace(/<Override PartName="\/ppt\/slides\/slide1\.xml"[^>]*\/>/, overrides));
+      add("ppt/presentation.xml", first.presentationXml.replace(/<p:sldIdLst>.*?<\/p:sldIdLst>/, `<p:sldIdLst>${ids}</p:sldIdLst>`));
+      add("ppt/_rels/presentation.xml.rels", first.presentationRelsXml.replace(/<Relationship Id="rId2"[^>]*\/>/, rels));
+      parts.forEach((p,i) => { add(`ppt/slides/slide${i+1}.xml`, p.slideXml); add(`ppt/slides/_rels/slide${i+1}.xml.rels`, p.slideRelsXml); });
       return new Blob([buildZip(files)], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
     }
 
@@ -2364,22 +2469,31 @@
     }
 
     $("#download").addEventListener("click", () => {
-      render();
-      canvas.toBlob(blob => {
-        if (!blob) { $("#status").textContent = "Ho sentim, aquest navegador no ha pogut generar la imatge."; return; }
-        triggerDownload(blob, `${exportBaseName()}.png`);
-        $("#status").textContent = `Imatge PNG desada (${canvas.width}×${canvas.height}).`;
-      }, "image/png");
+      const restore = currentPage;
+      try {
+        render(restore);
+        const total = pageTotal;
+        const files = [];
+        for (let i = 0; i < total; i++) {
+          render(i);
+          const data = dataUrlToBytes(canvas.toDataURL("image/png"));
+          files.push({ name: `${exportBaseName()}${total > 1 ? "-" + (i + 1) : ""}.png`, data });
+        }
+        if (total === 1) triggerDownload(new Blob([files[0].data], {type:"image/png"}), files[0].name);
+        else triggerDownload(new Blob([buildZip(files)], {type:"application/zip"}), `${exportBaseName()}.zip`);
+        $("#status").textContent = total === 1 ? "Imatge PNG desada." : `${total} imatges PNG desades en un ZIP.`;
+      } catch(e) { $("#status").textContent = "No s'ha pogut generar la imatge PNG."; }
+      finally { render(restore); }
     });
 
     $("#download-pptx").addEventListener("click", () => {
       try {
-        render();
+        render(currentPage);
         const blob = buildPptxBlob();
         triggerDownload(blob, `${exportBaseName()}.pptx`);
-        $("#status").textContent = `Presentació PPTX desada (${state.shape}).`;
+        $("#status").textContent = `Presentació PPTX desada (${pageTotal} ${pageTotal === 1 ? "diapositiva" : "diapositives"}).`;
       } catch (e) {
-        $("#status").textContent = "Ho sentim, aquest navegador no ha pogut generar el PPTX.";
+        $("#status").textContent = "No s'ha pogut generar el PPTX.";
       }
     });
 
