@@ -945,8 +945,8 @@
     progress::-webkit-progress-bar { background:var(--line); } progress::-webkit-progress-value { background:var(--accent); } progress::-moz-progress-bar { background:var(--accent); }
     .progress-detail { font-size:var(--work-small); color:var(--text-muted); margin:.4rem 0 0; }
     .columns-axis { display:grid; grid-template-columns:minmax(0,auto) minmax(12px,1fr) minmax(0,auto); align-items:center; gap:.7rem; font-size:var(--work-small); color:var(--text-muted); }
-    .columns-axis>span:first-child,.columns-axis>span:last-child { min-width:0; overflow-wrap:anywhere; }
-    .columns-axis>span:last-child { text-align:right; }
+    .columns-axis>span:first-child,.columns-axis>span:nth-child(3) { min-width:0; overflow-wrap:anywhere; }
+    .columns-axis>span:nth-child(3) { text-align:right; }
     .columns-axis>span:nth-child(2) { border-top:1px solid var(--line-strong); }
     .columns-axis>.axis-vertical { display:none; }
     :root[data-theme="dark"] .columns-axis, :root[data-theme="black"] .columns-axis { color:#A3A3A3; }
