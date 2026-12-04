@@ -2653,6 +2653,7 @@ SOFTWARE.
 
       let nextId = 2;
       const shapes = [];
+      const decorativeExt = `<a:extLst><a:ext uri="{C183D7F6-B498-43B3-948B-1728B52AA6E4}"><adec:decorative xmlns:adec="http://schemas.microsoft.com/office/drawing/2017/decorative" val="1"/></a:ext></a:extLst>`;
 
       const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", spaceAfterPt = 0, isTitle = false }) => {
         const id = nextId++;
@@ -2680,13 +2681,13 @@ SOFTWARE.
         if (L.iconFrame) {
           const f = iconFrameBounds(x,y,size);
           const frameId = nextId++;
-          shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${frameId}" name="${escapeXML("Marc de " + name)}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(f.x+.5)}" y="${EMU(f.y+.5)}"/><a:ext cx="${EMU(f.w-1)}" cy="${EMU(f.h-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="${hex6(L.C.iconFrameColor)}"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
+          shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${frameId}" name="${escapeXML("Marc de " + name)}">${decorativeExt}</p:cNvPr><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(f.x+.5)}" y="${EMU(f.y+.5)}"/><a:ext cx="${EMU(f.w-1)}" cy="${EMU(f.h-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="${hex6(L.C.iconFrameColor)}"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
         }
       };
 
       const arrowLine = ({ x1, x2, y, color }) => {
         const id = nextId++;
-        shapes.push(`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Eix IA"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EMU(x1)}" y="${EMU(y)}"/><a:ext cx="${EMU(x2 - x1)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="${hex6(color)}"/></a:solidFill><a:tailEnd type="triangle" w="med" len="med"/></a:ln></p:spPr></p:cxnSp>`);
+        shapes.push(`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Eix IA">${decorativeExt}</p:cNvPr><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EMU(x1)}" y="${EMU(y)}"/><a:ext cx="${EMU(x2 - x1)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="${hex6(color)}"/></a:solidFill><a:tailEnd type="triangle" w="med" len="med"/></a:ln></p:spPr></p:cxnSp>`);
       };
 
       // Títol i subtítol
