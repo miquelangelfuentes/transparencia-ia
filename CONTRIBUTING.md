@@ -6,7 +6,7 @@ Abans de modificar o redistribuir el recurs, llegiu [LICENSE-SCOPE.md](LICENSE-S
 
 - index.html: interfície, estils, estat local, classificació, renderització canvas, exportació PNG/ZIP i generació OOXML del PPTX.
 - mmmlabel.html: guia de l'escala i descàrrega de les etiquetes.
-- mmmlabels/: cinc etiquetes, sis variants i formats PNG, SVG i PDF.
+- mmmlabels/: cinc etiquetes, set variants i formats PNG, SVG i PDF.
 - transparencia-projecte.html: autoria i declaració d'ús d'IA.
 
 ## Modificacions habituals
@@ -20,4 +20,4 @@ Abans de modificar o redistribuir el recurs, llegiu [LICENSE-SCOPE.md](LICENSE-S
 
 ## Proves abans de publicar
 
-Obriu index.html i mmmlabel.html localment o amb `python -m http.server 8000`. Comproveu el mode clar, fosc i negre; l'amplada mòbil; la navegació amb Tab, Enter, Escape i les dreceres; la classificació, l'edició i el reinici; l'alternativa textual amb una diapositiva buida, una sense IA i diverses diapositives; el PNG i el PPTX en un visor; la descàrrega de les sis variants. Executeu axe-core amb contingut generat i feu una prova amb lector de pantalla. No publiqueu una puntuació d'accessibilitat sense verificar-la.
+Obriu index.html i mmmlabel.html localment o amb `python -m http.server 8000`. Comproveu el mode clar, fosc i negre; l'amplada mòbil; la navegació amb Tab, Enter, Escape i les dreceres; la classificació, l'edició i el reinici; l'alternativa textual amb una diapositiva buida, una sense IA i diverses diapositives; el PNG i el PPTX en un visor; la descàrrega de les set variants. Executeu axe-core amb contingut generat i feu una prova amb lector de pantalla. No publiqueu una puntuació d'accessibilitat sense verificar-la.

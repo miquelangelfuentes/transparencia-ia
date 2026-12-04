@@ -8,7 +8,7 @@ for(const s of [a,b,d]) for(const m of s.matchAll(/<script[^>]*>([\s\S]*?)<\/scr
 const groups=JSON.parse(b.match(/const groups = (\{[^\n]+\});/)[1]);
 const listed=Object.values(groups).flat();
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name).split(path.sep).join('/')]);
-assert.equal(Object.keys(groups).length,66);assert.equal(listed.length,330);assert.equal(new Set(listed).size,330);assert.deepEqual([...listed].sort(),walk('mmmlabels').sort());
+assert.equal(Object.keys(groups).length,77);assert.equal(listed.length,385);assert.equal(new Set(listed).size,385);assert.deepEqual([...listed].sort(),walk('mmmlabels').sort());
 const map=s=>s.match(/const ICONS_INVERTED = \{[\s\S]*?\n    \};/)[0];assert.equal(map(a),map(b));
 const extract=(x,y)=>a.slice(a.indexOf(x),a.indexOf(y));
 const mk=tag=>({tag,children:[],textContent:'',append(n){this.children.push(n)},replaceChildren(){this.children=[]},querySelectorAll(sel){const tags=sel.split(','),nodes=[];function visit(n){if(tags.includes(n.tag))nodes.push(n);n.children.forEach(visit)}this.children.forEach(visit);return nodes}});

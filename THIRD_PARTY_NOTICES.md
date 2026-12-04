@@ -10,7 +10,7 @@
 ## Me & My Machine (MMM)
 
 - Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
-- Ús: cinc etiquetes en sis variants (330 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant invertida és la predeterminada.
+- Ús: cinc etiquetes en set variants (385 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant invertida és la predeterminada.
 - Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència GPL v3 del codi propi no els cobreix.
 
 ## Inter
@@ -21,7 +21,7 @@
 
 El codi propi de l'adaptació es regeix per la GNU GPL v3 (GPL-3.0-only), amb text íntegre a [LICENSE](LICENSE) i abast delimitat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). La llicència no substitueix ni amplia els permisos de tercers.
 
-Les variants en color amb vora negra, blanca i transparent s'han ajustat per eliminar el color residual entre els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquesta adaptació no modifica les condicions d'ús dels originals.
+Les variants en color amb vora negra, blanca, grisa (#A3A3A3) i transparent s'han ajustat per eliminar el color residual entre el centre i els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquesta adaptació no modifica les condicions d'ús dels originals.
 
 ## Altres elements gràfics
 
