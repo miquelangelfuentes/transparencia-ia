@@ -5,7 +5,7 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 ## Com funciona
 
 1. **Dades de la presentació (opcional):** afegeix el títol, el teu nom i una nota breu.
-2. **Classificació de tasques:** fes clic a cada tasca (o arrossega-la, o fes servir les tecles `1`–`4` i `0`) per indicar el grau d'intervenció de la IA, o afegeix-ne de personalitzades.
+2. **Classificació de tasques:** parteix d'una llista de tasques habituals d'una presentació (recerca, planificació, redacció, imatges, accessibilitat, etc.) o afegeix-ne de pròpies; per a cadascuna on hagi intervingut la IA, fes-hi clic (o arrossega-la, o prem `1`–`4` per assignar-li un nivell de l'escala i `0` per deixar-la sense etiquetar).
 3. **Confirmació i exportació:** marca si la resta de tasques s'han creat sense IA, tria el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia i el tema (`Fosc`, `Clar` o fons transparent), i descarrega la diapositiva en PNG tal com es veu a la previsualització.
 
 ## Característiques
@@ -28,9 +28,11 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 ## Ús en local i allotjament web
 
 - **En local:** descarrega o clona el repositori i obre [`index.html`](index.html) al navegador.
-- **Al web (GitHub Pages):** el repositori ja inclou `.nojekyll` i `index.html` a l'arrel, llest per servir-se directament com a lloc estàtic des de la branca `main` (`Settings → Pages`).
+- **Al web (GitHub Pages):** el repositori conté `index.html` i `.nojekyll` a l'arrel i es pot publicar directament com a lloc estàtic des de `Settings → Pages` (branca `main`, carpeta `/ (root)`).
 
 ## Crèdits i reutilització
+
+Aquesta adaptació en català es comparteix lliurement amb finalitat educativa i divulgativa; si la reutilitzes o n'allotges una còpia, mantén els crèdits a les fonts originals:
 
 - **Generador original:** [LearnWithAI.org — AI disclosure slide generator](https://learnwithai.org/ai_discloser/) (recurs educatiu obert; els autors demanen citar *LearnWithAI.org*).
 - **Etiquetes i icones Me & My Machine:** [mmmlabel.tech](https://mmmlabel.tech), Fontys University of Applied Sciences (ús lliure i gratuït).
