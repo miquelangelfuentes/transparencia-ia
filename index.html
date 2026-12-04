@@ -944,7 +944,17 @@
     .column-head img { width:44px; height:44px; }
     .column-head .name { font-size:var(--work-small); overflow-wrap:anywhere; }
     .column-count { color:var(--text-muted); font-size:var(--work-small); font-variant-numeric:tabular-nums; }
-    .column .desc { display:none; }
+    .column .desc {
+      display:block;
+      font-size:var(--work-small);
+      line-height:1.55;
+      color:var(--text-muted);
+      margin:2px 0 8px;
+      overflow-wrap:break-word;
+    }
+    .column .chips { margin-top:auto; }
+    .column .column-head { min-width:0; }
+    .column .column-head .name { line-height:1.35; }
     .column .chips { align-items:stretch; }
     .chip { border-radius:6px; min-height:36px; overflow-wrap:anywhere; }
     .column .chip { width:100%; padding:6px; }
