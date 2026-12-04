@@ -41,7 +41,9 @@ async function tabWalk(name){
  const noFocus=visits.filter(v=>!v.visible);assert.equal(noFocus.length,0,'Focus-visible missing: '+JSON.stringify(noFocus));
 }
 async function axSnapshot(name){const cdp=await context.newCDPSession(page);await cdp.send('Accessibility.enable');const {nodes}=await cdp.send('Accessibility.getFullAXTree');await fs.writeFile(path.join(dir,name+'-ax.json'),JSON.stringify(nodes,null,2));await cdp.detach();return nodes.filter(n=>!n.ignored)}
-async function download(selector,file){try{const [dl]=await Promise.all([page.waitForEvent('download',{timeout:45000}),press(selector)]);await dl.saveAs(path.join(dir,file));return file}catch(e){const status=await q('#status,#download-status').first().textContent().catch(()=>null);throw Error(file+': '+e.message+'; status='+status)}}
+// Blink throttles bursts of downloads. Pace this stress test like separate user actions.
+let lastDownload=0;
+async function download(selector,file){try{const pause=Math.max(0,1200-(Date.now()-lastDownload));if(pause)await new Promise(r=>setTimeout(r,pause));const [dl]=await Promise.all([page.waitForEvent('download',{timeout:30000}),press(selector)]);await dl.saveAs(path.join(dir,file));lastDownload=Date.now();return file}catch(e){const status=await q('#status,#download-status').first().textContent().catch(()=>null);throw Error(file+': '+e.message+'; status='+status)}}
 try{
  await page.goto(url);await q('#aspects .chip').first().waitFor();
  await check('generator full Tab traversal',()=>tabWalk('generator'));
