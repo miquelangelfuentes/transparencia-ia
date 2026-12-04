@@ -4,12 +4,13 @@
 
 - Origen: [LearnWithAI.org](https://learnwithai.org/ai_discloser/), Universitat de Maine.
 - Ús: adaptació de l'estructura, la interfície i la renderització del generador.
-- Condicions: el [web de LearnWithAI](https://learnwithai.org/index.html) indica que els materials són gratuïts i anima a citar-ne la font. No s'ha pogut verificar una llicència específica del codi del generador que autoritzi explícitament la modificació i redistribució. L'accés gratuït no equival a una llicència de programari obert. Per redistribuir el codi original o les seves adaptacions, cal confirmar les condicions amb els titulars.
+- Autor del generador original: Jon Ippolito, LearnWithAI.org (Universitat de Maine).
+- Permís: en una conversa de LinkedIn del 4 de desembre de 2026, l’autor va respondre afirmativament a una petició de crear una versió en una altra llengua amb la citació de l’original; l’adaptador va especificar que volia fer la traducció catalana. [Conversa original](https://lnkd.in/p/d2GgV7fa). Evidència aportada pel responsable de l’adaptació. Aquesta resposta dona suport a l’adaptació amb atribució; no especifica una llicència lliure general per al codi preexistent ni autoritza expressament la redistribució per tercers. Es manté la delimitació de la GPL al codi propi.
 
 ## Me & My Machine (MMM)
 
 - Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
-- Ús: cinc icones PNG incrustades i adaptació lingüística de l'escala. Els 110 fitxers originals, en color i negre transparent (PNG, SVG i PDF), es conserven a [`mmmlabels/`](mmmlabels/) sense modificacions.
+- Ús: cinc etiquetes en sis variants (330 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant invertida és la predeterminada.
 - Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència GPL v3 del codi propi no els cobreix.
 
 ## Inter
@@ -21,3 +22,9 @@
 El codi propi de l'adaptació es regeix per la GNU GPL v3 (GPL-3.0-only), amb text íntegre a [LICENSE](LICENSE) i abast delimitat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). La llicència no substitueix ni amplia els permisos de tercers.
 
 Les variants en color amb vora negra, blanca i transparent s'han ajustat per eliminar el color residual entre els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquesta adaptació no modifica les condicions d'ús dels originals.
+
+## Altres elements gràfics
+
+- Favicon SVG i PNG: gràfic geomètric inclòs en el projecte; la procedència exacta de l’original no s’ha pogut documentar. No se n’afirma una autoria independent sense evidència.
+- Quatre pictogrames SVG d’interfície: formes geomètriques incrustades a index.html; no consta cap biblioteca externa ni atribució específica. Cal confirmar-ne l’origen.
+- Diapositiva d’exemple: composició del projecte que incorpora les etiquetes MMM; se’n conserva el crèdit.

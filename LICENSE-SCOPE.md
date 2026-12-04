@@ -4,6 +4,8 @@ El codi font propi d'aquesta adaptació sobre el qual el titular pot concedir dr
 
 Aquesta llicència no concedeix drets sobre el generador original de LearnWithAI.org, els materials i les icones de Me & My Machine (MMM), la tipografia Inter ni altres recursos de tercers. Consulteu [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). La disponibilitat del repositori no substitueix els permisos necessaris per modificar o redistribuir els materials de tercers.
 
+El responsable de l’adaptació ha aportat una resposta favorable de Jon Ippolito a la petició de crear una versió en una altra llengua amb atribució ([conversa de LinkedIn](https://lnkd.in/p/d2GgV7fa), 4/12/2026). Aquesta evidència no amplia l’abast de la GPL al codi preexistent ni a les etiquetes MMM.
+
 Les versions distribuïdes anteriorment sota MIT mantenen els permisos que ja s'havien concedit. L'avís original es conserva a [licenses/MIT-previous.txt](licenses/MIT-previous.txt).
 
 ## English

@@ -9,6 +9,7 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="author" content="Miquel Àngel Fuentes Arjona">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Creeu una diapositiva inicial per explicar de manera transparent com s'ha utilitzat la IA generativa en el procés de creació, amb les etiquetes Me &amp; My Machine en català.">
   <title>Generador de diapositives de transparència d'IA</title>
@@ -1053,6 +1054,12 @@
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
     .license-links { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin:.8rem 0 .25rem; font-weight:600; }
     .license-scope { margin:0; color:var(--text-muted); line-height:1.55; }
+    .privacy-note { margin-top:.65rem; }
+    .text-preview { margin-top:.75rem; font-size:var(--work-small); color:var(--text); overflow-wrap:anywhere; }
+    .text-preview summary { cursor:pointer; font-weight:600; }
+    .text-preview h4 { margin:.6rem 0 .2rem; }
+    .text-preview p,.text-preview ul { margin:.35rem 0; }
+    .text-preview ul { padding-inline-start:1.4rem; }
   </style>
 </head>
 
@@ -1078,7 +1085,7 @@
     <main class="form-column">
       <header class="intro">
         <h1>Generador de diapositives</h1>
-        <p>Classifiqueu les tasques segons la participació de la IA i exporteu la diapositiva.</p>
+        <p>Classifiqueu les tasques segons la participació de la IA i exporteu la diapositiva. Les etiquetes descriuen el procés, no la qualitat del resultat.</p>
       </header>
 
       <section class="step" aria-labelledby="step1">
@@ -1097,6 +1104,7 @@
             <input type="text" id="note" maxlength="110" placeholder="La IA ha fet l'esborrany de les notes; s'ha reescrit cada frase manualment." autocomplete="off">
           </div>
         </div>
+        <p class="help privacy-note">El títol, el nom, la nota i les tasques es desen en aquest navegador fins que reinicieu el formulari o esborreu les dades del web. No s’envien a cap servei extern. Podeu deixar el nom en blanc per exportar sense identificar-vos. En un dispositiu compartit, eviteu dades personals i reinicieu el formulari quan acabeu.</p>
       </section>
 
       <section class="step" aria-labelledby="step2">
@@ -1145,12 +1153,13 @@
     <aside id="preview" class="preview-column" aria-label="Previsualització de la diapositiva">
       <div class="preview-heading"><h2>Previsualització</h2><button class="text-btn expand-preview" id="expand-preview" type="button" aria-label="Amplieu la previsualització"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg> Amplieu</button></div>
       <div class="preview-card">
-        <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA"></canvas>
+        <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA" aria-describedby="slide-text"></canvas>
         <div id="page-nav" class="page-nav" hidden>
           <button type="button" class="btn" id="prev-page" aria-label="Diapositiva anterior">Anterior</button>
           <span id="page-count" aria-live="polite"></span>
           <button type="button" class="btn" id="next-page" aria-label="Diapositiva següent">Següent</button>
         </div>
+        <details class="text-preview"><summary>Versió textual de la diapositiva</summary><div id="slide-text"></div></details>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div class="export-panel"><h3>Exportació</h3>
         <div class="actions">
@@ -1225,6 +1234,7 @@
 </section>
       </div>
       <footer class="credits">
+        <p class="project-credit">Adaptació catalana: Miquel Àngel Fuentes Arjona. Amb el suport d'IA generativa durant el desenvolupament. <a href="transparencia-projecte.html">Declaració d'ús d'IA i procés de revisió</a>.</p>
         Adaptació en català del generador de <a href="https://learnwithai.org/ai_discloser/" target="_blank" rel="noopener">LearnWithAI.org</a>. Etiquetes basades en <a href="https://mmmlabel.tech" target="_blank" rel="noopener">Me &amp; My Machine</a> (Fontys University of Applied Sciences). <a href="mmmlabel.html">Guia en català de les etiquetes MMM</a>. Tipografia Inter de Rasmus Andersson (SIL OFL 1.1).
         <p class="license-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> <span aria-hidden="true">·</span> <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions" target="_blank" rel="noopener">Codi font</a></p><p class="license-scope">Llicència aplicable al codi propi. Els recursos de tercers mantenen les seves condicions originals. <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener">Abast de la llicència</a>.</p>
       </footer>
@@ -1237,7 +1247,8 @@
   </nav>
   <dialog id="zoom-dialog" aria-label="Previsualització ampliada">
     <div class="zoom-toolbar"><h2>Previsualització ampliada</h2><label for="zoom-range">Zoom <output id="zoom-value">100%</output></label><input id="zoom-range" type="range" min="100" max="200" step="10" value="100"><button type="button" class="btn" id="close-zoom">Tanqueu</button></div>
-    <div class="zoom-viewport"><canvas id="zoom-canvas" width="1920" height="1080" role="img" aria-label="Diapositiva ampliada"></canvas></div>
+    <div class="zoom-viewport"><canvas id="zoom-canvas" width="1920" height="1080" role="img" aria-label="Diapositiva ampliada" aria-describedby="zoom-text"></canvas></div>
+    <p id="zoom-text" class="visually-hidden"></p>
   </dialog>
   <div id="hint" role="tooltip" aria-hidden="true"></div>
   <div id="picker" role="dialog" hidden></div>
@@ -1276,7 +1287,7 @@
 
     const BASE_LABELS = [
       { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Elaborat sense utilitzar IA generativa.", color: "#e3d6a4" },
-      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina.", color: "#e5ac23" },
+      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA ha donat suport a la tasca, fins i tot intensament, però l'esforç humà ha estat superior.", color: "#e5ac23" },
       { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu.", color: "#b5dcdc" },
       { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat.", color: "#f8a07b" },
       { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions.", color: "#cc9cc7" },
@@ -2145,6 +2156,34 @@
 
     let lastLayout = null;
     let pageTotal = 1, currentPage = 0;
+    // Alternativa textual derivada de la mateixa maquetació que el PNG i el PPTX.
+    function updateTextPreview(L) {
+      const root = $("#slide-text");
+      root.replaceChildren();
+      const add = (tag, text, parent = root) => {
+        const node = document.createElement(tag); node.textContent = text; parent.append(node); return node;
+      };
+      add("p", L.heading);
+      if (L.byline) add("p", L.byline);
+      add("p", "Diapositiva " + (L.page + 1) + " de " + L.pageTotal);
+      if (!L.markedCount) {
+        add("p", L.confirm ? L.humanLabel.name + ": " + L.humanLabel.desc : "Classifiqueu les tasques o confirmeu que les heu fet sense IA.");
+      } else {
+        for (const col of L.columns) {
+          add("h4", col.labelName);
+          if (L.showDescriptions) add("p", col.desc);
+          if (col.empty) add("p", "Cap tasca en aquesta diapositiva.");
+          else {
+            const list = document.createElement("ul"); root.append(list);
+            col.drawnItems.forEach(item => add("li", item, list));
+          }
+        }
+      }
+      if (L.note) add("p", L.note);
+      if (L.showHumanLine) add("p", L.humanText);
+      add("p", L.credit);
+      $("#zoom-text").textContent = root.innerText || Array.from(root.querySelectorAll("p,h4,li")).map(n => n.textContent).join(". ");
+    }
     function pageNavigation(page, total) {
       currentPage = page; pageTotal = total;
       $("#page-nav").hidden = total <= 1;
@@ -2280,6 +2319,7 @@
         ctx.textAlign = "left";
         lastLayout = { ...layoutBase, midY, columns: [], page: 0, pageTotal: 1 };
         pageNavigation(0, 1);
+        updateTextPreview(lastLayout);
         showNotes();
         syncZoom();
         return;
@@ -2400,7 +2440,7 @@
         const fit = fitColumn(items);
         const hidden = 0;
         const empty = items.length === 0;
-        const alpha = empty ? 0.72 : 1;
+        const alpha = 1;
 
         layoutCols.push({
           level, x, labelName,
@@ -2432,7 +2472,7 @@
         if (empty) {
           setFont(400, itemFont);
           ctx.fillStyle = C.dim;
-          ctx.globalAlpha = 0.6;
+          ctx.globalAlpha = 1;
           ctx.fillText("—", x, iy + lineH);
           ctx.globalAlpha = 1;
           continue;
@@ -2457,6 +2497,7 @@
         showDescriptions: state.showDescriptions, descFont, descLineH, descStartY, maxDescLines,
         columns: layoutCols, page, pageTotal: total,
       };
+      updateTextPreview(lastLayout);
       showNotes();
       syncZoom();
     }
@@ -2588,7 +2629,7 @@
       const picBox = ({ rId, name, x, y, size, alpha = 1 }) => {
         const id = nextId++;
         const alphaTag = alpha < 1 ? `<a:alphaModFix amt="${Math.round(alpha * 100000)}"/>` : "";
-        shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+        shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}" descr="${escapeXML("Etiqueta MMM: " + name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
         if (L.iconFrame) {
           const f = iconFrameBounds(x,y,size);
           const frameId = nextId++;
@@ -2649,7 +2690,7 @@
             lineBox("Descripció "+col.level, col.wrappedDesc, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
           }
           if (col.empty) {
-            lineBox("Tasques "+col.level, ["—"], col.x, L.listTop+L.lineH, L.colW, L.itemFont, L.lineH, L.C.dim, false, .6);
+            lineBox("Tasques "+col.level, ["—"], col.x, L.listTop+L.lineH, L.colW, L.itemFont, L.lineH, L.C.dim, false, 1);
           } else {
             let iy=L.listTop;
             col.wrappedItems.forEach((lines,i)=>{
