@@ -9,7 +9,7 @@
 ## Me & My Machine (MMM)
 
 - Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
-- Ús: cinc icones PNG incrustades i adaptació lingüística de l'escala.
+- Ús: cinc icones PNG incrustades i adaptació lingüística de l'escala. Les cinc icones de 512 × 512 px de l'arxiu original també es conserven a [`assets/mmm/`](assets/mmm/), amb una còpia conjunta en ZIP.
 - Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència GPL v3 del codi propi no els cobreix.
 
 ## Inter

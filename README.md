@@ -39,7 +39,7 @@ En una presentació, podeu haver verificat les fonts sense IA, revisat el text a
 
 ## Ús en local i privacitat
 
-Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern (i [`mmmlabel.html`](mmmlabel.html) per a la traducció completa de `mmmlabel.tech`). Els fitxers contenen la tipografia Inter i les icones MMM incrustades. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
+Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern (i [`mmmlabel.html`](mmmlabel.html) per a la traducció completa de `mmmlabel.tech`). Els fitxers contenen la tipografia Inter i les icones MMM incrustades. Les cinc icones originals en color (PNG, 512 × 512 px) també es troben a [`assets/mmm/`](assets/mmm/) i es poden descarregar juntes en un [fitxer ZIP](assets/mmm/etiquetes-mmm-color.zip). Les pàgines no carreguen recursos d'Internet per funcionar; els enllaços de crèdits i dels exemples originals són referències externes opcionals. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
 
 Per allotjar-lo amb GitHub Pages, seleccioneu la branca `main` i la carpeta arrel a Settings → Pages.
 
