@@ -1,10 +1,10 @@
 <!doctype html>
 <!-- Generador de diapositives de transparència d'IA (adaptació al català de learnwithai.org/ai_discloser/ v1.4).
-     Genera una diapositiva inicial «Com s'ha utilitzat la IA en el procés de creació» a partir de les etiquetes Me & My Machine (MMM).
+     Genera una diapositiva inicial "Com s'ha utilitzat la IA en el procés de creació" a partir de les etiquetes Me & My Machine (MMM).
      Inclou selector de registre (formal / informal) i descripcions adaptades al català.
      Fitxer únic autònom: la tipografia Inter (SIL OFL 1.1, Rasmus Andersson) i les icones MMM
      (mmmlabel.tech, Fontys University of Applied Sciences) estan incrustades en base64.
-     La diapositiva es dibuixa en un canvas, de manera que la previsualització és exactament el que desa «Descarregueu PNG». -->
+     La diapositiva es dibuixa en un canvas, de manera que la previsualització és exactament el que desa "Descarregueu PNG". -->
 <html lang="ca">
 
 <head>
@@ -930,7 +930,7 @@
           <input type="text" id="custom-name" maxlength="40" placeholder="Alguna altra cosa? p. ex. Preguntes del qüestionari" autocomplete="off">
           <button class="btn" type="submit">Afegiu</button>
         </form>
-        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a «Sense etiquetar».</p>
+        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a "Sense etiquetar".</p>
       </section>
 
       <section class="step" aria-labelledby="step3">
@@ -938,8 +938,8 @@
         <label class="confirm">
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
-          <span>Tot el que queda a «Sense etiquetar» s'ha creat sense IA generativa.
-            <small>Marqueu aquesta casella per afegir una línia «<span id="confirm-label-name">Sense IA</span>» (Creat sense IA generativa) a la diapositiva.</small></span>
+          <span>Tot el que queda a "Sense etiquetar" s'ha creat sense IA generativa.
+            <small>Marqueu aquesta casella per afegir una línia "<span id="confirm-label-name">Sense IA</span>" (Creat sense IA generativa) a la diapositiva.</small></span>
         </label>
       </section>
     </main>
@@ -1246,7 +1246,7 @@
         <button type="button" class="opt" data-level="${l.level}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === l.level}" title="${l.desc}">
           <img src="${ICONS[l.level]}" alt=""><span>${l.name}</span><kbd>${l.level}</kbd>
         </button>`).join("");
-      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torneu a «Sense etiquetar» <kbd>0</kbd></button>` : "";
+      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torneu a "Sense etiquetar" <kbd>0</kbd></button>` : "";
       const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimineu aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
         <div class="picker-options">${options}</div>
@@ -1322,7 +1322,7 @@
       if (all) {
         const section = allSections().find(s => s.id === all.dataset.section);
         const ids = section.items.filter(i => !state.marks[i.id]).map(i => i.id);
-        openPicker(all, ids, `Tot «${section.name}» (${ids.length})`);
+        openPicker(all, ids, `Tot "${section.name}" (${ids.length})`);
         return;
       }
       const chip = e.target.closest(".chip");
@@ -1434,7 +1434,7 @@
       if (!el) return null;
       const column = el.closest("#columns .column");
       if (column) return column;
-      // Qualsevol punt de la zona de la safata retorna la tasca a «Sense etiquetar».
+      // Qualsevol punt de la zona de la safata retorna la tasca a "Sense etiquetar".
       return el.closest("#aspects, .tray-head, #no-results, #all-sorted") ? $("#aspects") : null;
     }
 
@@ -1644,7 +1644,7 @@
         line: "#767682",
         labels: BASE_LABELS.map(l => l.color),
       },
-      // «Cool mist»: colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
+      // "Cool mist": colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
       light: {
         bg: "#edf2f5",
         text: "#13262f",
@@ -1838,7 +1838,7 @@
       const colW = (contentW - 3 * gap) / 4;
       const iconSize = wide ? 124 : 104;
 
-      // Eix damunt les icones: fletxa «més IA».
+      // Eix damunt les icones: fletxa "més IA".
       const axisY = top - 34;
       ctx.strokeStyle = C.line;
       ctx.lineWidth = 2;
@@ -1889,7 +1889,7 @@
         let iy = listTop, drawn = 0;
         for (let i = 0; i < laidOut.length; i++) {
           const need = laidOut[i].length * lineH + (i ? itemGap : 0);
-          const reserve = i < laidOut.length - 1 ? lineH + itemGap : 0; // Espai per a «+N més».
+          const reserve = i < laidOut.length - 1 ? lineH + itemGap : 0; // Espai per a "+N més".
           if (iy + need + reserve > bottom) break;
           iy += need;
           drawn++;
@@ -1919,14 +1919,14 @@
         }
         if (autoGrouped.length === 1) {
           const s = autoGrouped[0];
-          notes.push(`Per encabir-ho a la columna «${labelName}», ${joinWords(s.items.map(i => i.name))} es mostren com a «${s.name}». Marqueu «Agrupeu blocs de tasques sencers» per fer-ho sempre.`);
+          notes.push(`Per encabir-ho a la columna "${labelName}", ${joinWords(s.items.map(i => i.name))} es mostren com a "${s.name}". Marqueu "Agrupeu blocs de tasques sencers" per fer-ho sempre.`);
         } else if (autoGrouped.length > 1) {
-          notes.push(`Per encabir-ho a la columna «${labelName}», algunes tasques es mostren pel nom del bloc: ${joinWords(autoGrouped.map(s => `«${s.name}»`))}.`);
+          notes.push(`Per encabir-ho a la columna "${labelName}", algunes tasques es mostren pel nom del bloc: ${joinWords(autoGrouped.map(s => `"${s.name}"`))}.`);
         }
         const hidden = items.length - fit.drawn;
         if (hidden > 0) {
           const tip = state.shape === "4:3" ? " Canvieu a 16:9 o etiqueteu menys tasques per mostrar-los tots." : " Etiqueteu menys tasques per mostrar-los tots.";
-          notes.push(`${plural(hidden, "element", "elements")} de la columna «${labelName}» no ${hidden === 1 ? "hi cap" : "hi caben"} i ${hidden === 1 ? "apareix" : "apareixen"} com a «+${hidden} més».${tip}`);
+          notes.push(`${plural(hidden, "element", "elements")} de la columna "${labelName}" no ${hidden === 1 ? "hi cap" : "hi caben"} i ${hidden === 1 ? "apareix" : "apareixen"} com a "+${hidden} més".${tip}`);
         }
 
         const empty = items.length === 0;
