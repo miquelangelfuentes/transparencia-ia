@@ -35,6 +35,8 @@ El nivell 0 es declara amb la casella de confirmació del tercer pas. La drecera
 
 En una presentació, podeu haver verificat les fonts sense IA, revisat el text amb el seu suport i generat algunes imatges gairebé íntegrament amb IA. Assigneu «Amb suport de la IA» al text de les diapositives i «Gairebé íntegrament IA» a les imatges. Marqueu les tasques absents de la presentació com a no aplicables i confirmeu la resta només si realment les heu fet sense IA.
 
+[Exemple il·lustratiu de diapositiva (SVG)](examples/diapositiva-exemple.svg). Representació vectorial del mateix esquema de renderització, no una captura del navegador.
+
 ## Ús en local i privacitat
 
 Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern. El fitxer conté la tipografia Inter i les icones MMM incrustades. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
