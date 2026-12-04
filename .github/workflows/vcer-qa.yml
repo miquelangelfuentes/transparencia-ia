@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +27,7 @@ jobs:
       - name: Run browser audit
         run: |
           python -m http.server 8000 > /tmp/vcer-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           node tests/vcer-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
