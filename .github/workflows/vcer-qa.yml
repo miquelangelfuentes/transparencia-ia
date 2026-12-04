@@ -1,6 +1,15 @@
 name: VCER QA
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'mmmlabel.html'
+      - 'transparencia-projecte.html'
+      - 'mmmlabels/**'
+      - 'tests/**'
+      - '.github/workflows/vcer-qa.yml'
 permissions:
   contents: read
 jobs:
