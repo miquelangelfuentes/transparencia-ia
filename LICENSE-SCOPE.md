@@ -1,0 +1,13 @@
+# Abast de la llicència / License scope
+
+Copyright (C) 2026 Miquel Àngel Fuentes (miquelangelfuentes)
+
+El codi font propi d'aquesta adaptació sobre el qual el titular pot concedir drets es publica sota la GNU General Public License, versió 3 exclusivament (GPL-3.0-only). El text íntegre de la llicència és a [LICENSE](LICENSE).
+
+Aquesta llicència no concedeix drets sobre el generador original de LearnWithAI.org, els materials i les icones de Me & My Machine (MMM), la tipografia Inter ni altres recursos de tercers. Consulteu [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). La disponibilitat del repositori no substitueix els permisos necessaris per modificar o redistribuir els materials de tercers.
+
+Les versions distribuïdes anteriorment sota MIT mantenen els permisos que ja s'havien concedit. L'avís original es conserva a [licenses/MIT-previous.txt](licenses/MIT-previous.txt).
+
+## English
+
+Original source-code contributions to this adaptation for which the copyright holder can grant rights are licensed under GPL-3.0-only. See [LICENSE](LICENSE) for the full, unmodified license text. This grant does not cover the underlying LearnWithAI generator, Me & My Machine materials and icons, Inter, or other third-party materials. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Earlier distributions under MIT retain their existing permissions; see [licenses/MIT-previous.txt](licenses/MIT-previous.txt).
