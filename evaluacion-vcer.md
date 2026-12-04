@@ -60,3 +60,21 @@ Les proves aïllades no són una certificació d'accessibilitat ni validen l'obe
 3. Verificar el desplegament públic i obrir els fitxers PNG/PPTX en aplicacions reals; registrar resultats amb data i commit.
 
 Aquest document és un registre de manteniment al repositori, no una menció a la interfície ni un segell VCER.
+
+## Seguiment de proves d'accessibilitat (4/12/2026)
+
+Versió del recurs: d5fbb8d (HTML); execucions de QA: [primera](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421203916), [segona](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421349302). La primera execució va superar vcer-static.mjs (4 scripts, 330 rutes, 66 grups, 3 casos de previsualització, CRC32 i ZIP correctes, mapes invertits idèntics), però la instal·lació de Chromium va fallar perquè Playwright 1.56.1 no admet Ubuntu 26.04. S'ha fixat Ubuntu 24.04 al workflow, que ara es dispara en canvis rellevants del recurs. La segona execució ha superat les proves estàtiques; en el moment d'escriure aquesta nota, l'auditoria de navegador encara no ha conclòs.
+
+### Contrast calculat a partir dels tokens CSS
+
+Mínim dels contrastos dels colors de text respecte dels tres fons definits (bg, surface, surface-raised); fórmula de luminància relativa WCAG. No és una auditoria de tots els estats renderitzats.
+
+| Element | Clar | Fosc | Negre |
+|---|---:|---:|---:|
+| Text principal | 13,83 | 12,09 | 16,74 |
+| Text secundari | 6,02 | 6,09 | 7,18 |
+| Text atenuat | 5,47 | 6,27 | 7,18 |
+| Text de les etiquetes MMM | 5,26 | 6,55 | 8,01 |
+| Vora line-strong sobre surface-raised | 1,91 | 2,21 | 1,76 |
+
+Els textos analitzats superen 4,5:1. Les vores dels controls poden incomplir el llindar de 3:1 quan són necessàries per identificar-los; cal revisar el contrast renderitzat i corregir-lo si escau. Les comprovacions manuals amb teclat i lector de pantalla continuen pendents. No es modifica la puntuació del criteri 5 fins a disposar d'evidències suficients.
