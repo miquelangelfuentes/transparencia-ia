@@ -1234,9 +1234,8 @@
 </section>
       </div>
       <footer class="credits">
-        <p class="project-credit">Adaptació catalana: Miquel Àngel Fuentes Arjona. Amb el suport d'IA generativa durant el desenvolupament. <a href="transparencia-projecte.html">Declaració d'ús d'IA i procés de revisió</a>.</p>
         Adaptació en català del generador de <a href="https://learnwithai.org/ai_discloser/" target="_blank" rel="noopener">LearnWithAI.org</a>. Etiquetes basades en <a href="https://mmmlabel.tech" target="_blank" rel="noopener">Me &amp; My Machine</a> (Fontys University of Applied Sciences). <a href="mmmlabel.html">Guia en català de les etiquetes MMM</a>. Tipografia Inter de Rasmus Andersson (SIL OFL 1.1).
-        <p class="license-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> <span aria-hidden="true">·</span> <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions" target="_blank" rel="noopener">Codi font</a></p><p class="license-scope">Llicència aplicable al codi propi. Els recursos de tercers mantenen les seves condicions originals. <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener">Abast de la llicència</a>.</p>
+        <p class="license-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> | <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions" target="_blank" rel="noopener">Codi font</a> | <a href="transparencia-projecte.html">Transparència del projecte</a></p><p class="license-scope">Llicència aplicable al codi propi. Els recursos de tercers mantenen les seves condicions originals. <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener">Abast de la llicència</a>.</p>
       </footer>
     </aside>
   </div>
@@ -1508,7 +1507,7 @@
     /*__________ Filtre de la safata: cerca (sense distinció d'accents) a noms, detalls, sinònims i seccions. __________*/
     function applyFilter() {
       const query = foldText($("#search").value.trim());
-      const pattern = query ? new RegExp(`(?:^|[\\s·.,;:/\\-()'])${escapeRegExp(query)}`) : null;
+      const pattern = query ? new RegExp(`(?:^|[\\s\\u00b7.,;:/\\-()'])${escapeRegExp(query)}`) : null;
       let visible = 0, total = 0;
       allSections().forEach(section => {
         const group = document.querySelector(`#aspects fieldset[data-section="${section.id}"]`);
@@ -1558,7 +1557,7 @@
       $("#progress-text").textContent=`${done} de ${total} tasques resoltes`;
       $("#progress-percent").textContent=`${percent}%`;
       $("#classification-progress").max=total||1; $("#classification-progress").value=done;
-      $("#progress-detail").textContent=`${ai} amb IA · ${human} sense IA · ${excluded} no aplicables · ${state.confirm?0:pending} pendents`;
+      $("#progress-detail").textContent=`${ai} amb IA, ${human} sense IA, ${excluded} no aplicables, ${state.confirm?0:pending} pendents`;
     }
 
     /*__________ Selector emergent: tria una etiqueta per a una tasca o per a tota una secció. __________*/
