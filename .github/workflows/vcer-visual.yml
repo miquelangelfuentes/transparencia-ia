@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'mmmlabel.html'
+      - 'transparencia-projecte.html'
       - 'tests/vcer-visual.mjs'
       - '.github/workflows/vcer-visual.yml'
 permissions:
@@ -19,7 +22,19 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: node tests/vcer-visual.mjs
+      - name: Local focus and real browser zoom
+        env:
+          QA_URL: http://127.0.0.1:8000/
+          QA_DIR: visual-accessibility-evidence/local
+        run: |
+          python -m http.server 8000 > /tmp/visual-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          node tests/vcer-visual.mjs
+      - name: Public focus and real browser zoom
+        if: always()
+        env:
+          QA_DIR: visual-accessibility-evidence/public
+        run: node tests/vcer-visual.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

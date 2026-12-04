@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL||'https://miquelangelfuentes.github.io/transparencia-ia-presentacions/';
-const dir=path.resolve('visual-accessibility-evidence');
+const dir=path.resolve(process.env.QA_DIR||'visual-accessibility-evidence');
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'vcer-zoom-'));
 const extension=path.join(tmp,'extension');
 await fs.mkdir(extension,{recursive:true});await fs.mkdir(dir,{recursive:true});
@@ -24,7 +24,11 @@ try{
   report.zoom.push({page:page.url(),factor,actual:res,...metrics});return metrics;
  }
  async function check(name,fn){try{await fn();report.checks.push({name,status:'pass'})}catch(e){report.checks.push({name,status:'fail',error:e.message})}}
- async function shot(name){await page.screenshot({path:path.join(dir,name+'.png'),animations:'disabled'})}
+ async function shot(name){
+  const cdp=await context.newCDPSession(page);
+  try{const res=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});await fs.writeFile(path.join(dir,name+'.png'),Buffer.from(res.data,'base64'))}
+  finally{await cdp.detach()}
+ }
  async function focusInfo(){return page.evaluate(()=>{
   const e=document.activeElement;if(e===document.body)return {body:true};
   const visual=e.type==='radio'?(e.closest('label')||e):e;const r=visual.getBoundingClientRect();const s=getComputedStyle(visual);const original=getComputedStyle(e);

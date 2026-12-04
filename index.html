@@ -273,6 +273,12 @@
       box-shadow: 0 0 0 2px var(--focus-glow);
     }
 
+    input[type="text"]:focus-visible,
+    input[type="search"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     /*__________ Label columns: mirror the slide's spectrum. __________*/
     .columns {
       display: grid;
@@ -1039,6 +1045,7 @@
       .column-head img { width:34px; height:34px; }
     }
     @media(max-width:1000px) {
+      html { scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
       .workspace-header-inner { flex-wrap:wrap; gap:.75rem; }
       .workspace-header nav { order:3; margin:0; flex-basis:100%; }
       .page { display:block; padding-bottom:90px; }
@@ -2983,6 +2990,20 @@ SOFTWARE.
       heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});
     }
     viewButtons.forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.workspaceView)));
+
+    // Keep keyboard focus clear of the fixed mobile navigation, also at browser zoom.
+    const mobileNav = document.querySelector(".mobile-workspace");
+    document.addEventListener("focusin", event => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || mobileNav.contains(target) || target.closest("#picker,dialog")) return;
+      requestAnimationFrame(() => {
+        if (document.activeElement !== target || !target.matches(":focus-visible") || getComputedStyle(mobileNav).display === "none") return;
+        const visual = target.matches('input[type="radio"]') ? target.closest("label") || target : target;
+        const rect = visual.getBoundingClientRect();
+        const navTop = mobileNav.getBoundingClientRect().top;
+        if (rect.bottom + 6 > navTop || rect.top < 6) visual.scrollIntoView({ block:"center", inline:"nearest", behavior:"instant" });
+      });
+    });
 
     /*__________ Inici. __________*/
     refreshAspects();
