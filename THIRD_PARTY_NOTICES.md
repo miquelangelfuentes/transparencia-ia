@@ -25,6 +25,6 @@ Les variants en color amb vora negra, blanca i transparent s'han ajustat per eli
 
 ## Altres elements gràfics
 
-- Favicon SVG i PNG: gràfic geomètric inclòs en el projecte; la procedència exacta de l’original no s’ha pogut documentar. No se n’afirma una autoria independent sense evidència.
+- Favicon SVG i PNG: gràfic creat amb IA generativa pel responsable de l’adaptació, Miquel Àngel Fuentes Arjona, segons la seva confirmació directa del 4 de desembre de 2026. És un recurs propi del projecte, no una icona atribuïda a una biblioteca externa. La GPL del codi propi no pressuposa drets d’autoria sobre contingut generat per IA més enllà dels drets que el responsable pugui concedir.
 - Quatre pictogrames SVG d’interfície: formes geomètriques incrustades a index.html; no consta cap biblioteca externa ni atribució específica. Cal confirmar-ne l’origen.
 - Diapositiva d’exemple: composició del projecte que incorpora les etiquetes MMM; se’n conserva el crèdit.

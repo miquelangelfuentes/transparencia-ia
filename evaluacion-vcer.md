@@ -25,7 +25,7 @@ El títol, nom opcional i nota es desen amb bindText/save a localStorage; les ta
 
 ## Recursos i dependències
 
-Inventari complet de fitxers MMM: 6 variants × 5 etiquetes, amb 20 PNG (64, 128, 256, 512 px), 30 SVG (32, 64, 128, 256, 512 px i gran) i 5 PDF per variant. Total 330: 120 PNG, 180 SVG, 30 PDF. Variants: color, color-white, color-transparent, color-inverted, black-transparent i white-transparent. El generador incorpora quatre mapes de cinc PNG; la guia incorpora el mapa invertit; la declaració enllaça un PNG local. El fitxer d'exemple SVG incorpora cinc icones MMM. Font Inter: dos subconjunts WOFF2 incrustats, SIL OFL 1.1; també s'utilitzen fonts del sistema. Favicon SVG i PNG i quatre pictogrames SVG d'interfície: formes geomètriques, procedència exacta encara no acreditada. No hi ha àudio ni vídeo incrustat. Inventari de fitxers i lectura del codi, no inspecció visual individual dels 330 fitxers.
+Inventari complet de fitxers MMM: 6 variants × 5 etiquetes, amb 20 PNG (64, 128, 256, 512 px), 30 SVG (32, 64, 128, 256, 512 px i gran) i 5 PDF per variant. Total 330: 120 PNG, 180 SVG, 30 PDF. Variants: color, color-white, color-transparent, color-inverted, black-transparent i white-transparent. El generador incorpora quatre mapes de cinc PNG; la guia incorpora el mapa invertit; la declaració enllaça un PNG local. El fitxer d'exemple SVG incorpora cinc icones MMM. Font Inter: dos subconjunts WOFF2 incrustats, SIL OFL 1.1; també s'utilitzen fonts del sistema. Favicon SVG i PNG: creació pròpia del responsable amb IA generativa, confirmada el 4/12/2026. Quatre pictogrames SVG d'interfície: formes geomètriques, procedència exacta encara no acreditada. No hi ha àudio ni vídeo incrustat. Inventari de fitxers i lectura del codi, no inspecció visual individual dels 330 fitxers.
 
 Enllaços externs opcionals, només quan s'hi navega: learnwithai.org/ai_discloser/ (generador original); mmmlabel.tech (projecte original), quatre PNG d'exemples vb-MMMLABEL-{manmade,cyborg,piggy,lazyprompter}.png i downloads/proces.zip; welgeen.nl i technofilosofie.com (impulsors); mailto:info@technofilosofie.com (contacte); gnu.org/licenses/gpl-3.0.html (llicència); github.com/miquelangelfuentes/transparencia-ia-presentacions i els enllaços al directori mmmlabels, DECISIONS.md, LICENSE-SCOPE.md i THIRD_PARTY_NOTICES.md (codi i documentació); lnkd.in/p/d2GgV7fa (autorització). El fetch de la guia és exclusivament a fitxers del mateix web. Sense connexió, el generador funciona localment per disseny; la guia permet accedir als fitxers locals però la creació de ZIP pot fallar amb file://; els enllaços externs no funcionen.
 
@@ -56,14 +56,14 @@ Les proves aïllades no són una certificació d'accessibilitat ni validen l'obe
 ## Prioritats pendents
 
 1. Executar les proves de navegador i completar manualment teclat, lector de pantalla i contrast (també quan s'exporta amb transparència).
-2. Conservar les autoritzacions explícites de reutilització del codi i de les variants de tercers; confirmar l'origen del favicon i dels pictogrames.
+2. Conservar les autoritzacions explícites de reutilització del codi i de les variants de tercers; confirmar l'origen dels pictogrames d'interfície.
 3. Verificar el desplegament públic i obrir els fitxers PNG/PPTX en aplicacions reals; registrar resultats amb data i commit.
 
 Aquest document és un registre de manteniment al repositori, no una menció a la interfície ni un segell VCER.
 
 ## Seguiment de proves d'accessibilitat (4/12/2026)
 
-Versió del recurs: d5fbb8d (HTML); execucions de QA: [primera](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421203916), [segona](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421349302). La primera execució va superar vcer-static.mjs (4 scripts, 330 rutes, 66 grups, 3 casos de previsualització, CRC32 i ZIP correctes, mapes invertits idèntics), però la instal·lació de Chromium va fallar perquè Playwright 1.56.1 no admet Ubuntu 26.04. S'ha fixat Ubuntu 24.04 al workflow, que ara es dispara en canvis rellevants del recurs. La segona execució ha superat les proves estàtiques; en el moment d'escriure aquesta nota, l'auditoria de navegador encara no ha conclòs.
+Versió del recurs: d5fbb8d (HTML); execucions de QA: [primera](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421203916), [segona](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47421349302). La primera execució va superar vcer-static.mjs (4 scripts, 330 rutes, 66 grups, 3 casos de previsualització, CRC32 i ZIP correctes, mapes invertits idèntics), però la instal·lació de Chromium va fallar perquè Playwright 1.56.1 no admet Ubuntu 26.04. S'ha fixat Ubuntu 24.04 al workflow, que ara es dispara en canvis rellevants del recurs. La segona execució ha superat les proves estàtiques i ha executat Chromium. La primera anàlisi axe-core no va detectar infraccions ni resultats incomplets. Han passat la classificació amb teclat i la persistència del formulari amb alternativa textual. La prova s'ha interromput en intentar fer clic directament en un input de ràdio visualment ocult pel seu label; és un error de l'automatització, no una infracció d'accessibilitat demostrada.
 
 ### Contrast calculat a partir dels tokens CSS
 
@@ -78,3 +78,7 @@ Mínim dels contrastos dels colors de text respecte dels tres fons definits (bg,
 | Vora line-strong sobre surface-raised | 1,91 | 2,21 | 1,76 |
 
 Els textos analitzats superen 4,5:1. Les vores dels controls poden incomplir el llindar de 3:1 quan són necessàries per identificar-los; cal revisar el contrast renderitzat i corregir-lo si escau. Les comprovacions manuals amb teclat i lector de pantalla continuen pendents. No es modifica la puntuació del criteri 5 fins a disposar d'evidències suficients.
+
+### Correccions posteriors
+
+S'han reforçat les vores dels controls als tres temes i s'ha ajustat la jerarquia dels encapçalaments de la versió textual. La prova de canvi de tema ara actua sobre el label visible i comprova l'estat del control. L'origen del favicon ha estat confirmat pel responsable. Es manté pendent la verificació completa de navegador i lector de pantalla, i els permisos de redistribució dels materials de tercers.

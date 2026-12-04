@@ -9,21 +9,22 @@ const report={url,scans:[],externalRequests:[],pageErrors:[],checks:[],errors:[]
 const origin=new URL(url).origin;
 await context.route('**/*',route=>{const u=new URL(route.request().url());if(/^https?:$/.test(u.protocol)&&u.origin!==origin){report.externalRequests.push(u.href);return route.abort();}return route.continue();});
 page.on('pageerror',e=>report.pageErrors.push(e.message));
-async function scan(name){await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});const r=await page.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));report.scans.push({name,violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});}
+async function scan(name){if(!(await page.evaluate(()=>typeof window.axe!=='undefined')))await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});const r=await page.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));report.scans.push({name,violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});}
 async function check(name,fn){try{await fn();report.checks.push({name,status:'pass'});}catch(e){report.checks.push({name,status:'fail',error:e.message});}}
+async function chooseRadio(name,value){const input=page.locator('input[name="'+name+'"][value="'+value+'"]');await input.locator('..').click();assert.ok(await input.isChecked(),name+' '+value);}
 try{
  await page.goto(url);await page.locator('#aspects .chip').first().waitFor();
  await scan('generator initial');
  await check('keyboard classification',async()=>{const chip=page.locator('#aspects .chip').first();const id=await chip.getAttribute('data-id');await chip.focus();await page.keyboard.press('Enter');await page.locator('#picker').waitFor({state:'visible'});await page.keyboard.press('1');await page.waitForFunction(id=>JSON.parse(localStorage.getItem('transparencia-ia-diapositiva-v1')).marks[id]===1,id);});
  await check('persisted form and text preview',async()=>{await page.locator('#talk-title').fill('Prova VCER');await page.locator('#presenter').fill('');await page.locator('#note').fill('Nota de prova');await page.reload();assert.equal(await page.locator('#talk-title').inputValue(),'Prova VCER');await page.locator('.text-preview summary').click();assert.match(await page.locator('#slide-text').innerText(),/Prova VCER/);assert.match(await page.locator('#slide-text').innerText(),/Nota de prova/);});
- for(const theme of ['light','dark','black']){await page.locator('input[name="ui-theme"][value="'+theme+'"]').check();await page.locator('input[name="theme"][value="'+theme+'"]').check();await scan('generator populated '+theme);}
+ for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await chooseRadio('theme',theme);await scan('generator populated '+theme);}
  await check('PNG and PPTX downloads',async()=>{for(const [sel,signature] of [['#download','89504e470d0a1a0a'],['#download-pptx','504b0304']]){const [dl]=await Promise.all([page.waitForEvent('download'),page.locator(sel).click()]);const bytes=await fs.readFile(await dl.path());assert.ok(bytes.toString('hex',0,signature.length/2)===signature);}});
  await page.setViewportSize({width:390,height:844});await scan('generator mobile tasks');
  await check('mobile preview',async()=>{await page.locator('[data-workspace-view="preview"]').click();await page.locator('#slide').waitFor({state:'visible'});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));});
  await scan('generator mobile preview');
  await page.goto(new URL('mmmlabel.html',url).href);await scan('guide mobile');
  await page.setViewportSize({width:1280,height:900});
- for(const theme of ['light','dark','black']){await page.locator('input[name="ui-theme"][value="'+theme+'"]').check();await scan('guide '+theme);}
+ for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await scan('guide '+theme);}
  await check('guide ZIP download',async()=>{await page.locator('#download-variant').selectOption('color-inverted');const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#download-selection').click()]);const bytes=await fs.readFile(await dl.path());assert.equal(bytes.toString('hex',0,4),'504b0304');});
  await page.goto(new URL('transparencia-projecte.html',url).href);await scan('disclosure');
 }catch(e){report.errors.push(e.stack||e.message);}
