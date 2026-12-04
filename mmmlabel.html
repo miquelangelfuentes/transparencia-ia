@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Traducció al català de mmmlabel.tech (Me & My Machine Labels, Fontys University of Applied Sciences).
+<!-- Adaptació al català de mmmlabel.tech (Me & My Machine Labels, Fontys University of Applied Sciences).
      Pàgina informativa complementària del generador de diapositives de transparència d'IA.
      Comparteix la tipografia Inter (SIL OFL 1.1), les icones MMM incrustades i els temes (Sistema, Fosc, Negre, Clar). -->
 <html lang="ca">
@@ -7,8 +7,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Traducció al català de Me &amp; My Machine (mmmlabel.tech): què són les etiquetes MMM, per què fer-les servir, escala de nivells, exemples i informació del projecte.">
-  <title>Me &amp; My Machine (MMM) - Informació sobre les etiquetes d'IA</title>
+  <meta name="description" content="Adaptació al català de Me &amp; My Machine: les cinc etiquetes MMM, el seu significat, com fer-les servir i exemples del projecte original.">
+  <title>Etiquetes MMM | Transparència en l'ús de la IA</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <script>
@@ -84,446 +84,145 @@
       --shadow: rgb(0 0 0 / .85);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--bg);
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--bg);
-      font-family: var(--ui-font);
-      font-size: 16px;
-      line-height: 1.55;
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    a:hover {
-      color: var(--accent-hover);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px 20px;
-      justify-content: space-between;
-    }
-
-    .back-link {
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: .9rem;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--line-strong);
-      border-radius: 7px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    .segmented label {
-      position: relative;
-      padding: .3em .7em;
-      font-size: .82rem;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .segmented label+label {
-      border-left: 1px solid var(--line-strong);
-    }
-
-    .segmented input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .segmented label:has(input:checked) {
-      background: color-mix(in srgb, var(--accent) 20%, var(--surface-raised));
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .segmented label:has(input:focus-visible) {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
-
-    .hero {
-      padding: 16px 0 36px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      font-size: .88rem;
-      color: var(--text-muted);
-      margin: 0 0 10px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -.01em;
-    }
-
-    .spectrum-strip {
-      margin-top: 28px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .spectrum-end {
-      font-size: .85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .spectrum-icons {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .spectrum-icons img {
-      width: 48px;
-      height: 48px;
-    }
-
-    section.block {
-      margin-top: 48px;
-      scroll-margin-top: 76px;
-    }
-
-    section.block>h2 {
-      font-size: 1.35rem;
-      margin: 0 0 18px;
-      color: var(--accent);
-    }
-
-    section.block>.section-note {
-      margin: -8px 0 18px;
-      color: var(--text-muted);
-      max-width: 68ch;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    @media (max-width: 760px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--text-muted);
-    }
-
-    .card p+p {
-      margin-top: 10px;
-    }
-
-    .labels-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .label-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--c);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
-    }
-
-    @media (max-width: 560px) {
-      .label-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .label-card img {
-      width: 64px;
-      height: 64px;
-    }
-
-    .label-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 12px;
-    }
-
-    .label-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--c);
-    }
-
-    .label-orig {
-      font-size: .82rem;
-      color: var(--text-dim);
-    }
-
-    .label-card p {
-      margin: 6px 0 0;
-      color: var(--text-muted);
-    }
-
-    .cta-box {
-      margin-top: 20px;
-      background: var(--surface-raised);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .cta-box p {
-      margin: 0;
-      max-width: 62ch;
-      color: var(--text-muted);
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: .6em 1.05em;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: .92rem;
-    }
-
-    .btn:hover {
-      border-color: var(--text-dim);
-      color: var(--text);
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .btn.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--on-accent);
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .three-col {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .examples-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 720px) {
-      .examples-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .example-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--c);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .15s, transform .15s;
-    }
-
-    .example-card:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-      color: inherit;
-    }
-
-    .example-card img {
-      width: 52px;
-      height: 52px;
-      flex: none;
-    }
-
-    .example-tag {
-      display: block;
-      font-size: .82rem;
-      font-weight: 700;
-      color: var(--c);
-    }
-
-    .example-title {
-      display: block;
-      margin-top: 3px;
-      font-weight: 600;
-    }
-
-    .example-hint {
-      display: block;
-      margin-top: 4px;
-      font-size: .82rem;
-      color: var(--text-dim);
-    }
-
-    .self-disclosure {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .self-disclosure img {
-      width: 48px;
-      height: 48px;
-      flex: none;
-    }
-
-    footer.credits {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      font-size: .82rem;
-      color: var(--text-dim);
-    }
 
-    footer.credits a {
-      color: var(--text-muted);
+    :root {
+      --content: 1280px;
+      --body-size: 1rem;
+      --small-size: .875rem;
+      --heading-size: 1.5rem;
+    }
+    * { box-sizing: border-box; }
+    html { background:var(--bg); scroll-padding-top: 6rem; }
+    body { margin:0; color:var(--text); background:var(--bg); font-family:var(--ui-font); font-size:var(--body-size); line-height:1.65; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    a:hover { color:var(--accent-hover); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    h1,h2,h3,p { margin:0; }
+    p + p { margin-top:.8rem; }
+    h2 { font-size:var(--heading-size); line-height:1.25; letter-spacing:-.025em; font-weight:700; }
+    h3 { font-size:var(--body-size); line-height:1.4; font-weight:700; }
+    .skip { position:absolute; left:1rem; top:-10rem; z-index:50; padding:.7rem 1rem; color:var(--on-accent); background:var(--accent); }
+    .skip:focus { top:1rem; }
+    .shell { max-width:var(--content); margin-inline:auto; padding-inline:clamp(20px,4vw,48px); }
+    .topbar { background:var(--bg); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; min-height:76px; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; font-size:1.1rem; font-weight:750; line-height:1.3; color:var(--text); flex:none; }
+    .brand span { font-size:var(--small-size); font-weight:500; color:var(--text-muted); }
+    .nav-links { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1.15rem; }
+    .nav-links a { color:var(--text-muted); font-size:var(--small-size); text-decoration:none; font-weight:550; }
+    .nav-links a:hover { color:var(--text); text-decoration:underline; }
+    .nav-links a:focus-visible { color:var(--text); }
+    .segmented { display:inline-flex; background:var(--surface); border:1px solid var(--line-strong); border-radius:6px; flex:none; }
+    .segmented label { position:relative; padding:.42rem .65rem; font-size:var(--small-size); cursor:pointer; color:var(--text-muted); }
+    .segmented label+label { border-left:1px solid var(--line-strong); }
+    .segmented input { position:absolute; opacity:0; width:1px; height:1px; }
+    .segmented label:has(input:checked) { background:var(--surface-raised); color:var(--text); font-weight:700; }
+    .segmented label:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:-2px; }
+    .intro { padding-top:clamp(2rem,4vw,3.8rem); padding-bottom:2.4rem; display:grid; gap:1.15rem; }
+    .intro h1 { font-size:clamp(2.5rem,5.5vw,4.7rem); line-height:1.02; letter-spacing:-.05em; max-width:19ch; font-weight:760; }
+    .intro p { max-width:66ch; color:var(--text-muted); }
+    .source-line { font-size:var(--small-size); }
+    .scale { padding-bottom:3.5rem; scroll-margin-top:1rem; }
+    .scale-header { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem 2rem; flex-wrap:wrap; }
+    .scale-header p { color:var(--text-muted); font-size:var(--small-size); }
+    .scale-axis { display:grid; grid-template-columns:auto minmax(24px,1fr) auto; align-items:center; gap:1rem; margin:1.4rem 0 1.7rem; font-size:var(--small-size); font-weight:650; color:var(--text-muted); }
+    .axis-line { height:1px; background:var(--line-strong); position:relative; }
+    .axis-line::after { content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:1px solid var(--text-muted); border-right:1px solid var(--text-muted); transform:rotate(45deg); }
+    .labels-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 1.3rem; padding:0; margin:0; list-style:none; }
+    .label-item { min-width:0; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:1rem; padding:1.2rem 0 1.4rem; border-top:3px solid var(--c); }
+    .label-symbol { display:flex; gap:.65rem; align-items:flex-start; justify-content:space-between; }
+    .label-symbol img { width:clamp(76px,8vw,112px); height:auto; aspect-ratio:1; object-fit:contain; display:block; }
+    .level { color:var(--c); font-size:var(--small-size); font-weight:700; font-variant-numeric:tabular-nums; }
+    .label-title { font-size:var(--heading-size); line-height:1.16; letter-spacing:-.025em; overflow-wrap:break-word; }
+    .label-title .formal { display:block; color:var(--c); }
+    .label-title .informal { display:block; margin-top:.5rem; color:var(--text); font-size:var(--body-size); font-weight:600; letter-spacing:0; line-height:1.4; }
+    .label-original { color:var(--text-muted); font-size:var(--small-size); line-height:1.5; }
+    .label-original span { display:block; }
+    .label-item p { color:var(--text); line-height:1.65; }
+    .actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.3rem 2rem; padding:1.5rem 0 0; border-top:1px solid var(--line); align-items:center; }
+    .actions p { max-width:64ch; color:var(--text-muted); }
+    .action-links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; }
+    .primary { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:.8rem 1.15rem; transition:background-color .18s ease-out; }
+    .primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+    .download-link { font-size:var(--small-size); font-weight:600; }
+    .block { padding:clamp(2.4rem,5vw,4.25rem) 0; border-top:1px solid var(--line); scroll-margin-top:1rem; }
+    .editorial { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,2.4fr); gap:1.4rem 3.5rem; }
+    .prose { max-width:66ch; }
+    .prose p { margin-top:.8rem; }
+    .prose h3 + p { margin-top:.4rem; }
+    .prose h3:not(:first-child) { margin-top:1.7rem; }
+    .uses { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; margin-top:2rem; }
+    .uses article { border-top:1px solid var(--line-strong); padding-top:1rem; }
+    .uses p { margin-top:.4rem; color:var(--text-muted); }
+    .examples-intro { color:var(--text-muted); margin-top:.7rem; max-width:65ch; }
+    .examples-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 2rem; margin-top:1.5rem; }
+    .example { display:grid; grid-template-columns:58px minmax(0,1fr) auto; align-items:center; gap:1rem; text-decoration:none; color:var(--text); border-top:1px solid var(--line); padding:1.25rem 0; }
+    .example img { width:58px; height:58px; object-fit:contain; }
+    .example .example-tag { display:block; font-size:var(--small-size); font-weight:650; color:var(--c); }
+    .example .example-title { display:block; font-weight:700; }
+    .example .arrow { color:var(--accent); }
+    .example:hover .example-title { text-decoration:underline; text-underline-offset:.22em; }
+    .project-credits { color:var(--text-muted); }
+    .disclosure { display:grid; grid-template-columns:64px minmax(0,1fr); gap:1.2rem; border-top:1px solid var(--line); margin-top:2rem; padding-top:1.5rem; }
+    .disclosure img { width:64px; height:64px; }
+    .disclosure p { margin-top:.35rem; }
+    footer { border-top:1px solid var(--line); padding:1.6rem 0 2.8rem; color:var(--text-muted); font-size:var(--small-size); }
+    footer .shell { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem 2rem; flex-wrap:wrap; }
+    footer p { max-width:67ch; }
+    @media(max-width:1160px) {
+      .topbar-inner { flex-wrap:wrap; gap:.75rem 1rem; padding-block:1rem; }
+      .nav-links { order:3; flex-basis:100%; }
+      .labels-list { grid-template-columns:1fr; gap:0; }
+      .label-item { grid-row:auto; grid-template-columns:104px minmax(180px,.8fr) minmax(0,1.3fr); grid-template-rows:auto auto; column-gap:1.5rem; row-gap:.5rem; align-items:start; border-top:1px solid var(--line); padding:1.5rem 0; }
+      .label-symbol { grid-row:1/3; flex-direction:column; gap:.5rem; }
+      .label-symbol img { width:84px; }
+      .label-title { grid-column:2; grid-row:1; }
+      .label-original { grid-column:2; grid-row:2; }
+      .label-item p { grid-column:3; grid-row:1/3; }
+      .actions { grid-template-columns:1fr; }
+      html { scroll-padding-top:8.5rem; }
+    }
+    @media(max-width:700px) {
+      .topbar { position:static; }
+      html { scroll-padding-top:1rem; }
+      .topbar-inner { align-items:flex-start; padding-block:1rem; gap:1rem; }
+      .brand { font-size:1.05rem; }
+      .segmented label { padding:.35rem .5rem; }
+      .nav-links { gap:.45rem 1.1rem; }
+      .intro { padding-top:2rem; padding-bottom:1.8rem; }
+      .scale-axis { gap:.55rem; margin-block:1rem; }
+      .label-item { grid-template-columns:70px minmax(0,1fr); gap:.45rem 1rem; padding:1.5rem 0; }
+      .label-symbol { grid-row:1/4; }
+      .label-symbol img { width:70px; }
+      .label-title { grid-column:2; grid-row:1; }
+      .label-original { grid-column:2; grid-row:2; }
+      .label-item p { grid-column:2; grid-row:3; margin-top:.4rem; }
+      .editorial { grid-template-columns:1fr; gap:1.2rem; }
+      .uses,.examples-grid { grid-template-columns:1fr; gap:0; }
+      .uses article { padding:1.1rem 0; }
+      .disclosure { grid-template-columns:54px minmax(0,1fr); gap:.85rem; }
+      .disclosure img { width:54px; height:54px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+    @media print {
+      .topbar,.actions,.skip { display:none; }
+      :root { color-scheme:light; }
+      .block { break-inside:avoid; }
+      .label-item { break-inside:avoid; }
     }
   </style>
 </head>
-
 <body>
+  <a class="skip" href="#contingut">Salteu al contingut</a>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="back-link" href="index.html">← Torneu al generador</a>
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html">Transparència en l'ús de la IA<span>← Torneu al generador</span></a>
       <nav class="nav-links" aria-label="Seccions de la pàgina">
-        <a href="#que-i-per-que">Què i per què</a>
         <a href="#etiquetes">Les etiquetes</a>
-        <a href="#com-utilitzar-les">Com utilitzar-les</a>
+        <a href="#que-i-per-que">Què són</a>
+        <a href="#com-utilitzar-les">Com fer-les servir</a>
         <a href="#exemples">Exemples</a>
-        <a href="#sobre-el-projecte">Sobre el projecte</a>
+        <a href="#sobre-el-projecte">El projecte</a>
       </nav>
       <div class="segmented" role="radiogroup" aria-label="Tema de la interfície">
         <label><input type="radio" name="ui-theme" value="system" checked>Sistema</label>
@@ -534,184 +233,120 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <p class="eyebrow">Traducció al català de <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">mmmlabel.tech</a></p>
-      <h1>Etiqueteu la vostra col·laboració amb la IA generativa</h1>
-      <div class="spectrum-strip" aria-label="Espectre d'etiquetes de més IA a menys IA">
-        <span class="spectrum-end">IA generativa</span>
-        <div class="spectrum-icons">
-          <img alt="Gairebé íntegrament IA / En safata" data-icon="4">
-          <img alt="Majoritàriament IA / A collibè" data-icon="3">
-          <img alt="Cocreació / Colze a colze" data-icon="2">
-          <img alt="Amb suport de la IA / Un cop de mà" data-icon="1">
-          <img alt="Sense IA / De collita pròpia" data-icon="0">
+  <main class="shell" id="contingut">
+    <div class="intro">
+      <h1>Etiquetes per declarar l'ús de la IA generativa</h1>
+      <p>Me &amp; My Machine (MMM) és una escala de cinc etiquetes que permet indicar com ha intervingut la IA generativa en l'elaboració d'un producte.</p>
+      <p class="source-line">Adaptació al català del projecte <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">Me &amp; My Machine</a>.</p>
+    </div>
+    <section class="scale" id="etiquetes" aria-labelledby="h-etiquetes">
+      <div class="scale-header">
+        <h2 id="h-etiquetes">Les cinc etiquetes MMM</h2>
+        <p>Denominació formal, informal i original en anglès.</p>
+      </div>
+      <div class="scale-axis"><span>Menys IA</span><span class="axis-line" aria-hidden="true"></span><span>Més IA</span></div>
+      <ol class="labels-list" start="0">
+        <li class="label-item" style="--c:var(--mmm-0)">
+          <div class="label-symbol"><img alt="" data-icon="0" width="112" height="112"><span class="level">0</span></div>
+          <h3 class="label-title"><span class="formal">Sense IA</span><span class="informal">De collita pròpia</span></h3>
+          <div class="label-original" lang="en"><span>Man-Made</span><span>Made without GenAI</span></div>
+          <p>El producte s'ha elaborat sense utilitzar IA generativa.</p>
+        </li>
+        <li class="label-item" style="--c:var(--mmm-1)">
+          <div class="label-symbol"><img alt="" data-icon="1" width="112" height="112"><span class="level">1</span></div>
+          <h3 class="label-title"><span class="formal">Amb suport de la IA</span><span class="informal">Un cop de mà</span></h3>
+          <div class="label-original" lang="en"><span>Handyman</span><span>Assisted by GenAI</span></div>
+          <p>La IA ha servit de suport, per exemple per inspirar o corregir. També pot haver-se utilitzat intensament si la persona hi ha dedicat encara més esforç, com ara en la programació o la personalització.</p>
+        </li>
+        <li class="label-item" style="--c:var(--mmm-2)">
+          <div class="label-symbol"><img alt="" data-icon="2" width="112" height="112"><span class="level">2</span></div>
+          <h3 class="label-title"><span class="formal">Cocreació</span><span class="informal">Colze a colze</span></h3>
+          <div class="label-original" lang="en"><span>Cyborg</span><span>Made together with GenAI</span></div>
+          <p>La persona i la IA han elaborat el producte conjuntament. El procés pot incloure indicacions elaborades, assistents personalitzats, generació de contingut multimèdia i revisió o reescriptura dels resultats.</p>
+        </li>
+        <li class="label-item" style="--c:var(--mmm-3)">
+          <div class="label-symbol"><img alt="" data-icon="3" width="112" height="112"><span class="level">3</span></div>
+          <h3 class="label-title"><span class="formal">Majoritàriament IA</span><span class="informal">A collibè</span></h3>
+          <div class="label-original" lang="en"><span>Piggybacker</span><span>Mostly Made by GenAI</span></div>
+          <p>La persona ha formulat indicacions bàsiques, les ha reformulat i ha seleccionat els resultats. La IA ha fet la major part de la feina.</p>
+        </li>
+        <li class="label-item" style="--c:var(--mmm-4)">
+          <div class="label-symbol"><img alt="" data-icon="4" width="112" height="112"><span class="level">4</span></div>
+          <h3 class="label-title"><span class="formal">Gairebé íntegrament IA</span><span class="informal">En safata</span></h3>
+          <div class="label-original" lang="en"><span>Lazy Prompter</span><span>Made by GenAI</span></div>
+          <p>La IA ha generat gairebé tot el producte. La intervenció humana s'ha limitat a donar algunes indicacions bàsiques i, si escau, fer-hi retocs mínims.</p>
+        </li>
+      </ol>
+      <div class="actions">
+        <p>Amb el generador podeu assignar les etiquetes a les tasques d'elaboració d'una presentació. El projecte original ofereix les icones en diversos formats i agraeix que, en descarregar-les, indiqueu l'organització i el país.</p>
+        <div class="action-links">
+          <a class="primary" href="index.html">Obriu el generador <span aria-hidden="true">→</span></a>
+          <a class="download-link" href="https://mmmlabel.tech/#mmmlabel" target="_blank" rel="noopener">Descarregueu les etiquetes originals <span aria-hidden="true">↗</span></a>
         </div>
-        <span class="spectrum-end">Esforç humà</span>
       </div>
     </section>
 
-    <section class="block" id="que-i-per-que" aria-labelledby="h-que-perque">
-      <h2 id="h-que-perque">Què i per què</h2>
-      <div class="two-col">
-        <article class="card">
-          <h3>Què és?</h3>
-          <p>Un sistema d'etiquetes d'ús lliure que indica fins a quin punt s'ha utilitzat la intel·ligència artificial generativa per crear un producte. Les etiquetes van des de l'ús gairebé íntegre de la IA (<em>Gairebé íntegrament IA / En safata</em>) fins a la creació sense cap ajuda d'IA generativa (<em>Sense IA / De collita pròpia</em>).</p>
-          <p>Les etiquetes <strong>MMM (Me &amp; My Machine)</strong> han estat creades per la Fontys University of Applied Sciences als Països Baixos.</p>
-        </article>
-        <article class="card">
-          <h3>Per què?</h3>
-          <p>Quan es crea un producte (un text, codi, una imatge, un vídeo o una cançó), és una mostra de transparència i cortesia indicar què s'ha fet manualment i què han fet les màquines.</p>
-          <p>D'aquesta manera, qui rep el producte sap com valorar-lo i s'obre l'oportunitat de mantenir una conversa molt més rica sobre la qualitat del treball.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="block" id="etiquetes" aria-labelledby="h-etiquetes">
-      <h2 id="h-etiquetes">Les etiquetes Me &amp; My Machine</h2>
-      <p class="section-note">Cada etiqueta mostra primer la denominació formal i, rere la barra, l'equivalent informal (al generador es pot triar qualsevol dels dos registres; a la dreta hi figura el nom original en anglès).</p>
-      <div class="labels-list">
-        <article class="label-card" style="--c:var(--mmm-4)">
-          <img alt="" data-icon="4">
-          <div>
-            <div class="label-head">
-              <span class="label-title">4 - Gairebé íntegrament IA / En safata</span>
-              <span class="label-orig">Original: Lazy Prompter - Made by GenAI</span>
-            </div>
-            <p>Aquest producte ha estat generat per la IA. Hi ha hagut alguna instrucció breu i potser alguna modificació, però tot plegat molt limitat.</p>
-          </div>
-        </article>
-
-        <article class="label-card" style="--c:var(--mmm-3)">
-          <img alt="" data-icon="3">
-          <div>
-            <div class="label-head">
-              <span class="label-title">3 - Majoritàriament IA / A collibè</span>
-              <span class="label-orig">Original: Piggybacker - Mostly Made by GenAI</span>
-            </div>
-            <p>Aquest producte ha estat creat principalment per la IA. Hi ha hagut instruccions bàsiques, reformulacions i selecció de resultats, però la IA ha fet la feina pesant.</p>
-          </div>
-        </article>
-
-        <article class="label-card" style="--c:var(--mmm-2)">
-          <img alt="" data-icon="2">
-          <div>
-            <div class="label-head">
-              <span class="label-title">2 - Cocreació / Colze a colze</span>
-              <span class="label-orig">Original: Cyborg - Made together with GenAI</span>
-            </div>
-            <p>Aquest producte s'ha elaborat en col·laboració amb les màquines. Hi ha hagut instruccions elaborades, assistents personalitzats, creació automàtica de contingut multimèdia, revisió, reescriptura i noves iteracions.</p>
-          </div>
-        </article>
-
-        <article class="label-card" style="--c:var(--mmm-1)">
-          <img alt="" data-icon="1">
-          <div>
-            <div class="label-head">
-              <span class="label-title">1 - Amb suport de la IA / Un cop de mà</span>
-              <span class="label-orig">Original: Handyman - Assisted by GenAI</span>
-            </div>
-            <p>Aquest producte s'ha creat amb l'ajuda de les màquines. La IA generativa s'ha fet servir lleugerament (per exemple, per a inspiració o correcció), o bé de manera intensa però amb un esforç humà encara més gran (programació, personalització, etc.).</p>
-          </div>
-        </article>
-
-        <article class="label-card" style="--c:var(--mmm-0)">
-          <img alt="" data-icon="0">
-          <div>
-            <div class="label-head">
-              <span class="label-title">0 - Sense IA / De collita pròpia</span>
-              <span class="label-orig">Original: Man-Made - Made without GenAI</span>
-            </div>
-            <p>Aquest producte s'ha creat sense utilitzar cap IA generativa.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="cta-box">
-        <p>Podeu descarregar les icones originals en diversos formats al web oficial de mmmlabel.tech; al formulari de descàrrega, l'equip creador agraeix que indiqueu el nom de la vostra organització i el país.</p>
-        <div class="cta-actions">
-          <a class="btn primary" href="index.html">Creeu la vostra diapositiva →</a>
-          <a class="btn" href="https://mmmlabel.tech/#mmmlabel" target="_blank" rel="noopener">Descarregueu el paquet oficial a mmmlabel.tech ↗</a>
-        </div>
+    <section class="block editorial" id="que-i-per-que" aria-labelledby="h-que-perque">
+      <h2 id="h-que-perque">Què són i per què fer-les servir?</h2>
+      <div class="prose">
+        <h3>Un sistema de declaració</h3>
+        <p>Les etiquetes MMM, creades per la Fontys University of Applied Sciences als Països Baixos, són gratuïtes i descriuen el grau de participació de la IA generativa en un producte.</p>
+        <h3>Fer visible el procés de creació</h3>
+        <p>Quan compartim un text, codi, una imatge, un vídeo o una cançó, indicar quina part hem fet nosaltres i en quina ha intervingut la IA ajuda qui rep el producte a valorar-lo i a parlar amb més criteri de la qualitat del treball.</p>
       </div>
     </section>
 
     <section class="block" id="com-utilitzar-les" aria-labelledby="h-com">
-      <h2 id="h-com">Com utilitzar-les</h2>
-      <p>Descarregueu les etiquetes i afegiu-les als vostres textos, codi, vídeos, imatges o música. Són completament gratuïtes i es poden utilitzar en qualsevol context.</p>
-      <div class="three-col">
-        <article class="card">
-          <h3>Docència</h3>
-          <p>Un o una docent que acorda amb l'alumnat que només s'avaluaran els productes degudament etiquetats.</p>
-        </article>
-        <article class="card">
-          <h3>Consultoria</h3>
-          <p>Una persona o entitat client que sol·licita informes etiquetats a la seva empresa de consultoria.</p>
-        </article>
-        <article class="card">
-          <h3>Comunicació i publicitat</h3>
-          <p>Una agència de comunicació o publicitat que afegeix les etiquetes a les seves publicacions.</p>
-        </article>
+      <div class="editorial">
+        <h2 id="h-com">Com fer-les servir</h2>
+        <div class="prose"><p>Trieu l'etiqueta que descrigui el procés d'elaboració i afegiu-la al producte que compartiu. Les etiquetes originals es poden utilitzar gratuïtament en qualsevol context.</p></div>
+      </div>
+      <div class="uses">
+        <article><h3>Docència</h3><p>Un docent acorda amb l'alumnat que només s'avaluaran els treballs etiquetats.</p></article>
+        <article><h3>Consultoria</h3><p>Un client demana que els informes de l'empresa de consultoria incorporin les etiquetes.</p></article>
+        <article><h3>Comunicació i publicitat</h3><p>Una agència afegeix les etiquetes a les publicacions que elabora.</p></article>
       </div>
     </section>
 
     <section class="block" id="exemples" aria-labelledby="h-exemples">
-      <h2 id="h-exemples">Exemples</h2>
+      <h2 id="h-exemples">Exemples del projecte original</h2>
+      <p class="examples-intro">Consulteu els materials que l'equip de MMM ha publicat per il·lustrar l'ús de les etiquetes.</p>
       <div class="examples-grid">
-        <a class="example-card" style="--c:var(--mmm-4)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-lazyprompter.png" target="_blank" rel="noopener">
-          <img alt="" data-icon="4">
-          <div>
-            <span class="example-tag">Gairebé íntegrament IA (Lazy Prompter)</span>
-            <span class="example-title">Pla de projecte d'una app de festival</span>
-            <span class="example-hint">Obre la imatge d'exemple a mmmlabel.tech ↗</span>
-          </div>
+        <a class="example" style="--c:var(--mmm-0)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-manmade.png" target="_blank" rel="noopener">
+          <img alt="" data-icon="0" width="58" height="58"><span><span class="example-tag">Sense IA / Man-Made</span><span class="example-title">Pòster Innovation Insight</span></span><span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a class="example-card" style="--c:var(--mmm-2)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-cyborg.png" target="_blank" rel="noopener">
-          <img alt="" data-icon="2">
-          <div>
-            <span class="example-tag">Cocreació (Cyborg)</span>
-            <span class="example-title">Aplicació "You and the Data"</span>
-            <span class="example-hint">Obre la imatge d'exemple a mmmlabel.tech ↗</span>
-          </div>
+        <a class="example" style="--c:var(--mmm-2)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-cyborg.png" target="_blank" rel="noopener">
+          <img alt="" data-icon="2" width="58" height="58"><span><span class="example-tag">Cocreació / Cyborg</span><span class="example-title">Aplicació You and the Data</span></span><span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a class="example-card" style="--c:var(--mmm-0)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-manmade.png" target="_blank" rel="noopener">
-          <img alt="" data-icon="0">
-          <div>
-            <span class="example-tag">Sense IA (Man-Made)</span>
-            <span class="example-title">Pòster "Innovation Insight"</span>
-            <span class="example-hint">Obre la imatge d'exemple a mmmlabel.tech ↗</span>
-          </div>
+        <a class="example" style="--c:var(--mmm-3)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-piggy.png" target="_blank" rel="noopener">
+          <img alt="" data-icon="3" width="58" height="58"><span><span class="example-tag">Majoritàriament IA / Piggybacker</span><span class="example-title">Generador de logotips</span></span><span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a class="example-card" style="--c:var(--mmm-3)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-piggy.png" target="_blank" rel="noopener">
-          <img alt="" data-icon="3">
-          <div>
-            <span class="example-tag">Majoritàriament IA (Piggybacker)</span>
-            <span class="example-title">Generador de logotips</span>
-            <span class="example-hint">Obre la imatge d'exemple a mmmlabel.tech ↗</span>
-          </div>
+        <a class="example" style="--c:var(--mmm-4)" href="https://mmmlabel.tech/wp-content/themes/mmmlabel/examples/vb-MMMLABEL-lazyprompter.png" target="_blank" rel="noopener">
+          <img alt="" data-icon="4" width="58" height="58"><span><span class="example-tag">Gairebé íntegrament IA / Lazy Prompter</span><span class="example-title">Pla de projecte d'una aplicació per a un festival</span></span><span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <section class="block" id="sobre-el-projecte" aria-labelledby="h-sobre">
-      <h2 id="h-sobre">Sobre el projecte</h2>
-      <article class="card">
-        <p>Les etiquetes <strong>Me &amp; My Machine (MMM)</strong> són una iniciativa de la <strong>Fontys University of Applied Sciences</strong>, <a href="https://welgeen.nl/" target="_blank" rel="noopener">welgeen</a> i <a href="https://technofilosofie.com/" target="_blank" rel="noopener">technofilosofie.com</a>. Aquestes etiquetes s'utilitzen de manera extensa i amb èxit en l'ensenyament TIC, i els seus impulsors consideren que s'haurien d'emprar arreu: és una qüestió de cortesia i obre la porta a converses de més qualitat.</p>
-        <p>Per col·laborar, fer preguntes o enviar suggeriments al projecte original, podeu escriure a <a href="mailto:info@technofilosofie.com">info@technofilosofie.com</a>.</p>
-        <div class="self-disclosure">
-          <img alt="Amb suport de la IA / Un cop de mà" data-icon="1">
-          <p>En el procés de creació de les etiquetes i del lloc web original, l'equip autor s'identifica amb l'etiqueta <strong>Amb suport de la IA / Un cop de mà</strong> (<em>Handyman</em>). Podeu consultar el procés darrere de la història de "Me and My Machine" descarregant el <a href="https://mmmlabel.tech/wp-content/themes/mmmlabel/downloads/proces.zip" target="_blank" rel="noopener">fitxer ZIP del procés de desenvolupament a mmmlabel.tech</a> (unes 40 hores de feina), pensat com a exemple pràctic de com combinar el treball manual i el treball amb màquines de manera creativa.</p>
+    <section class="block editorial" id="sobre-el-projecte" aria-labelledby="h-sobre">
+      <h2 id="h-sobre">Sobre el projecte MMM</h2>
+      <div class="prose">
+        <p>Me &amp; My Machine és una iniciativa de la <strong>Fontys University of Applied Sciences</strong>, <a href="https://welgeen.nl/" target="_blank" rel="noopener">welgeen</a> i <a href="https://technofilosofie.com/" target="_blank" rel="noopener">technofilosofie.com</a>. Els seus impulsors expliquen que fan servir les etiquetes habitualment en l'ensenyament de les TIC i en proposen l'ús en altres àmbits.</p>
+        <p>Per col·laborar amb el projecte original o enviar-hi preguntes i suggeriments, podeu escriure a <a href="mailto:info@technofilosofie.com">info@technofilosofie.com</a>.</p>
+        <div class="disclosure">
+          <img alt="" data-icon="1" width="64" height="64">
+          <div><h3>Com s'han creat les etiquetes originals?</h3>
+          <p>El mateix equip de MMM declara haver treballat amb suport de la IA (<em>Handyman</em>). Ha documentat les aproximadament 40 hores de feina que va dedicar a les etiquetes i al web original.</p>
+          <p><a href="https://mmmlabel.tech/wp-content/themes/mmmlabel/downloads/proces.zip" target="_blank" rel="noopener">Consulteu el procés de desenvolupament (ZIP) <span aria-hidden="true">↗</span></a></p></div>
         </div>
-      </article>
+      </div>
     </section>
-
-    <footer class="credits">
-      Traducció al català de <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">Me &amp; My Machine (mmmlabel.tech)</a>, iniciativa de Fontys University of Applied Sciences. <a href="index.html">Torneu al generador de diapositives</a> (adaptació de <a href="https://learnwithai.org/ai_discloser/" target="_blank" rel="noopener">LearnWithAI.org</a>). Tipografia Inter de Rasmus Andersson (SIL OFL 1.1).
-    </footer>
   </main>
+  <footer>
+    <div class="shell">
+      <p>Adaptació al català de <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">Me &amp; My Machine</a>. Generador de diapositives adaptat de <a href="https://learnwithai.org/ai_discloser/" target="_blank" rel="noopener">LearnWithAI.org</a>. Tipografia Inter de Rasmus Andersson (SIL OFL 1.1).</p>
+      <a href="index.html">Torneu al generador</a>
+    </div>
+  </footer>
 
   <script>
     const ICONS = {
