@@ -7,15 +7,15 @@ Generador de diapositives per explicar com s'ha utilitzat la intel·ligència ar
 ## Com funciona
 
 1. Introduïu, si voleu, el títol de la presentació, el vostre nom i una nota complementària.
-2. Feu clic en cada tasca per assignar-li una etiqueta. També podeu arrossegar les tasques a les columnes, etiquetar blocs sencers o afegir tasques personalitzades.
+2. Feu clic en cada tasca per assignar-li una de les cinc etiquetes MMM, inclosa «Sense IA». També podeu arrossegar les tasques a les columnes, etiquetar blocs sencers o afegir tasques personalitzades. El recompte indica quantes tasques heu resolt. Podeu plegar els blocs per centrar-vos en les tasques que us interessen.
 3. Marqueu com a «No aplicable» les tasques que no formen part de la presentació. Si heu fet totes les tasques aplicables restants sense IA, confirmeu-ho a la casella del tercer pas. Una tasca sense etiquetar no és, per si sola, una declaració de treball sense IA.
 4. Trieu les opcions de la diapositiva i descarregueu-la en PNG o PPTX editable.
 
-Amb el teclat, premeu Tab per seleccionar una tasca, 1–4 per assignar-hi un nivell, N per marcar-la com a no aplicable i 0 per retirar-ne l'etiqueta.
+Amb el teclat, premeu Tab per seleccionar una tasca, 0–4 per assignar-hi un nivell, N per marcar-la com a no aplicable i Supr o Retrocés per retirar-ne l'etiqueta.
 
 ## Personalització i exportació
 
-Podeu triar el registre formal o informal, el format 16:9 o 4:3, la tipografia Inter o del sistema i el tema de la diapositiva (fosc, negre o clar). El tema de la interfície és independent i, per defecte, segueix la configuració del sistema. També podeu exportar amb fons transparent o incloure les descripcions de les etiquetes.
+Podeu triar el registre formal o informal, el format 16:9 o 4:3, la tipografia Inter o del sistema i el tema de la diapositiva (fosc, negre o clar). El tema de la interfície és independent i, per defecte, segueix la configuració del sistema. També podeu exportar amb fons transparent o incloure les descripcions de les etiquetes. El botó «Amplieu» obre una previsualització amb zoom del 100 % al 200 %. En pantalles petites, la navegació inferior permet alternar entre les tasques i la previsualització.
 
 Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació permet mostrar-les amb el nom del bloc. Sense aquesta opció, es mantenen els noms de les tasques. Quan no caben en una sola diapositiva, el generador les reparteix en diverses diapositives numerades, que podeu consultar a la previsualització. El PPTX inclou totes les diapositives i l'exportació PNG genera un ZIP amb una imatge per diapositiva si n'hi ha més d'una.
 
@@ -29,7 +29,7 @@ Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació 
 | 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
 | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
 
-El nivell 0 es declara amb la casella de confirmació del tercer pas. La drecera de teclat 0 retira una etiqueta, no assigna el nivell 0. «No aplicable» exclou una tasca de la declaració i no és un nivell MMM.
+El nivell 0 es pot assignar a cada tasca individualment. La casella de confirmació del tercer pas permet declarar que les tasques aplicables que queden sense etiquetar s'han fet sense IA. Si assigneu explícitament el nivell 0, l'exportació incorpora la columna corresponent. «No aplicable» exclou una tasca de la declaració i no és un nivell MMM.
 
 ## Exemple d'ús
 
