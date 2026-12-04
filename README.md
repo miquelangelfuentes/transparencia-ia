@@ -2,7 +2,7 @@
 
 Generador de diapositives per explicar com s'ha utilitzat la intel·ligència artificial generativa en l'elaboració d'una presentació. Adaptació al català del [generador de LearnWithAI.org](https://learnwithai.org/ai_discloser/), basat en les etiquetes [Me & My Machine (MMM)](https://mmmlabel.tech).
 
-**[Obriu el generador](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/)**
+**[Obriu el generador](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/)** - **[Més informació sobre les etiquetes MMM](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/mmmlabel.html)** (traducció al català de `mmmlabel.tech`)
 
 ## Com funciona
 
@@ -39,7 +39,7 @@ En una presentació, podeu haver verificat les fonts sense IA, revisat el text a
 
 ## Ús en local i privacitat
 
-Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern. El fitxer conté la tipografia Inter i les icones MMM incrustades. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
+Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern (i [`mmmlabel.html`](mmmlabel.html) per a la traducció completa de `mmmlabel.tech`). Els fitxers contenen la tipografia Inter i les icones MMM incrustades. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
 
 Per allotjar-lo amb GitHub Pages, seleccioneu la branca `main` i la carpeta arrel a Settings → Pages.
 
