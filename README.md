@@ -26,7 +26,7 @@ Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a
 | 1 | Un cop de mà | Amb suport de la IA | La IA hi ha ajudat, però el gruix de la feina s'ha fet de manera humana. |
 | 2 | Colze a colze | Cocreació | S'ha anat construint conjuntament amb la IA, iteració rere iteració. |
 | 3 | A collibè | Majoritàriament IA | S'ha guiat i seleccionat el resultat, però la IA n'ha fet la major part. |
-| 4 | En safata | Gairebé íntegrament IA | Amb una sola instrucció i retocs mínims; ho ha fet la màquina. |
+| 4 | En safata | Gairebé íntegrament IA | Amb una sola instrucció i retocs mínims; la IA ha pres gairebé totes les decisions. |
 
 ## Ús en local i allotjament web
 
