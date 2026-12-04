@@ -1011,11 +1011,11 @@
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
-          <span>Agrupeu les tasques per blocs <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
+          <span>Agrupeu les tasques per blocs <span class="example">(p. ex. Generació d’idees i estructura: Planificació)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="show-descriptions">
-          <span>Incloeu les descripcions de les etiquetes <span class="example">(explica què significa cada nivell a la diapositiva)</span></span>
+          <span>Incloeu les descripcions de les etiquetes <span class="example">(a la diapositiva exportada)</span></span>
         </label>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div id="page-nav" class="page-nav" hidden>
@@ -1055,7 +1055,7 @@
       { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA ha donat suport a la tasca, però la persona ha fet la major part de la feina.", color: "#e5ac23" },
       { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "La persona i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu.", color: "#b5dcdc" },
       { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "La IA ha fet la major part de la feina sota l'orientació de la persona, que n'ha seleccionat el resultat.", color: "#f8a07b" },
-      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "La IA ha generat el contingut amb indicacions i retocs humans mínims; la persona ha delegat gairebé totes les decisions.", color: "#cc9cc7" },
+      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "La IA ha generat el contingut amb indicacions i retocs humans mínims. Ha pres gairebé totes les decisions.", color: "#cc9cc7" },
     ];
 
     // Seccions A–F. "subs" es mostra a l'ajuda emergent i s'inclou a la cerca; "syn" afegeix sinònims només de cerca.
@@ -1114,13 +1114,16 @@
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
       transparent: false, uiTheme: "system",
-      groupSections: false, // false: llista les tasques; agrupa seccions senceres només quan una columna desborda.
+      groupSections: false, // Agrupa només quan l’usuari ho demana.
       showDescriptions: false,
     });
     let state = defaultState();
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved === "object") state = Object.assign(defaultState(), saved);
+      if (saved && typeof saved === "object") {
+        state = Object.assign(defaultState(), saved);
+        if (!Object.hasOwn(saved, "uiTheme")) state.confirm = false;
+      }
       if (state.font === "sansation") state.font = "inter";
     } catch (e) { /* Emmagatzematge bloquejat o corrupte: comença de nou. */ }
     const save = () => {
@@ -1291,7 +1294,7 @@
       const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimineu aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
         <div class="picker-options">${options}</div>
-        ${`<div class="picker-extra">${na}${back}${del}</div>`}`;
+        <div class="picker-extra">${na}${back}${del}</div>`;
       makeTabbable(picker);
       picker.hidden = false;
       positionPicker();
@@ -1805,6 +1808,7 @@
       $("#download").disabled = !canExport;
       $("#download-pptx").disabled = !canExport;
       const notes = [];
+      if (!markedCount && countUnmarked() === 0) notes.push("Totes les tasques s’han marcat com a no aplicables. Classifiqueu una tasca aplicable per generar la declaració.");
       const showNotes = () => {
         $("#slide-notes").innerHTML = notes.map(n => `<p>${escapeHTML(n)}</p>`).join("");
       };
@@ -1870,7 +1874,7 @@
         bottom = noteTop - 36;
       }
 
-      const top = Math.max(y + 96, 300);
+      const top = Math.max(y + 66, 270);
       const fontName = state.font === "system" ? "Arial" : "Inter";
       const humanLabel = getLabel(0);
       const layoutBase = {
@@ -1909,7 +1913,7 @@
       /*__ Espectre: quatre columnes de menys a més participació de la màquina. __*/
       const gap = wide ? 48 : 32;
       const colW = (contentW - 3 * gap) / 4;
-      const iconSize = wide ? 124 : 104;
+      const iconSize = state.showDescriptions ? (wide ? 94 : 80) : (wide ? 124 : 104);
 
       // Eix damunt les icones: fletxa "més IA".
       const axisY = top - 34;
@@ -1938,7 +1942,7 @@
       setFont(700, labelFont);
       const wrappedLabels = [1, 2, 3, 4].map(level => wrapLines(getLabel(level).name, colW, 2));
       const maxLabelLines = Math.max(...wrappedLabels.map(lines => lines.length));
-      const labelStartY = top + iconSize + 50;
+      const labelStartY = top + iconSize + 32;
 
       const descFont = wide ? 21 : 18;
       const descLineH = Math.round(descFont * 1.3);
@@ -1947,9 +1951,9 @@
       const maxDescLines = wrappedDescs.length ? Math.max(...wrappedDescs.map(lines => lines.length)) : 0;
       const descStartY = labelStartY + (maxLabelLines - 1) * labelLineH + 34;
 
-      const itemFont = wide ? 31 : 28;
+      const itemFont = state.showDescriptions ? (wide ? 28 : 24) : (wide ? 31 : 28);
       const lineH = Math.round(itemFont * 1.28);
-      const itemGap = 14;
+      const itemGap = 10;
 
       const listTop = state.showDescriptions
         ? descStartY + (maxDescLines - 1) * descLineH + 34
@@ -1962,8 +1966,7 @@
         let iy = listTop, drawn = 0;
         for (let i = 0; i < laidOut.length; i++) {
           const need = laidOut[i].length * lineH + (i ? itemGap : 0);
-          const reserve = 0;
-          if (iy + need + reserve > bottom && drawn > 0) break;
+          if (iy + need > bottom && drawn > 0) break;
           iy += need;
           drawn++;
         }
@@ -1975,16 +1978,6 @@
         const candidates = SECTIONS.filter(s => fullSectionLevel(s) === level).sort((a,b) => b.items.length-a.items.length);
         const grouped = new Set(state.groupSections ? candidates.map(s => s.id) : []);
         let items = columnEntries(level, grouped);
-        const autoGrouped = [];
-        if (!state.groupSections) {
-          for (const section of candidates) {
-            if (fitColumn(items).drawn === items.length) break;
-            grouped.add(section.id);
-            autoGrouped.push(section.name);
-            items = columnEntries(level, grouped);
-          }
-        }
-        if (autoGrouped.length) notes.push(`A «${getLabel(level).name}», es mostren aquests blocs sencers amb el seu nom: ${joinWords(autoGrouped)}.`);
         const pages = [];
         for (let offset = 0; offset < items.length;) {
           const fit = fitColumn(items.slice(offset));
@@ -2013,17 +2006,17 @@
         const fit = fitColumn(items);
         const hidden = 0;
         const empty = items.length === 0;
-        const alpha = empty ? 0.55 : 1;
+        const alpha = empty ? 0.72 : 1;
 
         layoutCols.push({
           level, x, labelName,
           desc: getLabel(level).desc,
           wrappedLabel: wrappedLabels[level - 1],
-          drawnItems: items.slice(0, fit.drawn),
+          drawnItems: items.slice(0, fit.drawn), wrappedItems: fit.laidOut.slice(0, fit.drawn),
           hidden, empty, alpha,
         });
 
-        drawIcon(level, x, top, iconSize, alpha);
+        drawIcon(level, x, top, iconSize, empty ? 0.35 : 1);
 
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -2246,7 +2239,7 @@
         });
 
         for (const col of L.columns) {
-          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.alpha });
+          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
           txBox({
             name: `Etiqueta ${col.level}`,
             x: col.x, y: L.labelStartY - Math.round(L.labelFont * 0.92), w: L.colW, h: L.labelLineH * 2 + 12,
