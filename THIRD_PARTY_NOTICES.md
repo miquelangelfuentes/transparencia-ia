@@ -10,7 +10,7 @@
 
 - Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
 - Ús: cinc icones PNG incrustades i adaptació lingüística de l'escala.
-- Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència MIT d'aquest repositori no els cobreix.
+- Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència GPL v3 del codi propi no els cobreix.
 
 ## Inter
 
@@ -18,4 +18,4 @@
 - Ús: fitxers WOFF2 de la tipografia variable Inter (latin i latin-ext) incrustats com a data URL.
 - Llicència: [SIL Open Font License 1.1](https://openfontlicense.org/), que permet la redistribució de la font sota les seves condicions. La font conserva la seva pròpia llicència. El text íntegre i l'avís de copyright originals s'inclouen a [licenses/Inter-OFL.txt](licenses/Inter-OFL.txt).
 
-Les aportacions pròpies de l'adaptació es regeixen per [LICENSE](LICENSE). La llicència no substitueix ni amplia els permisos de tercers.
+El codi propi de l'adaptació es regeix per la GNU GPL v3 (GPL-3.0-only), amb text íntegre a [LICENSE](LICENSE) i abast delimitat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). La llicència no substitueix ni amplia els permisos de tercers.
