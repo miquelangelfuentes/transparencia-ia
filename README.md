@@ -4,9 +4,9 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 
 ## Com funciona
 
-1. **Dades de la presentació (opcional):** afegeix el títol, el teu nom i una nota breu.
-2. **Classificació de tasques:** parteix d'una llista de tasques habituals d'una presentació (agrupades en blocs com recerca, planificació, redacció, elements visuals o accessibilitat) o afegeix-ne de pròpies; per a cadascuna on hagi intervingut la IA, fes-hi clic per triar-ne el nivell, arrossega-la fins a la columna d'etiqueta corresponent o prem `1`–`4` per assignar-li un nivell (`0` per tornar-la a *Sense etiquetar*).
-3. **Confirmació i exportació:** marca si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), tria el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Negre**, **Clar** o fons transparent), i descarrega la diapositiva en **PNG** o en **PPTX** editable (també pots reiniciar-ho tot amb *Torna a començar*).
+1. **Dades de la presentació (opcional):** afegiu el títol, el vostre nom i una nota breu.
+2. **Classificació de tasques:** partiu d'una llista de tasques habituals d'una presentació (agrupades en blocs com recerca, planificació, redacció, elements visuals o accessibilitat) o afegiu-ne de pròpies; per a cadascuna on hagi intervingut la IA, feu-hi clic per triar-ne el nivell, arrossegueu-la fins a la columna d'etiqueta corresponent o premeu `1`–`4` per assignar-li un nivell (`0` per tornar-la a *Sense etiquetar*).
+3. **Confirmació i exportació:** marqueu si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), trieu el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Negre**, **Clar** o fons transparent), i descarregueu la diapositiva en **PNG** o en **PPTX** editable (també podeu reiniciar-ho tot amb *Torneu a començar*).
 
 ## Característiques
 
@@ -23,22 +23,22 @@ Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a
 | Nivell | Versió informal | Versió formal | Descripció |
 | :---: | :--- | :--- | :--- |
 | 0 | De collita pròpia | Sense IA | Creat sense IA generativa. |
-| 1 | Un cop de mà | Amb suport de la IA | La IA t'ha ajudat, però el gruix de la feina l'has fet tu. |
-| 2 | Colze a colze | Cocreació | Ho heu anat construint conjuntament amb la IA, iteració rere iteració. |
-| 3 | A collibè | Majoritàriament IA | Tu has guiat i seleccionat; la IA n'ha fet la major part. |
-| 4 | En safata | Gairebé íntegrament IA | Una sola instrucció i retocs mínims; ho ha fet la màquina. |
+| 1 | Un cop de mà | Amb suport de la IA | La IA hi ha ajudat, però el gruix de la feina s'ha fet de manera humana. |
+| 2 | Colze a colze | Cocreació | S'ha anat construint conjuntament amb la IA, iteració rere iteració. |
+| 3 | A collibè | Majoritàriament IA | S'ha guiat i seleccionat el resultat, però la IA n'ha fet la major part. |
+| 4 | En safata | Gairebé íntegrament IA | Amb una sola instrucció i retocs mínims; ho ha fet la màquina. |
 
 ## Ús en local i allotjament web
 
-- **En local:** descarrega o clona el repositori i obre [`index.html`](index.html) al navegador.
+- **En local:** descarregueu o cloneu el repositori i obriu [`index.html`](index.html) al navegador.
 - **Al web (GitHub Pages):** el repositori conté `index.html` i `.nojekyll` (per servir el lloc estàtic sense processament Jekyll) a l'arrel, i es pot publicar directament des de `Settings → Pages` (branca `main`, carpeta `/ (root)`).
 
 ## Crèdits i reutilització
 
-Aquesta adaptació en català es comparteix lliurement amb finalitat educativa i divulgativa; si la reutilitzes o n'allotges una còpia, mantén els crèdits a les fonts originals:
+Aquesta adaptació en català es comparteix lliurement amb finalitat educativa i divulgativa; si la reutilitzeu o n'allotgeu una còpia, manteniu els crèdits a les fonts originals:
 
 - **Generador original:** [LearnWithAI.org — AI disclosure slide generator](https://learnwithai.org/ai_discloser/) (recurs educatiu obert; els autors demanen citar *LearnWithAI.org*).
 - **Etiquetes i icones Me & My Machine:** [mmmlabel.tech](https://mmmlabel.tech), Fontys University of Applied Sciences (ús lliure i gratuït).
 - **Tipografia Inter:** Rasmus Andersson, sota llicència [SIL Open Font License 1.1](https://openfontlicense.org/).
 
-Consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) per a més detalls sobre els recursos de tercers incrustats.
+Consulteu [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) per a més detalls sobre els recursos de tercers incrustats.

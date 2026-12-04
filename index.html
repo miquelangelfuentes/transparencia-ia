@@ -4,13 +4,13 @@
      Inclou selector de registre (formal / informal) i descripcions adaptades al català.
      Fitxer únic autònom: la tipografia Inter (SIL OFL 1.1, Rasmus Andersson) i les icones MMM
      (mmmlabel.tech, Fontys University of Applied Sciences) estan incrustades en base64.
-     La diapositiva es dibuixa en un canvas, de manera que la previsualització és exactament el que desa «Descarrega PNG». -->
+     La diapositiva es dibuixa en un canvas, de manera que la previsualització és exactament el que desa «Descarregueu PNG». -->
 <html lang="ca">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Crea una diapositiva inicial per explicar de manera transparent com s'ha utilitzat la IA generativa en el procés de creació, amb les etiquetes Me &amp; My Machine en català.">
+  <meta name="description" content="Creeu una diapositiva inicial per explicar de manera transparent com s'ha utilitzat la IA generativa en el procés de creació, amb les etiquetes Me &amp; My Machine en català.">
   <title>Generador de diapositives de transparència d'IA</title>
   <script>
     try {
@@ -888,47 +888,47 @@
     <main class="form-column">
       <header class="intro">
         <h1>Diapositiva de transparència d'IA</h1>
-        <p>Marca les parts del procés de creació on ha intervingut la IA i aquest generador crearà una diapositiva de transparència llesta per afegir a la teva presentació.</p>
+        <p>Marqueu les parts del procés de creació on ha intervingut la IA i aquest generador crearà una diapositiva de transparència llesta per afegir a la vostra presentació.</p>
       </header>
 
       <section class="step" aria-labelledby="step1">
-        <h2 id="step1"><span class="num">1</span>La teva presentació</h2>
+        <h2 id="step1"><span class="num">1</span>La vostra presentació</h2>
         <div class="fields">
           <div class="field">
             <label for="talk-title">Títol de la presentació <span class="optional">(opcional)</span></label>
             <input type="text" id="talk-title" maxlength="90" placeholder="Límits de la IA per a docents" autocomplete="off">
           </div>
           <div class="field">
-            <label for="presenter">El teu nom <span class="optional">(opcional)</span></label>
+            <label for="presenter">El vostre nom <span class="optional">(opcional)</span></label>
             <input type="text" id="presenter" maxlength="60" placeholder="Pere Cullera" autocomplete="name">
           </div>
           <div class="field wide">
             <label for="note">Nota d'una línia <span class="optional">(opcional)</span></label>
-            <input type="text" id="note" maxlength="110" placeholder="La IA ha fet l'esborrany de les notes; jo he reescrit cada frase." autocomplete="off">
+            <input type="text" id="note" maxlength="110" placeholder="La IA ha fet l'esborrany de les notes; s'ha reescrit cada frase manualment." autocomplete="off">
           </div>
         </div>
       </section>
 
       <section class="step" aria-labelledby="step2">
-        <h2 id="step2"><span class="num">2</span>Classifica les parts de la creació</h2>
-        <p class="help">Fes clic en una tasca i tria quin paper hi ha tingut la IA<span class="drag-hint"> o arrossega-la fins a una etiqueta</span>. Dubtes entre dues etiquetes? Tria la que impliqui més participació de la màquina.</p>
+        <h2 id="step2"><span class="num">2</span>Classifiqueu les parts de la creació</h2>
+        <p class="help">Feu clic en una tasca i trieu quin paper hi ha tingut la IA<span class="drag-hint"> o arrossegueu-la fins a una etiqueta</span>. Dubteu entre dues etiquetes? Trieu la que impliqui més participació de la màquina.</p>
         <div class="columns" id="columns"></div>
         <div class="tray-head">
           <h3 id="tray-title">Sense etiquetar <span class="count" id="tray-count"></span></h3>
           <div class="search">
-            <label for="search" class="visually-hidden">Filtra les tasques sense etiquetar</label>
-            <input type="search" id="search" placeholder="Filtra, p. ex. imatges, subtítols, guió" autocomplete="off">
+            <label for="search" class="visually-hidden">Filtreu les tasques sense etiquetar</label>
+            <input type="search" id="search" placeholder="Filtreu, p. ex. imatges, subtítols, guió" autocomplete="off">
           </div>
         </div>
         <div id="aspects" role="group" aria-labelledby="tray-title"></div>
-        <p class="no-results" id="no-results" hidden>No hi ha cap coincidència. Pots afegir la teva tasca aquí sota.</p>
+        <p class="no-results" id="no-results" hidden>No hi ha cap coincidència. Podeu afegir la vostra tasca aquí sota.</p>
         <p class="no-results" id="all-sorted" hidden>Tot està etiquetat.</p>
         <form class="custom-add" id="custom-form">
-          <label for="custom-name" class="visually-hidden">Afegeix una altra tasca</label>
+          <label for="custom-name" class="visually-hidden">Afegiu una altra tasca</label>
           <input type="text" id="custom-name" maxlength="40" placeholder="Alguna altra cosa? p. ex. Preguntes del qüestionari" autocomplete="off">
-          <button class="btn" type="submit">Afegeix</button>
+          <button class="btn" type="submit">Afegiu</button>
         </form>
-        <p class="tip">Teclat: prem Tab fins a una tasca i després prem <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a «Sense etiquetar».</p>
+        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a «Sense etiquetar».</p>
       </section>
 
       <section class="step" aria-labelledby="step3">
@@ -937,7 +937,7 @@
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
           <span>Tot el que queda a «Sense etiquetar» s'ha creat sense IA generativa.
-            <small>Marca aquesta casella per afegir una línia «<span id="confirm-label-name">Sense IA</span>» (Creat sense IA generativa) a la diapositiva.</small></span>
+            <small>Marqueu aquesta casella per afegir una línia «<span id="confirm-label-name">Sense IA</span>» (Creat sense IA generativa) a la diapositiva.</small></span>
         </label>
       </section>
     </main>
@@ -979,17 +979,17 @@
         </div>
         <label class="toggle group-toggle">
           <input type="checkbox" id="transparent">
-          <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la teva presentació)</span></span>
+          <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la vostra presentació)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
-          <span>Agrupa blocs de tasques sencers sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
+          <span>Agrupeu blocs de tasques sencers sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
         </label>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div class="actions">
-          <button class="btn primary" id="download" type="button">Descarrega PNG</button>
-          <button class="btn" id="download-pptx" type="button">Descarrega PPTX</button>
-          <button class="btn quiet" id="reset" type="button">Torna a començar</button>
+          <button class="btn primary" id="download" type="button">Descarregueu PNG</button>
+          <button class="btn" id="download-pptx" type="button">Descarregueu PPTX</button>
+          <button class="btn quiet" id="reset" type="button">Torneu a començar</button>
           <span class="status" id="status" aria-live="polite"></span>
         </div>
       </div>
@@ -1015,10 +1015,10 @@
 
     const BASE_LABELS = [
       { level: 0, informal: "De collita pròpia", formal: "Sense IA", desc: "Creat sense IA generativa.", color: "#e3d6a4" },
-      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA t'ha ajudat, però el gruix de la feina l'has fet tu.", color: "#e5ac23" },
-      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "Ho heu anat construint conjuntament amb la IA, iteració rere iteració.", color: "#b5dcdc" },
-      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "Tu has guiat i seleccionat; la IA n'ha fet la major part.", color: "#f8a07b" },
-      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "Una sola instrucció i retocs mínims; ho ha fet la màquina.", color: "#cc9cc7" },
+      { level: 1, informal: "Un cop de mà", formal: "Amb suport de la IA", desc: "La IA hi ha ajudat, però el gruix de la feina s'ha fet de manera humana.", color: "#e5ac23" },
+      { level: 2, informal: "Colze a colze", formal: "Cocreació", desc: "S'ha anat construint conjuntament amb la IA, iteració rere iteració.", color: "#b5dcdc" },
+      { level: 3, informal: "A collibè", formal: "Majoritàriament IA", desc: "S'ha guiat i seleccionat el resultat, però la IA n'ha fet la major part.", color: "#f8a07b" },
+      { level: 4, informal: "En safata", formal: "Gairebé íntegrament IA", desc: "Amb una sola instrucció i retocs mínims; ho ha fet la màquina.", color: "#cc9cc7" },
     ];
 
     // Seccions A–F. "subs" es mostra a l'ajuda emergent i s'inclou a la cerca; "syn" afegeix sinònims només de cerca.
@@ -1138,12 +1138,12 @@
         chip.dataset.level = level;
         chip.style.setProperty("--c", `var(--mmm-${level})`);
         img.src = ICONS[level];
-        chip.setAttribute("aria-label", `${item.name}, etiquetat com a ${getLabel(level).name}. Canvia l'etiqueta`);
+        chip.setAttribute("aria-label", `${item.name}, etiquetat com a ${getLabel(level).name}. Canvieu l'etiqueta`);
       } else {
         delete chip.dataset.level;
         chip.style.removeProperty("--c");
         img.removeAttribute("src");
-        chip.setAttribute("aria-label", `${item.name}, sense etiquetar. Tria una etiqueta`);
+        chip.setAttribute("aria-label", `${item.name}, sense etiquetar. Trieu una etiqueta`);
       }
     }
 
@@ -1163,7 +1163,7 @@
       $("#aspects").innerHTML = allSections().map(section => {
         const items = section.items.filter(i => !state.marks[i.id]);
         if (!items.length) return "";
-        const all = items.length > 1 ? `<button type="button" class="label-all" data-section="${section.id}" aria-haspopup="dialog" aria-label="Etiqueta totes les ${items.length} tasques sense etiquetar de ${section.name}">Etiqueta-ho tot</button>` : "";
+        const all = items.length > 1 ? `<button type="button" class="label-all" data-section="${section.id}" aria-haspopup="dialog" aria-label="Etiqueteu totes les ${items.length} tasques sense etiquetar de ${section.name}">Etiqueteu-ho tot</button>` : "";
         return `<fieldset class="group" data-section="${section.id}">
           <legend><span class="letter">${section.id}</span>${section.name}${all}</legend>
           <div class="chips">${items.map(chipHTML).join("")}</div>
@@ -1234,13 +1234,13 @@
       const { section } = findItem(ids[0]);
       const isCustom = ids.length === 1 && section && section.id === CUSTOM_SECTION.id;
       pickerFor = { ids, trigger };
-      picker.setAttribute("aria-label", `Tria una etiqueta per a ${title}`);
+      picker.setAttribute("aria-label", `Trieu una etiqueta per a ${title}`);
       const options = getAiLabels().map(l => `
         <button type="button" class="opt" data-level="${l.level}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === l.level}" title="${l.desc}">
           <img src="${ICONS[l.level]}" alt=""><span>${l.name}</span><kbd>${l.level}</kbd>
         </button>`).join("");
-      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torna a «Sense etiquetar» <kbd>0</kbd></button>` : "";
-      const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimina aquesta tasca</button>` : "";
+      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torneu a «Sense etiquetar» <kbd>0</kbd></button>` : "";
+      const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimineu aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
         <div class="picker-options">${options}</div>
         ${back || del ? `<div class="picker-extra">${back}${del}</div>` : ""}`;
@@ -1583,7 +1583,7 @@
     $("#transparent").addEventListener("change", e => { state.transparent = e.target.checked; save(); render(); });
 
     $("#reset").addEventListener("click", () => {
-      if (!confirm("Vols esborrar totes les seleccions i tornar a començar?")) return;
+      if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
       const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, transparent: state.transparent, groupSections: state.groupSections };
       state = Object.assign(defaultState(), keep);
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
@@ -1815,7 +1815,7 @@
         } else {
           setFont(400, 34);
           ctx.fillStyle = C.dim;
-          ctx.fillText("Marca les parts del procés de creació on has utilitzat la IA.", W / 2, midY);
+          ctx.fillText("Marqueu les parts del procés de creació on s'ha utilitzat la IA.", W / 2, midY);
         }
         ctx.textAlign = "left";
         lastLayout = { ...layoutBase, midY, columns: [] };
@@ -1900,13 +1900,13 @@
         }
         if (autoGrouped.length === 1) {
           const s = autoGrouped[0];
-          notes.push(`Per encabir-ho a la columna «${labelName}», ${joinWords(s.items.map(i => i.name))} es mostren com a «${s.name}». Marca «Agrupa blocs de tasques sencers» per fer-ho sempre.`);
+          notes.push(`Per encabir-ho a la columna «${labelName}», ${joinWords(s.items.map(i => i.name))} es mostren com a «${s.name}». Marqueu «Agrupeu blocs de tasques sencers» per fer-ho sempre.`);
         } else if (autoGrouped.length > 1) {
           notes.push(`Per encabir-ho a la columna «${labelName}», algunes tasques es mostren pel nom del bloc: ${joinWords(autoGrouped.map(s => `«${s.name}»`))}.`);
         }
         const hidden = items.length - fit.drawn;
         if (hidden > 0) {
-          const tip = state.shape === "4:3" ? " Canvia a 16:9 o etiqueta menys tasques per mostrar-los tots." : " Etiqueta menys tasques per mostrar-los tots.";
+          const tip = state.shape === "4:3" ? " Canvieu a 16:9 o etiqueteu menys tasques per mostrar-los tots." : " Etiqueteu menys tasques per mostrar-los tots.";
           notes.push(`${plural(hidden, "element", "elements")} de la columna «${labelName}» no ${hidden === 1 ? "hi cap" : "hi caben"} i ${hidden === 1 ? "apareix" : "apareixen"} com a «+${hidden} més».${tip}`);
         }
 
@@ -2115,7 +2115,7 @@
         } else {
           txBox({
             name: "Indicació", x: L.M, y: L.midY - 32, w: L.contentW, h: 64, align: "ctr",
-            paragraphs: [{ text: "Marca les parts del procés de creació on has utilitzat la IA.", size: 34, bold: false, color: L.C.dim }],
+            paragraphs: [{ text: "Marqueu les parts del procés de creació on s'ha utilitzat la IA.", size: 34, bold: false, color: L.C.dim }],
           });
         }
       } else {
