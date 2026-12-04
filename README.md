@@ -21,13 +21,13 @@ Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació 
 
 ## Escala d'etiquetes
 
-| Nivell | Versió informal | Versió formal | Descripció |
-| :---: | :--- | :--- | :--- |
-| 0 | De collita pròpia | Sense IA | Elaborat sense utilitzar IA generativa. |
-| 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina. |
-| 2 | Colze a colze | Cocreació | Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
-| 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
-| 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
+| Etiqueta | Nivell | Versió informal | Versió formal | Descripció |
+| :---: | :---: | :--- | :--- | :--- |
+| <img src="assets/mmm/manmade-color.png" alt="Sense IA" width="64"> | 0 | De collita pròpia | Sense IA | Elaborat sense utilitzar IA generativa. |
+| <img src="assets/mmm/handyman-color.png" alt="Amb suport de la IA" width="64"> | 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina. |
+| <img src="assets/mmm/cyborg-color.png" alt="Cocreació" width="64"> | 2 | Colze a colze | Cocreació | Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
+| <img src="assets/mmm/piggybacker-color.png" alt="Majoritàriament IA" width="64"> | 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
+| <img src="assets/mmm/lazyprompter-color.png" alt="Gairebé íntegrament IA" width="64"> | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
 
 El nivell 0 s'incorpora a la diapositiva mitjançant la casella del tercer pas, si totes les tasques que queden sense etiquetar s'han fet sense IA generativa. No s'assigna individualment. "No aplicable" exclou una tasca de la diapositiva i no és un nivell MMM.
 
