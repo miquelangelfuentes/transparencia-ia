@@ -1387,14 +1387,39 @@
 
     const iconImages = {}, iconImagesWhite = {}, iconImagesTransparent = {}, iconImagesInverted = {};
     const slideImages = () => ({ white: iconImagesWhite, transparent: iconImagesTransparent, inverted: iconImagesInverted }[slideIconBorder()] || iconImages);
-    const slidePngSource = level => ({ white: ICONS_WHITE, transparent: ICONS_TRANSPARENT, inverted: ICONS_INVERTED }[slideIconBorder()] || ICONS)[level];
+    const cleanedTransparentPngs = {};
+    const slidePngSource = level => ({ white: ICONS_WHITE, transparent: cleanedTransparentPngs, inverted: ICONS_INVERTED }[slideIconBorder()] || ICONS)[level];
+    // Els PNG transparents originals deixen un petit rombe de color i traces
+    // residuals entre els quatre quadrants. Elimineu només aquestes franges.
+    // Les coordenades s'han verificat sobre els cinc PNG originals de 512 px.
+    function clearTransparentSeams(raster) {
+      const c = raster.getContext("2d");
+      c.clearRect(236, 0, 39, 512);
+      c.clearRect(0, 237, 512, 38);
+    }
+    const preloadCleanTransparentIcons = () => Object.entries(ICONS_TRANSPARENT).map(async ([level, src]) => {
+      const original = new Image();
+      original.src = src;
+      await original.decode();
+      if (original.naturalWidth !== 512 || original.naturalHeight !== 512) throw new Error("Mida inesperada de la icona transparent");
+      const raster = document.createElement("canvas");
+      raster.width = raster.height = 512;
+      raster.getContext("2d").drawImage(original, 0, 0);
+      clearTransparentSeams(raster);
+      const cleaned = raster.toDataURL("image/png");
+      const img = new Image();
+      img.src = cleaned;
+      await img.decode();
+      cleanedTransparentPngs[level] = cleaned;
+      iconImagesTransparent[level] = img;
+    });
     const preloadIcons = (map, target) => Object.entries(map).map(([level, src]) => {
       const img = new Image();
       img.src = src;
       target[level] = img;
       return img.decode().catch(() => { });
     });
-    const iconsReady = Promise.all([...preloadIcons(ICONS, iconImages), ...preloadIcons(ICONS_WHITE, iconImagesWhite), ...preloadIcons(ICONS_TRANSPARENT, iconImagesTransparent), ...preloadIcons(ICONS_INVERTED, iconImagesInverted)]);
+    const iconsReady = Promise.all([...preloadIcons(ICONS, iconImages), ...preloadIcons(ICONS_WHITE, iconImagesWhite), ...preloadCleanTransparentIcons(), ...preloadIcons(ICONS_INVERTED, iconImagesInverted)]);
     document.querySelectorAll("img[data-icon]").forEach(img => img.src = uiIconSrc(img.dataset.icon));
 
     /*__________ Fitxes de tasca: sense etiquetar a la safata, etiquetades a la columna corresponent. __________*/
