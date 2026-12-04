@@ -1,0 +1,27 @@
+name: VCER QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/vcer-static.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - name: Run browser audit
+        run: |
+          python -m http.server 8000 > /tmp/vcer-server.log 2>&1 &
+          node tests/vcer-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vcer-browser-report
+          path: vcer-browser-report.json
+          if-no-files-found: warn

@@ -1,0 +1,62 @@
+# Rúbrica VCER: Recomanable (89 % provisional)
+
+**Versió avaluada:** [db9ef6c](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/db9ef6c893b5aa6259740ddb48a2a12fd1214503), 4 de desembre de 2026. Abast: generador, guia MMM, declaració d'ús d'IA i documentació. Autoavaluació tècnica de manteniment, no certificació externa. El criteri 5 queda sense puntuar fins a completar les proves de navegador; la correspondència amb el desplegament públic tampoc s'ha verificat. Compleix l'essencial dels criteris puntuats; cal completar les verificacions i els permisos pendents. No es publicarà cap segell a la interfície.
+
+## Rúbrica
+
+| Criteri | Punts | Evidència |
+|---|---:|---|
+| 1. Contingut (eliminatori) | 2 | Les cinc definicions MMM mantenen la distinció original, inclòs l'esforç humà superior al nivell 1; la guia diferencia participació de la IA i qualitat. Cal mantenir la revisió humana de futures traduccions. |
+| 2. Dades personals (eliminatori) | 2 | Camps opcionals, processament local, exportació sense nom, reinici i absència de codi d'analítica o enviament de dades introduïdes. |
+| 3. Entendre què fa | 2 | Genera declaracions PNG/PPTX a partir de tasques classificades; l'avís del formulari i el README expliquen la persistència local i l'absència d'enviaments a serveis externs. |
+| 4. Dependències | 2 | HTML, tipografies i icones locals; cap biblioteca o API remota requerida. Els enllaços externs són opcionals. |
+| 5. Accessibilitat | — | Inspecció del codi i proves aïllades de l'alternativa textual superades; falta comprovar axe-core, recorregut real amb teclat, contrast i pantalla estreta. |
+| 6. Material aliè | 0 | Criteri conservador: autorització favorable de l'autor per crear una versió en una altra llengua amb atribució, però no hi consta una llicència general de redistribució del codi preexistent per tercers. Tampoc s'ha acreditat explícitament l'abast de la redistribució de les variants MMM modificades. No implica una infracció demostrada. |
+| 7. Rastre | 2 | DECISIONS.md, nota retrospectiva amb justificacions, i historial Git. |
+| 8. Ús d'IA | 2 | Declaració a transparencia-projecte.html, contribucions i comprovacions humanes descrites, limitacions explícites. |
+| 9. Llicència | 2 | Autoria de l'adaptació i enllaç GPL v3 visibles; LICENSE i LICENSE-SCOPE.md delimiten el codi propi. |
+| 10. Reutilització | 2 | Codi font disponible, comentaris i CONTRIBUTING.md amb instruccions de modificació i proves. |
+
+**Resultat:** 16/18 = 88,89 %. Els dos criteris eliminatoris obtenen 2/2. Si el criteri 5 obté 2/2 i el 6 no canvia, el resultat serà 18/20 (90 %). Només es podrà acreditar 20/20 si es verifica també el criteri 6.
+
+## Inventari de dades i funcions
+
+El títol, nom opcional i nota es desen amb bindText/save a localStorage; les tasques personalitzades (incloent el text introduït), classificacions, exclusions, confirmació de tasques sense IA i preferències també es desen al mateix estat. El cercador i el text d'una tasca abans d'afegir-la no es desen. El reinici elimina continguts i conserva preferències. La guia només actualitza la preferència de tema en el mateix estat. Les variants i mides de descàrrega no es desen. El PNG, ZIP i PPTX es generen al navegador; els noms de fitxer no inclouen el nom de la persona. Les dades escrites poden aparèixer al contingut exportat; l'alternativa textual és local. No s'ha detectat cap funció de còpia al porta-retalls, seguiment o enviament de formularis a un servei aliè. El servei d'allotjament pot tenir els seus propis registres tècnics, fora de l'abast del codi. Eviteu dades d'alumnat innecessàries.
+
+## Recursos i dependències
+
+Inventari complet de fitxers MMM: 6 variants × 5 etiquetes, amb 20 PNG (64, 128, 256, 512 px), 30 SVG (32, 64, 128, 256, 512 px i gran) i 5 PDF per variant. Total 330: 120 PNG, 180 SVG, 30 PDF. Variants: color, color-white, color-transparent, color-inverted, black-transparent i white-transparent. El generador incorpora quatre mapes de cinc PNG; la guia incorpora el mapa invertit; la declaració enllaça un PNG local. El fitxer d'exemple SVG incorpora cinc icones MMM. Font Inter: dos subconjunts WOFF2 incrustats, SIL OFL 1.1; també s'utilitzen fonts del sistema. Favicon SVG i PNG i quatre pictogrames SVG d'interfície: formes geomètriques, procedència exacta encara no acreditada. No hi ha àudio ni vídeo incrustat. Inventari de fitxers i lectura del codi, no inspecció visual individual dels 330 fitxers.
+
+Enllaços externs opcionals, només quan s'hi navega: learnwithai.org/ai_discloser/ (generador original); mmmlabel.tech (projecte original), quatre PNG d'exemples vb-MMMLABEL-{manmade,cyborg,piggy,lazyprompter}.png i downloads/proces.zip; welgeen.nl i technofilosofie.com (impulsors); mailto:info@technofilosofie.com (contacte); gnu.org/licenses/gpl-3.0.html (llicència); github.com/miquelangelfuentes/transparencia-ia-presentacions i els enllaços al directori mmmlabels, DECISIONS.md, LICENSE-SCOPE.md i THIRD_PARTY_NOTICES.md (codi i documentació); lnkd.in/p/d2GgV7fa (autorització). El fetch de la guia és exclusivament a fitxers del mateix web. Sense connexió, el generador funciona localment per disseny; la guia permet accedir als fitxers locals però la creació de ZIP pot fallar amb file://; els enllaços externs no funcionen.
+
+## Evidències de permisos
+
+- LearnWithAI: [conversa aportada pel responsable](https://lnkd.in/p/d2GgV7fa), 4/12/2026. Resposta favorable a la petició de crear una versió en una altra llengua amb citació, seguida de la precisió que seria una traducció catalana pròpia. No s'afirma que sigui una llicència GPL del codi original.
+- MMM: [projecte original](https://mmmlabel.tech/) i THIRD_PARTY_NOTICES.md. Permís d'ús gratuït en qualsevol context; cal aclarir redistribució de variants modificades i traducció.
+- Inter: licenses/Inter-OFL.txt.
+- Codi propi: LICENSE i LICENSE-SCOPE.md.
+- No s'inclou la captura de LinkedIn al repositori: conté informació de la interfície i de tercers no necessària. Es conserva l'enllaç aportat.
+
+## Verificacions realitzades (4/12/2026)
+
+| Prova | Resultat |
+|---|---|
+| Compilació sintàctica dels 4 scripts JS incrustats | Superada |
+| Inventari de les 66 agrupacions de descàrrega | 330 rutes úniques, totes existents; cap fitxer MMM absent de l'inventari |
+| Mapes invertits de generador i guia | Idèntics |
+| Alternativa textual amb estat buit | Superada en DOM simulat |
+| Alternativa textual amb estat sense IA | Superada en DOM simulat |
+| Alternativa textual amb tasques, descripcions, nota, pàgina 2/3 i caràcters especials | Superada en DOM simulat |
+| CRC32 amb vector estàndard 123456789 | Superada |
+| ZIP STORE amb nom UTF-8, capçalera, directori central, recompte i CRC | Superada |
+| Navegador real, axe-core, contrast efectiu, teclat complet, exportació real i correspondència amb GitHub Pages | Pendents; l'entorn de revisió no té accés de xarxa directe al repositori o al web |
+
+Les proves aïllades no són una certificació d'accessibilitat ni validen l'obertura dels PPTX en PowerPoint. Les proves de navegador es poden reproduir segons tests/README.md. No s'han executat encara en aquest entorn.
+
+## Prioritats pendents
+
+1. Executar les proves de navegador i completar manualment teclat, lector de pantalla i contrast (també quan s'exporta amb transparència).
+2. Conservar les autoritzacions explícites de reutilització del codi i de les variants de tercers; confirmar l'origen del favicon i dels pictogrames.
+3. Verificar el desplegament públic i obrir els fitxers PNG/PPTX en aplicacions reals; registrar resultats amb data i commit.
+
+Aquest document és un registre de manteniment al repositori, no una menció a la interfície ni un segell VCER.
