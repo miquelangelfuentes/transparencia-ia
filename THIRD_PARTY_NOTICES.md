@@ -19,3 +19,5 @@
 - Llicència: [SIL Open Font License 1.1](https://openfontlicense.org/), que permet la redistribució de la font sota les seves condicions. La font conserva la seva pròpia llicència. El text íntegre i l'avís de copyright originals s'inclouen a [licenses/Inter-OFL.txt](licenses/Inter-OFL.txt).
 
 El codi propi de l'adaptació es regeix per la GNU GPL v3 (GPL-3.0-only), amb text íntegre a [LICENSE](LICENSE) i abast delimitat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). La llicència no substitueix ni amplia els permisos de tercers.
+
+Les variants en color amb vora negra, blanca i transparent s'han ajustat per eliminar el color residual entre els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquesta adaptació no modifica les condicions d'ús dels originals.
