@@ -8,14 +8,14 @@ Generador de diapositives per explicar com s'ha utilitzat la intel·ligència ar
 
 1. Introduïu, si voleu, el títol de la presentació, el vostre nom i una nota complementària.
 2. Feu clic en cada tasca per assignar-li una de les quatre etiquetes que indiquen l'ús de la IA. També podeu arrossegar les tasques a les columnes, etiquetar blocs sencers o afegir tasques personalitzades. El recompte indica quantes tasques heu resolt. Podeu plegar els blocs per centrar-vos en les tasques que us interessen.
-3. Marqueu com a «No aplicable» les tasques que no formen part de la presentació. Si heu fet totes les tasques aplicables restants sense IA, confirmeu-ho a la casella del tercer pas. La casella permet afegir l'etiqueta «Sense IA» a la diapositiva.
+3. Marqueu com a "No aplicable" les tasques que no formen part de la presentació. Si heu fet totes les tasques aplicables restants sense IA, confirmeu-ho a la casella del tercer pas. La casella permet afegir l'etiqueta "Sense IA" a la diapositiva.
 4. Trieu les opcions de la diapositiva i descarregueu-la en PNG o PPTX editable.
 
 Amb el teclat, premeu Tab per seleccionar una tasca, 1–4 per assignar-hi un nivell, N per marcar-la com a no aplicable i 0, Supr o Retrocés per retirar-ne l'etiqueta.
 
 ## Personalització i exportació
 
-Podeu triar el registre formal o informal, el format 16:9 o 4:3, la tipografia Inter o del sistema i el tema de la diapositiva (fosc, negre o clar). El tema de la interfície és independent i, per defecte, segueix la configuració del sistema. També podeu exportar amb fons transparent o incloure les descripcions de les etiquetes. El botó «Amplieu» obre una previsualització amb zoom del 100 % al 200 %. En pantalles petites, la navegació inferior permet alternar entre les tasques i la previsualització.
+Podeu triar el registre formal o informal, el format 16:9 o 4:3, la tipografia Inter o del sistema i el tema de la diapositiva (fosc, negre o clar). El tema de la interfície és independent i, per defecte, segueix la configuració del sistema. També podeu exportar amb fons transparent o incloure les descripcions de les etiquetes. El botó "Amplieu" obre una previsualització amb zoom del 100 % al 200 %. En pantalles petites, la navegació inferior permet alternar entre les tasques i la previsualització.
 
 Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació permet mostrar-les amb el nom del bloc. Sense aquesta opció, es mantenen els noms de les tasques. Quan no caben en una sola diapositiva, el generador les reparteix en diverses diapositives numerades, que podeu consultar a la previsualització. El PPTX inclou totes les diapositives i l'exportació PNG genera un ZIP amb una imatge per diapositiva si n'hi ha més d'una.
 
@@ -29,11 +29,11 @@ Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació 
 | 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
 | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
 
-El nivell 0 s'incorpora a la diapositiva mitjançant la casella del tercer pas, si totes les tasques que queden sense etiquetar s'han fet sense IA generativa. No s'assigna individualment. «No aplicable» exclou una tasca de la diapositiva i no és un nivell MMM.
+El nivell 0 s'incorpora a la diapositiva mitjançant la casella del tercer pas, si totes les tasques que queden sense etiquetar s'han fet sense IA generativa. No s'assigna individualment. "No aplicable" exclou una tasca de la diapositiva i no és un nivell MMM.
 
 ## Exemple d'ús
 
-En una presentació, podeu haver verificat les fonts sense IA, revisat el text amb el seu suport i generat algunes imatges gairebé íntegrament amb IA. Assigneu «Amb suport de la IA» al text de les diapositives i «Gairebé íntegrament IA» a les imatges. Marqueu les tasques absents de la presentació com a no aplicables i confirmeu la resta només si realment les heu fet sense IA.
+En una presentació, podeu haver verificat les fonts sense IA, revisat el text amb el seu suport i generat algunes imatges gairebé íntegrament amb IA. Assigneu "Amb suport de la IA" al text de les diapositives i "Gairebé íntegrament IA" a les imatges. Marqueu les tasques absents de la presentació com a no aplicables i confirmeu la resta només si realment les heu fet sense IA.
 
 [Exemple il·lustratiu de diapositiva (SVG)](examples/diapositiva-exemple.svg). Representació vectorial del mateix esquema de renderització, no una captura del navegador.
 
