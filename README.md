@@ -23,11 +23,11 @@ Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació 
 
 | Etiqueta | Nivell | Versió informal | Versió formal | Descripció |
 | :---: | :---: | :--- | :--- | :--- |
-| <img src="assets/mmm/manmade-color.png" alt="Sense IA" width="64"> | 0 | De collita pròpia | Sense IA | Elaborat sense utilitzar IA generativa. |
-| <img src="assets/mmm/handyman-color.png" alt="Amb suport de la IA" width="64"> | 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina. |
-| <img src="assets/mmm/cyborg-color.png" alt="Cocreació" width="64"> | 2 | Colze a colze | Cocreació | Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
-| <img src="assets/mmm/piggybacker-color.png" alt="Majoritàriament IA" width="64"> | 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
-| <img src="assets/mmm/lazyprompter-color.png" alt="Gairebé íntegrament IA" width="64"> | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
+| <img src="mmmlabels/MMMLABELS-color/png/512px/manmade-color.png" alt="Sense IA" width="64"> | 0 | De collita pròpia | Sense IA | Elaborat sense utilitzar IA generativa. |
+| <img src="mmmlabels/MMMLABELS-color/png/512px/handyman-color.png" alt="Amb suport de la IA" width="64"> | 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina. |
+| <img src="mmmlabels/MMMLABELS-color/png/512px/cyborg-color.png" alt="Cocreació" width="64"> | 2 | Colze a colze | Cocreació | Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
+| <img src="mmmlabels/MMMLABELS-color/png/512px/piggybacker-color.png" alt="Majoritàriament IA" width="64"> | 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
+| <img src="mmmlabels/MMMLABELS-color/png/512px/lazyprompter-color.png" alt="Gairebé íntegrament IA" width="64"> | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs mínims de les persones usuàries. Ha pres gairebé totes les decisions. |
 
 El nivell 0 s'incorpora a la diapositiva mitjançant la casella del tercer pas, si totes les tasques que queden sense etiquetar s'han fet sense IA generativa. No s'assigna individualment. "No aplicable" exclou una tasca de la diapositiva i no és un nivell MMM.
 
@@ -39,7 +39,7 @@ En una presentació, podeu haver verificat les fonts sense IA, revisat el text a
 
 ## Ús en local i privacitat
 
-Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern (i [`mmmlabel.html`](mmmlabel.html) per a la traducció completa de `mmmlabel.tech`). Els fitxers contenen la tipografia Inter i les icones MMM incrustades. Les cinc icones originals en color (PNG, 512 × 512 px) també es troben a [`assets/mmm/`](assets/mmm/) i es poden descarregar juntes en un [fitxer ZIP](assets/mmm/etiquetes-mmm-color.zip). Les pàgines no carreguen recursos d'Internet per funcionar; els enllaços de crèdits i dels exemples originals són referències externes opcionals. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
+Descarregueu el repositori i obriu [`index.html`](index.html) en un navegador modern (i [`mmmlabel.html`](mmmlabel.html) per a la traducció completa de `mmmlabel.tech`). Els fitxers contenen la tipografia Inter i les icones MMM incrustades. El paquet original complet es troba a [`mmmlabels/`](mmmlabels/): 110 fitxers en color i negre transparent, en PNG (64, 128, 256 i 512 px), SVG (32, 64, 128, 256 i 512 px i format gran) i PDF. La [guia MMM](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/mmmlabel.html#descarregues) permet descarregar cada etiqueta o generar un ZIP amb una selecció o amb el paquet complet. Les descàrregues ZIP es creen al navegador amb fitxers del mateix web i requereixen obrir-lo per HTTP(S); si s'obre l'HTML directament des del disc, les imatges originals continuen disponibles a la carpeta `mmmlabels/`. Les pàgines no carreguen recursos d'Internet per funcionar; els enllaços de crèdits i dels exemples originals són referències externes opcionals. No necessita servidor ni connexió a Internet. Les seleccions es desen localment al navegador amb `localStorage`; el formulari i els fitxers exportats es processen al dispositiu.
 
 Per allotjar-lo amb GitHub Pages, seleccioneu la branca `main` i la carpeta arrel a Settings → Pages.
 

@@ -218,6 +218,26 @@
     }
     .license-links { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin:.8rem 0 .25rem; font-weight:600; }
     .license-scope { margin:0; color:var(--text-muted); line-height:1.55; }
+    #descarregues { scroll-margin-top:6rem; }
+    .downloads { min-width:0; display:grid; gap:1.15rem; }
+    .downloads p { margin:0; max-width:65ch; }
+    .download-controls { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; gap:.75rem 1rem; }
+    .download-controls label { font-size:var(--small-size); font-weight:650; }
+    .download-controls select { font:inherit; min-width:0; width:100%; min-height:44px; border:1px solid var(--line-strong); border-radius:6px; background:var(--surface-raised); color:var(--text); padding:.55rem .75rem; }
+    .download-controls [hidden] { display:none; }
+    .download-icons { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
+    .download-icons a { display:flex; flex-direction:column; align-items:center; gap:.65rem; font-size:var(--small-size); text-align:center; font-weight:600; overflow-wrap:anywhere; text-decoration:none; min-width:0; }
+    .download-icons a:hover { text-decoration:underline; }
+    .download-icons img { width:64px; height:64px; object-fit:contain; padding:4px; background:#fff; border:1px solid var(--line); border-radius:4px; box-sizing:content-box; }
+    .download-summary,.download-source,.download-local-note,#download-status { font-size:var(--small-size); color:var(--text-muted); }
+    .download-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; }
+    .download-buttons button { font:inherit; font-weight:650; cursor:pointer; }
+    .download-buttons button:disabled { opacity:.6; cursor:not-allowed; }
+    .download-secondary { background:var(--surface); color:var(--text); border:1px solid var(--line-strong); border-radius:6px; padding:.8rem 1.15rem; }
+    .download-secondary:hover:not(:disabled) { background:var(--surface-raised); }
+    #download-status:empty { display:none; }
+    @media(max-width:700px) { .download-icons { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; } .download-buttons button { width:100%; } }
+    @media print { .download-controls,.download-buttons,#download-status { display:none; } }
   </style>
 </head>
 <body>
@@ -289,9 +309,33 @@
         <p>Amb el generador podeu assignar les etiquetes a les tasques d'elaboració d'una presentació. El projecte original ofereix les icones en diversos formats i agraeix que, en descarregar-les, indiqueu l'organització i el país.</p>
         <div class="action-links">
           <a class="primary" href="index.html" target="_blank" rel="noopener">Obriu el generador <span aria-hidden="true">↗</span></a>
-          <a class="download-link" href="assets/mmm/etiquetes-mmm-color.zip" download>Descarregueu les etiquetes (PNG, ZIP)</a>
-          <a class="download-link" href="https://mmmlabel.tech/#mmmlabel" target="_blank" rel="noopener">Altres formats al web original <span aria-hidden="true">↗</span></a>
+          <a class="download-link" href="#descarregues">Descarregueu les etiquetes</a>
         </div>
+      </div>
+    </section>
+
+    <section class="block editorial" id="descarregues" aria-labelledby="h-descarregues">
+      <h2 id="h-descarregues">Descarregueu les etiquetes</h2>
+      <div class="downloads">
+        <p>Trieu la variant, el format i la mida. Els fitxers són els originals de Me &amp; My Machine i es troben al mateix repositori.</p>
+        <div class="download-controls">
+          <label for="download-variant">Variant</label>
+          <select id="download-variant"><option value="color">Color</option><option value="black">Negre transparent</option></select>
+          <label for="download-format">Format</label>
+          <select id="download-format"><option value="png">PNG</option><option value="svg">SVG</option><option value="pdf">PDF</option></select>
+          <label for="download-size" id="download-size-label">Mida</label>
+          <select id="download-size"></select>
+        </div>
+        <div class="download-icons" id="download-icons" aria-label="Descarregueu una etiqueta individual"></div>
+        <p class="download-summary" id="download-summary"></p>
+        <div class="download-buttons">
+          <button type="button" class="primary" id="download-selection">Descarregueu les cinc etiquetes (ZIP)</button>
+          <button type="button" class="download-secondary" id="download-all">Paquet complet (110 fitxers)</button>
+        </div>
+        <p id="download-status" role="status" aria-live="polite"></p>
+        <p class="download-local-note" id="download-local-note" hidden>En obrir el fitxer HTML directament des del disc, el navegador pot impedir la creació de ZIP. Podeu obrir o desar cada etiqueta individualment o accedir als fitxers de la carpeta mmmlabels.</p>
+        <noscript><p>Amb JavaScript desactivat, consulteu <a href="https://github.com/miquelangelfuentes/transparencia-ia-presentacions/tree/main/mmmlabels">els fitxers originals al repositori</a>.</p></noscript>
+        <p class="download-source">Condicions d'ús: les etiquetes es poden utilitzar gratuïtament en qualsevol context, segons <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">el projecte original</a>. La GPL del codi propi no s'aplica a les imatges.</p>
       </div>
     </section>
 
@@ -401,6 +445,103 @@
       applyTheme(r.value);
       saveTheme(r.value);
     }));
+
+    // Les rutes es generen a partir dels 110 fitxers originals del repositori.
+    (() => {
+      const groups = {"color/png/64px":["mmmlabels/MMMLABELS-color/png/64px/manmade-color.png","mmmlabels/MMMLABELS-color/png/64px/handyman-color.png","mmmlabels/MMMLABELS-color/png/64px/cyborg-color.png","mmmlabels/MMMLABELS-color/png/64px/piggybacker-color.png","mmmlabels/MMMLABELS-color/png/64px/lazyprompter-color.png"],"color/png/128px":["mmmlabels/MMMLABELS-color/png/128px/manmade-color.png","mmmlabels/MMMLABELS-color/png/128px/handyman-color.png","mmmlabels/MMMLABELS-color/png/128px/cyborg-color.png","mmmlabels/MMMLABELS-color/png/128px/piggybacker-color.png","mmmlabels/MMMLABELS-color/png/128px/lazyprompter-color.png"],"color/png/256px":["mmmlabels/MMMLABELS-color/png/256px/manmade-color.png","mmmlabels/MMMLABELS-color/png/256px/handyman-color.png","mmmlabels/MMMLABELS-color/png/256px/cyborg-color.png","mmmlabels/MMMLABELS-color/png/256px/piggybacker-color.png","mmmlabels/MMMLABELS-color/png/256px/lazyprompter-color.png"],"color/png/512px":["mmmlabels/MMMLABELS-color/png/512px/manmade-color.png","mmmlabels/MMMLABELS-color/png/512px/handyman-color.png","mmmlabels/MMMLABELS-color/png/512px/cyborg-color.png","mmmlabels/MMMLABELS-color/png/512px/piggybacker-color.png","mmmlabels/MMMLABELS-color/png/512px/lazyprompter-color.png"],"color/svg/32px":["mmmlabels/MMMLABELS-color/svg/32px/manmade-color.svg","mmmlabels/MMMLABELS-color/svg/32px/handyman-color.svg","mmmlabels/MMMLABELS-color/svg/32px/cyborg-color.svg","mmmlabels/MMMLABELS-color/svg/32px/piggybacker-color.svg","mmmlabels/MMMLABELS-color/svg/32px/lazyprompter-color.svg"],"color/svg/64px":["mmmlabels/MMMLABELS-color/svg/64px/manmade-color.svg","mmmlabels/MMMLABELS-color/svg/64px/handyman-color.svg","mmmlabels/MMMLABELS-color/svg/64px/cyborg-color.svg","mmmlabels/MMMLABELS-color/svg/64px/piggybacker-color.svg","mmmlabels/MMMLABELS-color/svg/64px/lazyprompter-color.svg"],"color/svg/128px":["mmmlabels/MMMLABELS-color/svg/128px/manmade-color.svg","mmmlabels/MMMLABELS-color/svg/128px/handyman-color.svg","mmmlabels/MMMLABELS-color/svg/128px/cyborg-color.svg","mmmlabels/MMMLABELS-color/svg/128px/piggybacker-color.svg","mmmlabels/MMMLABELS-color/svg/128px/lazyprompter-color.svg"],"color/svg/256px":["mmmlabels/MMMLABELS-color/svg/256px/manmade-color.svg","mmmlabels/MMMLABELS-color/svg/256px/handyman-color.svg","mmmlabels/MMMLABELS-color/svg/256px/cyborg-color.svg","mmmlabels/MMMLABELS-color/svg/256px/piggybacker-color.svg","mmmlabels/MMMLABELS-color/svg/256px/lazyprompter-color.svg"],"color/svg/512px":["mmmlabels/MMMLABELS-color/svg/512px/manmade-color.svg","mmmlabels/MMMLABELS-color/svg/512px/handyman-color.svg","mmmlabels/MMMLABELS-color/svg/512px/cyborg-color.svg","mmmlabels/MMMLABELS-color/svg/512px/piggybacker-color.svg","mmmlabels/MMMLABELS-color/svg/512px/lazyprompter-color.svg"],"color/svg/big":["mmmlabels/MMMLABELS-color/svg/big/manmade.svg","mmmlabels/MMMLABELS-color/svg/big/handyman.svg","mmmlabels/MMMLABELS-color/svg/big/cyborg.svg","mmmlabels/MMMLABELS-color/svg/big/piggybacker.svg","mmmlabels/MMMLABELS-color/svg/big/lazyprompter.svg"],"color/pdf/":["mmmlabels/MMMLABELS-color/pdf/manmade.pdf","mmmlabels/MMMLABELS-color/pdf/handyman.pdf","mmmlabels/MMMLABELS-color/pdf/cyborg.pdf","mmmlabels/MMMLABELS-color/pdf/piggybacker.pdf","mmmlabels/MMMLABELS-color/pdf/lazyprompter.pdf"],"black/png/64px":["mmmlabels/MMMLABLES-black-transparant/png/64px/manmade-black.png","mmmlabels/MMMLABLES-black-transparant/png/64px/handyman-black.png","mmmlabels/MMMLABLES-black-transparant/png/64px/cyborg-black.png","mmmlabels/MMMLABLES-black-transparant/png/64px/piggybacker-black.png","mmmlabels/MMMLABLES-black-transparant/png/64px/lazyprompter-black.png"],"black/png/128px":["mmmlabels/MMMLABLES-black-transparant/png/128px/manmade-black.png","mmmlabels/MMMLABLES-black-transparant/png/128px/handyman-black.png","mmmlabels/MMMLABLES-black-transparant/png/128px/cyborg-black.png","mmmlabels/MMMLABLES-black-transparant/png/128px/piggybacker-black.png","mmmlabels/MMMLABLES-black-transparant/png/128px/lazyprompter-black.png"],"black/png/256px":["mmmlabels/MMMLABLES-black-transparant/png/256px/manmade-black.png","mmmlabels/MMMLABLES-black-transparant/png/256px/handyman-black.png","mmmlabels/MMMLABLES-black-transparant/png/256px/cyborg-black.png","mmmlabels/MMMLABLES-black-transparant/png/256px/piggybacker-black.png","mmmlabels/MMMLABLES-black-transparant/png/256px/lazyprompter-black.png"],"black/png/512px":["mmmlabels/MMMLABLES-black-transparant/png/512px/manmade-black.png","mmmlabels/MMMLABLES-black-transparant/png/512px/handyman-black.png","mmmlabels/MMMLABLES-black-transparant/png/512px/cyborg-black.png","mmmlabels/MMMLABLES-black-transparant/png/512px/piggybacker-black.png","mmmlabels/MMMLABLES-black-transparant/png/512px/lazyprompter-black.png"],"black/svg/32px":["mmmlabels/MMMLABLES-black-transparant/svg/32px/manmade-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/32px/handyman-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/32px/cyborg-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/32px/piggybacker-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/32px/lazyprompter-black.svg"],"black/svg/64px":["mmmlabels/MMMLABLES-black-transparant/svg/64px/manmade-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/64px/handyman-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/64px/cyborg-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/64px/piggybacker-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/64px/lazyprompter-black.svg"],"black/svg/128px":["mmmlabels/MMMLABLES-black-transparant/svg/128px/manmade-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/128px/handyman-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/128px/cyborg-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/128px/piggybacker-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/128px/lazyprompter-black.svg"],"black/svg/256px":["mmmlabels/MMMLABLES-black-transparant/svg/256px/manmade-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/256px/handyman-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/256px/cyborg-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/256px/piggybacker-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/256px/lazyprompter-black.svg"],"black/svg/512px":["mmmlabels/MMMLABLES-black-transparant/svg/512px/manmade-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/512px/handyman-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/512px/cyborg-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/512px/piggybacker-black.svg","mmmlabels/MMMLABLES-black-transparant/svg/512px/lazyprompter-black.svg"],"black/svg/big":["mmmlabels/MMMLABLES-black-transparant/svg/big/manmade-zwart.svg","mmmlabels/MMMLABLES-black-transparant/svg/big/handyman-zwart.svg","mmmlabels/MMMLABLES-black-transparant/svg/big/cyborg-zwart.svg","mmmlabels/MMMLABLES-black-transparant/svg/big/piggybacker-zwart.svg","mmmlabels/MMMLABLES-black-transparant/svg/big/lazyprompter-zwart.svg"],"black/pdf/":["mmmlabels/MMMLABLES-black-transparant/pdf/manmade-zwart.pdf","mmmlabels/MMMLABLES-black-transparant/pdf/handyman-zwart.pdf","mmmlabels/MMMLABLES-black-transparant/pdf/cyborg-zwart.pdf","mmmlabels/MMMLABLES-black-transparant/pdf/piggybacker-zwart.pdf","mmmlabels/MMMLABLES-black-transparant/pdf/lazyprompter-zwart.pdf"]};
+      const labelNames = ["Sense IA","Amb suport de la IA","Cocreació","Majoritàriament IA","Gairebé íntegrament IA"];
+      const previewNames = ["manmade","handyman","cyborg","piggybacker","lazyprompter"];
+      const variantFolders = {"color":"MMMLABELS-color","black":"MMMLABLES-black-transparant"};
+      const sizes = {"png":["64px","128px","256px","512px"],"svg":["32px","64px","128px","256px","512px","big"],"pdf":[""]};
+      const variant = document.getElementById("download-variant");
+      const format = document.getElementById("download-format");
+      const size = document.getElementById("download-size");
+      const sizeLabel = document.getElementById("download-size-label");
+      const iconList = document.getElementById("download-icons");
+      const summary = document.getElementById("download-summary");
+      const status = document.getElementById("download-status");
+      const selectionButton = document.getElementById("download-selection");
+      const allButton = document.getElementById("download-all");
+      const localFile = location.protocol === "file:";
+      const selection = () => groups[[variant.value,format.value,format.value==="pdf"?"":size.value].join("/")];
+      function refreshSizes() {
+        const previous = size.value;
+        size.replaceChildren();
+        for (const s of sizes[format.value]) {
+          const option = document.createElement("option");
+          option.value = s;
+          option.textContent = s === "big" ? "Format gran" : s === "" ? "Original" : s.replace("px"," px");
+          size.append(option);
+        }
+        size.value = sizes[format.value].includes(previous) ? previous : format.value==="pdf"?"":"512px";
+        size.hidden = sizeLabel.hidden = format.value==="pdf";
+      }
+      function refreshLinks() {
+        const paths = selection();
+        if (!paths || paths.length!==5) return;
+        iconList.replaceChildren();
+        paths.forEach((path,i) => {
+          const a=document.createElement("a");
+          a.href=path; a.download=path.split("/").pop();
+          a.setAttribute("aria-label","Descarregueu "+labelNames[i]+" en "+format.value.toUpperCase());
+          const img=document.createElement("img");
+          img.alt="";
+          img.src="mmmlabels/"+variantFolders[variant.value]+"/png/128px/"+previewNames[i]+"-"+variant.value+".png";
+          const caption=document.createElement("span"); caption.textContent=labelNames[i];
+          a.append(img,caption);iconList.append(a);
+        });
+        summary.textContent="5 etiquetes · "+(variant.value==="color"?"Color":"Negre transparent")+" · "+format.value.toUpperCase()+(format.value==="pdf"?"":size.value==="big"?" · Format gran":" · "+size.value.replace("px"," px"));
+      }
+      format.addEventListener("change",()=>{refreshSizes();refreshLinks()});
+      variant.addEventListener("change",refreshLinks);size.addEventListener("change",refreshLinks);
+      refreshSizes();refreshLinks();
+
+      // ZIP sense compressió (STORE). Conserva els bytes originals i no requereix biblioteques.
+      const encoder=new TextEncoder();
+      const le16=n=>[n&255,(n>>>8)&255];
+      const le32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+      function crc32(bytes){let crc=0xffffffff;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return(crc^0xffffffff)>>>0}
+      function makeZip(files) {
+        const parts=[],central=[];let offset=0,centralSize=0;
+        for(const file of files) {
+          const name=encoder.encode(file.name),data=file.data,crc=crc32(data),n=data.byteLength;
+          const local=Uint8Array.from([...le32(0x04034b50),...le16(20),...le16(0x800),...le16(0),...le16(0),...le16(0x21),...le32(crc),...le32(n),...le32(n),...le16(name.length),...le16(0),...name]);
+          const dir=Uint8Array.from([...le32(0x02014b50),...le16(20),...le16(20),...le16(0x800),...le16(0),...le16(0),...le16(0x21),...le32(crc),...le32(n),...le32(n),...le16(name.length),...le16(0),...le16(0),...le16(0),...le16(0),...le32(0),...le32(offset),...name]);
+          parts.push(local,data);central.push(dir);offset+=local.length+n;centralSize+=dir.length;
+        }
+        const end=Uint8Array.from([...le32(0x06054b50),...le16(0),...le16(0),...le16(files.length),...le16(files.length),...le32(centralSize),...le32(offset),...le16(0)]);
+        return new Blob([...parts,...central,end],{type:"application/zip"});
+      }
+      async function downloadZip(paths,filename,keepFolders) {
+        selectionButton.disabled=allButton.disabled=true;
+        const files=[];
+        try {
+          status.textContent="Preparant la descàrrega (0 de "+paths.length+")...";
+          for(let offset=0;offset<paths.length;offset+=8) {
+            const batch=await Promise.all(paths.slice(offset,offset+8).map(async path=>{
+              const response=await fetch(path,{credentials:"same-origin"});
+              if(!response.ok)throw new Error("Fitxer no disponible: "+path);
+              const data=new Uint8Array(await response.arrayBuffer());
+              return {name:keepFolders?path:path.split("/").pop(),data};
+            }));
+            files.push(...batch);
+            status.textContent="Preparant la descàrrega ("+files.length+" de "+paths.length+")...";
+          }
+          const blob=makeZip(files), url=URL.createObjectURL(blob), a=document.createElement("a");
+          a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+          setTimeout(()=>URL.revokeObjectURL(url),60000);
+          status.textContent="Fitxer ZIP preparat: "+files.length+" etiquetes.";
+        } catch(e) {
+          status.textContent="No s'ha pogut preparar el ZIP. Podeu descarregar les etiquetes individualment. "+(localFile?"Obriu el web mitjançant un servidor local per activar les descàrregues conjuntes.":"Comproveu que tots els fitxers estiguin disponibles.");
+        } finally { selectionButton.disabled=allButton.disabled=false; }
+      }
+      selectionButton.addEventListener("click",()=>downloadZip(selection(),"mmm-"+variant.value+"-"+format.value+(format.value==="pdf"?"":"-"+size.value)+".zip",false));
+      allButton.addEventListener("click",()=>downloadZip(Object.values(groups).flat(),"mmmlabels-complet.zip",true));
+      if(localFile) {
+        document.getElementById("download-local-note").hidden=false;
+        selectionButton.disabled=allButton.disabled=true;
+      }
+    })();
   </script>
 </body>
 
