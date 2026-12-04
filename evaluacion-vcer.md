@@ -142,3 +142,11 @@ Total: 10/10. Cap error JavaScript, cap petició a serveis externs i cap error d
 El favicon, Inter i les quatre icones Tabler tenen la procedència documentada. La puntuació continua sent provisional: 16/18 (89 %), amb el criteri 5 sense puntuar. Aquesta execució no acredita per si sola la conformitat WCAG ni modifica la puntuació del criteri 6.
 
 El protocol ampliat i les verificacions manuals es centralitzen a [ACCESSIBILITY.md](ACCESSIBILITY.md). Els resultats nous es registraran quan les execucions hagin conclòs; no s'atribueixen proves manuals no efectuades.
+
+## Resultats de l'auditoria 7 i revisió visual (4/12/2026)
+
+[Execució 7](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47424547971), commit 355f2b6: 38/38 proves ampliades en local i 38/38 al desplegament públic; 15/15 contrasts calculats en cada entorn; tabulació de 61 controls del generador, 38 de la guia i 9 de la declaració en cada entorn. Els contrastos que axe-core havia deixat indeterminats queden resolts (mínim 6,50:1 dels elements analitzats). Els tres HTML de GitHub Pages coincideixen byte a byte amb el repositori. Sis PNG i sis PPTX per entorn validats estructuralment, amb textos alternatius i contrast de text respecte del fons previst.
+
+S'ha descarregat l'artefacte 15889319203 de l'execució 7 i s'han inspeccionat visualment les sis exportacions PNG del desplegament públic, incloses les transparents compostes sobre el fons previst. S'han obert els sis PPTX amb LibreOffice Impress i renderitzat la primera diapositiva de cadascun. No s'observen retalls ni desplaçaments significatius en la mostra. Les icones de les categories sense tasques estan atenuades de manera intencionada, amb denominació textual visible. Les exportacions transparents fosca i negra sobre el fons blanc per defecte d'Impress tenen un contrast insuficient: cal un fons de destinació fosc. No s'ha executat el comprovador de Microsoft PowerPoint (no disponible). Tampoc no s'ha executat NVDA ni el Narrador de Windows; la inspecció AX de Chromium no els substitueix.
+
+El workflow visual addicional comprova el zoom real de Chromium mitjançant chrome.tabs.setZoom i registra captures dels controls enfocats, amb verificació de focus visible i possibles obstruccions. Els resultats d'aquesta execució s'han de validar abans de tancar el criteri.
