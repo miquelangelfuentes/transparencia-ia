@@ -938,7 +938,7 @@
     .columns-axis>span:nth-child(2) { border-top:1px solid var(--line-strong); }
     :root[data-theme="black"] .columns-axis { color:#f4f4f5; }
     :root[data-theme="black"] .columns-axis>span:nth-child(2) { border-top-color:#f4f4f5; }
-    .columns { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:10px; }
+    .columns { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:10px; }
     .column { min-height:130px; padding:10px 8px; border-radius:6px; border-top:3px solid var(--c); gap:8px; }
     .column-head { flex-direction:column; align-items:flex-start; gap:8px; }
     .column-head img { width:44px; height:44px; }
@@ -1001,7 +1001,7 @@
     #zoom-canvas { display:block; width:100%; height:auto; max-width:none; }
     #zoom-canvas.is-transparent { background:repeating-conic-gradient(var(--checker-a) 0 25%,var(--checker-b) 0 50%) 0 0 / 20px 20px; }
     @media(max-width:1350px) and (min-width:1001px) {
-      .columns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .column-head { flex-direction:row; align-items:center; }
       .column-head img { width:34px; height:34px; }
     }
@@ -1014,7 +1014,7 @@
       .mobile-workspace { display:flex; position:fixed; z-index:22; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line); padding:8px 18px max(8px,env(safe-area-inset-bottom)); gap:8px; }
       .mobile-workspace button { display:flex; flex:1; justify-content:center; align-items:center; gap:8px; font:inherit; font-size:var(--work-small); font-weight:600; color:var(--text-muted); background:none; border:1px solid transparent; border-radius:6px; min-height:44px; }
       .mobile-workspace button[aria-pressed=true] { border-color:var(--line-strong); color:var(--text); background:var(--surface-raised); }
-      .columns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
     @media(max-width:560px) {
       .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1053,7 +1053,7 @@
     <main class="form-column">
       <header class="intro">
         <h1>Generador de diapositives</h1>
-        <p>Classifiqueu les tasques segons la participació de la IA i exporteu la declaració.</p>
+        <p>Classifiqueu les tasques segons la participació de la IA i exporteu la diapositiva.</p>
       </header>
 
       <section class="step" aria-labelledby="step1">
@@ -1102,7 +1102,7 @@
           <input type="text" id="custom-name" maxlength="40" placeholder="Afegiu una tasca personalitzada" autocomplete="off">
           <button class="btn" type="submit">Afegiu</button>
         </form>
-        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>0</kbd>–<kbd>4</kbd> per assignar una etiqueta, <kbd>N</kbd> per marcar-la com a no aplicable o <kbd>Supr</kbd> per retirar-ne l’etiqueta.</p>
+        <p class="tip">Teclat: premeu Tab fins a una tasca i després premeu <kbd>1</kbd>–<kbd>4</kbd> per assignar una etiqueta, <kbd>N</kbd> per marcar-la com a no aplicable o <kbd>0</kbd> per retirar-ne l’etiqueta.</p>
       </section>
 
       <section class="step" aria-labelledby="step3">
@@ -1110,8 +1110,8 @@
         <label class="confirm">
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
-          <span>Confirmo que he fet sense IA generativa totes les tasques que he deixat sense etiquetar.
-            <small>La diapositiva inclourà la declaració «<span id="confirm-label-name">Sense IA</span>». Les tasques no aplicables en queden excloses.</small></span>
+          <span>Tot el que queda a «Sense etiquetar» s'ha creat sense IA generativa.
+            <small>Marqueu aquesta casella per afegir l'etiqueta «<span id="confirm-label-name">Sense IA</span>» a la diapositiva. Les tasques no aplicables en queden excloses.</small></span>
         </label>
       </section>
       <div class="reset-area"><button class="btn quiet" id="reset" type="button">Reinicieu el formulari</button></div>
@@ -1283,6 +1283,15 @@
         if (!Object.hasOwn(saved, "uiTheme")) state.confirm = false;
       }
       if (state.font === "sansation") state.font = "inter";
+      // Migra les tasques que s’havien classificat individualment com a Sense IA.
+      // Tornen a la safata; es conserva la selecció de la casella global.
+      if (state.marks && typeof state.marks === "object") {
+        let migrated = false;
+        for (const id of Object.keys(state.marks)) {
+          if (state.marks[id] === -2) { delete state.marks[id]; migrated = true; }
+        }
+        if (migrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
     } catch (e) { /* Emmagatzematge bloquejat o corrupte: comença de nou. */ }
     const save = () => {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
@@ -1292,11 +1301,7 @@
       const b = BASE_LABELS[level];
       return { ...b, name: state.register === "informal" ? b.informal : b.formal };
     };
-    const HUMAN_MARK = -2;
-    const markForLevel = l => l === 0 ? HUMAN_MARK : l;
-    const levelForMark = m => m === HUMAN_MARK ? 0 : m;
     const getAiLabels = () => [1, 2, 3, 4].map(getLabel);
-    const getAllLabels = () => [0, 1, 2, 3, 4].map(getLabel);
 
     const allSections = () => [...SECTIONS, { ...CUSTOM_SECTION, items: state.custom }];
     const $ = sel => document.querySelector(sel);
@@ -1342,8 +1347,8 @@
         chip.style.setProperty("--c", "var(--text-muted)");
         img.removeAttribute("src");
         chip.setAttribute("aria-label", `${item.name}, no aplicable. Canvieu l'etiqueta`);
-      } else if (level > 0 || level === HUMAN_MARK) {
-        const label = levelForMark(level);
+      } else if (level > 0) {
+        const label = level;
         chip.dataset.level = level;
         chip.style.setProperty("--c", `var(--mmm-${label})`);
         img.src = ICONS[label];
@@ -1358,8 +1363,8 @@
 
     function buildColumns() {
       const items = allSections().flatMap(s => s.items);
-      $("#columns").innerHTML = getAllLabels().map(l => {
-        const mark = markForLevel(l.level);
+      $("#columns").innerHTML = getAiLabels().map(l => {
+        const mark = l.level;
         const mine = items.filter(i => state.marks[i.id] === mark);
         return `<div class="column${mine.length ? " has-items" : ""}" data-level="${mark}" style="--c:var(--mmm-${l.level})" role="group" title="${escapeHTML(l.desc)}" aria-label="${l.name}, ${mine.length} ${mine.length === 1 ? "tasca" : "tasques"}">
           <div class="column-head"><img src="${ICONS[l.level]}" alt=""><span class="name">${l.name}</span></div>
@@ -1448,7 +1453,7 @@
       const tasks=allSections().flatMap(s=>s.items);
       const pending=tasks.filter(i=>!state.marks[i.id]).length;
       const excluded=tasks.filter(i=>state.marks[i.id]===-1).length;
-      const human=tasks.filter(i=>state.marks[i.id]===HUMAN_MARK).length+(state.confirm?pending:0);
+      const human=state.confirm?pending:0;
       const ai=tasks.filter(i=>state.marks[i.id]>0).length;
       const done=excluded+human+ai, total=tasks.length;
       const percent=total?Math.round(done/total*100):0;
@@ -1483,11 +1488,11 @@
       const isCustom = ids.length === 1 && section && section.id === CUSTOM_SECTION.id;
       pickerFor = { ids, trigger };
       picker.setAttribute("aria-label", `Trieu una etiqueta per a ${title}`);
-      const options = getAllLabels().map(l => `
-        <button type="button" class="opt" data-level="${markForLevel(l.level)}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === markForLevel(l.level)}">
+      const options = getAiLabels().map(l => `
+        <button type="button" class="opt" data-level="${l.level}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === l.level}">
           <img src="${ICONS[l.level]}" alt=""><span><strong>${l.name}</strong><small>${l.desc}</small></span><kbd>${l.level}</kbd>
         </button>`).join("");
-      const back = current !== 0 ? `<button type="button" class="btn quiet" data-level="0">Retireu l'etiqueta <kbd>Supr</kbd></button>` : "";
+      const back = current !== 0 ? `<button type="button" class="btn quiet" data-level="0">Retireu l'etiqueta <kbd>0</kbd></button>` : "";
       const na = `<button type="button" class="btn quiet" data-level="-1" aria-pressed="${current === -1}">No aplicable <kbd>N</kbd></button>`;
       const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimineu aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
@@ -1520,7 +1525,7 @@
       refreshAspects();
       render();
       const names = ids.map(id => findItem(id).item.name);
-      announce(`${names.join(", ")}: ${level === -1 ? "no aplicable" : (level > 0 || level === HUMAN_MARK) ? `etiquetat com a ${getLabel(levelForMark(level)).name}` : "tornat a Sense etiquetar"}.`);
+      announce(`${names.join(", ")}: ${level === -1 ? "no aplicable" : level > 0 ? `etiquetat com a ${getLabel(level).name}` : "tornat a Sense etiquetar"}.`);
 
       let target = null;
       if (fromTray && level) {
@@ -1599,10 +1604,10 @@
         return;
       }
 
-      // 0–4 etiqueta, Supr / Retrocés treu l'etiqueta: al selector o sobre una tasca enfocada.
-      const key = e.key === "Delete" || e.key === "Backspace" ? "remove" : e.key;
-      if (!/^(?:[0-4n]|remove)$/i.test(key)) return;
-      const level = key === "remove" ? 0 : key.toLowerCase() === "n" ? -1 : markForLevel(Number(key));
+      // 1–4 etiqueta, 0 / Supr / Retrocés treu l'etiqueta: al selector o sobre una tasca enfocada.
+      const key = e.key === "Delete" || e.key === "Backspace" ? "0" : e.key;
+      if (!/^[0-4n]$/i.test(key)) return;
+      const level = key.toLowerCase() === "n" ? -1 : Number(key);
       if (inPicker) {
         if (level === 0 && !picker.querySelector('[data-level="0"]')) return;
         e.preventDefault();
@@ -1853,8 +1858,7 @@
     });
 
     /*__________ Contingut de la diapositiva: quines tasques van a cada columna. __________*/
-    const countMarked = () => allSections().reduce((n, s) => n + s.items.filter(i => state.marks[i.id] > 0 || state.marks[i.id] === HUMAN_MARK).length, 0);
-    const countHuman = () => allSections().reduce((n,s)=>n+s.items.filter(i=>state.marks[i.id]===HUMAN_MARK).length,0);
+    const countMarked = () => allSections().reduce((n, s) => n + s.items.filter(i => state.marks[i.id] > 0).length, 0);
     const countUnmarked = () => allSections().reduce((n, s) => n + s.items.filter(i => !state.marks[i.id]).length, 0);
 
     // Una secció es pot mostrar pel seu nom quan té 2 o més tasques, totes amb la mateixa etiqueta.
@@ -1868,7 +1872,7 @@
       const entries = [];
       allSections().forEach(section => {
         if (groupedIds.has(section.id)) entries.push(section.name);
-        else section.items.forEach(i => { if (state.marks[i.id] === markForLevel(level)) entries.push(i.name); });
+        else section.items.forEach(i => { if (state.marks[i.id] === level) entries.push(i.name); });
       });
       return entries;
     }
@@ -2015,7 +2019,7 @@
       $("#download").disabled = !canExport;
       $("#download-pptx").disabled = !canExport;
       const notes = [];
-      if (!markedCount && countUnmarked() === 0) notes.push("Totes les tasques s’han marcat com a no aplicables. Classifiqueu una tasca aplicable per generar la declaració.");
+      if (!markedCount && countUnmarked() === 0) notes.push("Totes les tasques s’han marcat com a no aplicables. Classifiqueu una tasca aplicable per generar la diapositiva.");
       const showNotes = () => {
         $("#slide-notes").innerHTML = notes.map(n => `<p>${escapeHTML(n)}</p>`).join("");
       };
@@ -2120,22 +2124,21 @@
       }
 
       /*__ Espectre: quatre columnes de menys a més participació de la màquina. __*/
-      const levels = countHuman() ? [0,1,2,3,4] : [1,2,3,4];
-      const five = levels.length === 5;
-      const gap = five ? (wide ? 32 : 24) : (wide ? 48 : 32);
+      const levels = [1,2,3,4];
+      const gap = wide ? 48 : 32;
       const colW = (contentW - (levels.length-1)*gap) / levels.length;
-      const labelFont = five ? (wide ? 29 : 24) : (wide ? 34 : 28);
+      const labelFont = wide ? 34 : 28;
       const labelLineH = Math.round(labelFont * 1.28);
       setFont(700, labelFont);
       const wrappedLabels = levels.map(level => wrapLines(getLabel(level).name, colW));
       const maxLabelLines = Math.max(...wrappedLabels.map(lines => lines.length));
 
-      const descFont = five ? (wide ? 19 : 17) : (wide ? 21 : 18);
-      const descLineH = Math.round(descFont * (five && !wide ? 1.36 : 1.45));
+      const descFont = wide ? 21 : 18;
+      const descLineH = Math.round(descFont * 1.45);
       setFont(400, descFont);
       const wrappedDescs = state.showDescriptions ? levels.map(level => wrapLines(getLabel(level).desc, colW)) : [];
       const maxDescLines = wrappedDescs.length ? Math.max(...wrappedDescs.map(lines => lines.length)) : 0;
-      const taskNames = allSections().flatMap(s => s.items.filter(i => state.marks[i.id] > 0 || state.marks[i.id] === HUMAN_MARK).map(i => i.name)).concat(state.groupSections ? SECTIONS.map(s => s.name) : []);
+      const taskNames = allSections().flatMap(s => s.items.filter(i => state.marks[i.id] > 0).map(i => i.name)).concat(state.groupSections ? SECTIONS.map(s => s.name) : []);
       // L'espaiat entre blocs és independent de l'interlineat.
       // Si hi ha descripcions o una nota llarga, ajusta l'alçada de capçalera
       // i de les icones abans de repartir les tasques en més diapositives.
@@ -2146,7 +2149,7 @@
         const top = compact ? Math.max(y+68,250) : Math.max(y + lerp(80, state.showDescriptions ? 115 : 147), lerp(280,state.showDescriptions ? 345 : 395));
         const labelStartY = top + iconSize + (compact ? 36 : lerp(43,61));
         const descStartY = labelStartY + (maxLabelLines-1)*labelLineH + (compact ? 32 : lerp(39,48));
-        const itemFont = five ? (wide ? 25 : 22) : state.showDescriptions ? (wide ? 28 : 24) : (wide ? 31 : 28);
+        const itemFont = state.showDescriptions ? (wide ? 28 : 24) : (wide ? 31 : 28);
         const lineH = Math.round(itemFont * (1.38 + .17*density));
         const itemGap = compact ? 13 : lerp(15,24);
         const listTop = (state.showDescriptions
@@ -2203,7 +2206,7 @@
 
       const groups = [];
       for (const level of levels) {
-        const candidates = SECTIONS.filter(s => fullSectionLevel(s) === markForLevel(level)).sort((a,b) => b.items.length-a.items.length);
+        const candidates = SECTIONS.filter(s => fullSectionLevel(s) === level).sort((a,b) => b.items.length-a.items.length);
         const grouped = new Set(state.groupSections ? candidates.map(s => s.id) : []);
         let items = columnEntries(level, grouped);
         const pages = [];
