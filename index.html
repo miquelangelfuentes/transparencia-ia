@@ -1015,6 +1015,9 @@
     .zoom-toolbar input { max-width:130px; }
     .zoom-viewport { max-height:calc(94dvh - 130px); overflow:auto; background:var(--surface); }
     #zoom-canvas { display:block; width:100%; height:auto; max-width:none; }
+    /* El marc rasteritzat es redueix amb el canvas. A pantalla, manteniu-lo visible a 1 px CSS. */
+    .preview-card canvas.has-slide-border { border-color:#d4d4d4; border-radius:0; }
+    #zoom-canvas.has-slide-border { outline:1px solid #d4d4d4; outline-offset:-1px; border-radius:0; }
     #zoom-canvas.is-transparent { background:repeating-conic-gradient(var(--checker-a) 0 25%,var(--checker-b) 0 50%) 0 0 / 20px 20px; }
     @media(max-width:1350px) and (min-width:1001px) {
       .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -2085,6 +2088,7 @@
 
       ctx.clearRect(0, 0, W, H);
       canvas.classList.toggle("is-transparent", state.transparent);
+      canvas.classList.toggle("has-slide-border", state.slideBorder === true);
       if (!state.transparent) {
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, W, H);
@@ -2811,6 +2815,7 @@
       zoomCanvas.width=canvas.width; zoomCanvas.height=canvas.height;
       zoomCanvas.getContext("2d").drawImage(canvas,0,0);
       zoomCanvas.classList.toggle("is-transparent",state.transparent);
+      zoomCanvas.classList.toggle("has-slide-border",state.slideBorder === true);
       zoomCanvas.style.width=$("#zoom-range").value+"%";
       $("#zoom-value").textContent=$("#zoom-range").value+"%";
     };
