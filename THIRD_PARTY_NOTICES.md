@@ -1,18 +1,21 @@
-# Avisos sobre recursos de tercers (Third-Party Notices)
+# Avisos sobre recursos de tercers
 
-Aquest projecte adapta i incrusta els recursos de tercers següents:
+## AI disclosure slide generator
 
-1. **AI disclosure slide generator**
-   - Origen: [LearnWithAI.org](https://learnwithai.org/ai_discloser/)
-   - Termes d'ús: recurs educatiu obert i gratuït; els creadors no imposen una llicència restrictiva i demanen citar *LearnWithAI.org*.
-   - Ús en aquest projecte: estructura HTML/CSS, lògica d'interfície i renderització al canvas traduïdes i adaptades al català.
+- Origen: [LearnWithAI.org](https://learnwithai.org/ai_discloser/), Universitat de Maine.
+- Ús: adaptació de l'estructura, la interfície i la renderització del generador.
+- Condicions: el [web de LearnWithAI](https://learnwithai.org/index.html) indica que els materials són gratuïts i anima a citar-ne la font. No s'ha pogut verificar una llicència específica del codi del generador que autoritzi explícitament la modificació i redistribució. L'accés gratuït no equival a una llicència de programari obert. Per redistribuir el codi original o les seves adaptacions, cal confirmar les condicions amb els titulars.
 
-2. **Me & My Machine (MMM) Labels**
-   - Origen: [mmmlabel.tech](https://mmmlabel.tech) — Fontys University of Applied Sciences
-   - Termes d'ús: sistema d'etiquetes d'ús lliure i gratuït per declarar l'ús d'IA generativa.
-   - Ús en aquest projecte: les cinc icones PNG incrustades a `index.html` i l'escala de participació entre humans i IA.
+## Me & My Machine (MMM)
 
-3. **Tipografia Inter (font variable, pesos 100–900)**
-   - Autor: Rasmus Andersson
-   - Llicència: [SIL Open Font License 1.1 (SIL OFL 1.1)](https://openfontlicense.org/)
-   - Ús en aquest projecte: fitxers WOFF2 (*latin* i *latin-ext*) incrustats com a *data URL* dins de `index.html`.
+- Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
+- Ús: cinc icones PNG incrustades i adaptació lingüística de l'escala.
+- Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència MIT d'aquest repositori no els cobreix.
+
+## Inter
+
+- Autor: Rasmus Andersson.
+- Ús: fitxers WOFF2 de la tipografia variable Inter (latin i latin-ext) incrustats com a data URL.
+- Llicència: [SIL Open Font License 1.1](https://openfontlicense.org/), que permet la redistribució de la font sota les seves condicions. La font conserva la seva pròpia llicència.
+
+Les aportacions pròpies de l'adaptació es regeixen per [LICENSE](LICENSE). La llicència no substitueix ni amplia els permisos de tercers.
