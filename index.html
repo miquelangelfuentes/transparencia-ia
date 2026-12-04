@@ -1191,6 +1191,10 @@
           <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la vostra presentació)</span></span>
         </label>
         <label class="toggle group-toggle">
+          <input type="checkbox" id="slide-border">
+          <span>Afegiu un marc <span class="example">(1 px, gris clar)</span></span>
+        </label>
+        <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
           <span>Agrupeu les tasques per blocs <span class="example">(p. ex. Generació d’idees i estructura: Planificació)</span></span>
         </label>
@@ -1300,7 +1304,7 @@
       shape: "16:9", font: "inter",
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      transparent: false, iconBorder: "auto", uiTheme: "system",
+      transparent: false, slideBorder: false, iconBorder: "auto", uiTheme: "system",
       groupSections: false, // Agrupa només quan l’usuari ho demana.
       showDescriptions: false,
     });
@@ -1895,10 +1899,12 @@
     colorSchemeMq.addEventListener("change", () => { if (state.uiTheme === "system") applyTheme(); });
     $("#transparent").checked = state.transparent;
     $("#transparent").addEventListener("change", e => { state.transparent = e.target.checked; save(); render(); });
+    $("#slide-border").checked = state.slideBorder === true;
+    $("#slide-border").addEventListener("change", e => { state.slideBorder = e.target.checked; save(); render(currentPage); });
 
     $("#reset").addEventListener("click", () => {
       if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
-      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
+      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, slideBorder: state.slideBorder, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
       state = Object.assign(defaultState(), keep);
       collapsedGroups.clear();
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
@@ -2059,6 +2065,14 @@
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, W, H);
       }
+      // Marc interior d’un píxel real, sense alterar les dimensions del PNG.
+      if (state.slideBorder === true) {
+        ctx.fillStyle = "#d4d4d4";
+        ctx.fillRect(0, 0, W, 1);
+        ctx.fillRect(0, H - 1, W, 1);
+        ctx.fillRect(0, 1, 1, H - 2);
+        ctx.fillRect(W - 1, 1, 1, H - 2);
+      }
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
 
@@ -2139,7 +2153,7 @@
       const fontName = state.font === "system" ? "Arial" : "Inter";
       const humanLabel = getLabel(0);
       const layoutBase = {
-        W, H, M, contentW, wide, C, transparent: state.transparent, fontName,
+        W, H, M, contentW, wide, C, transparent: state.transparent, slideBorder: state.slideBorder === true, fontName,
         heading, headSize, byline, bylineLines, bylineStartY, bylineLineH, y,
         credit, creditY, showHumanLine, humanText, humanLineY,
         note, noteLines, noteTop, noteLineH,
@@ -2482,6 +2496,12 @@
         const id = nextId++;
         shapes.push(`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Eix IA"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EMU(x1)}" y="${EMU(y)}"/><a:ext cx="${EMU(x2 - x1)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="${hex6(color)}"/></a:solidFill><a:tailEnd type="triangle" w="med" len="med"/></a:ln></p:spPr></p:cxnSp>`);
       };
+
+      // Marc editable, dins dels límits de la diapositiva: gruix equivalent a 1 px.
+      if (L.slideBorder) {
+        const id = nextId++;
+        shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Marc de la diapositiva"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(.5)}" y="${EMU(.5)}"/><a:ext cx="${EMU(L.W-1)}" cy="${EMU(L.H-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="D4D4D4"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
+      }
 
       // Títol i subtítol
       if (L.pageTotal > 1) txBox({
