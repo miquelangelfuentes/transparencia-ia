@@ -140,3 +140,5 @@ Total: 10/10. Cap error JavaScript, cap petició a serveis externs i cap error d
 - Aclarir els permisos de redistribució del codi original LearnWithAI i de les etiquetes MMM modificades.
 
 El favicon, Inter i les quatre icones Tabler tenen la procedència documentada. La puntuació continua sent provisional: 16/18 (89 %), amb el criteri 5 sense puntuar. Aquesta execució no acredita per si sola la conformitat WCAG ni modifica la puntuació del criteri 6.
+
+El protocol ampliat i les verificacions manuals es centralitzen a [ACCESSIBILITY.md](ACCESSIBILITY.md). Els resultats nous es registraran quan les execucions hagin conclòs; no s'atribueixen proves manuals no efectuades.

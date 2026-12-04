@@ -29,6 +29,35 @@ jobs:
           python -m http.server 8000 > /tmp/vcer-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           node tests/vcer-browser.mjs
+      - name: Extended accessibility checks
+        if: always()
+        run: |
+          if ! curl -fsS http://127.0.0.1:8000/ > /dev/null; then
+            python -m http.server 8000 > /tmp/vcer-extended-server.log 2>&1 &
+            for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          fi
+          node tests/vcer-extended.mjs
+      - name: Validate downloaded presentations
+        if: always()
+        run: python tests/validate-exports.py accessibility-evidence/local
+      - name: Compare deployed GitHub Pages HTML
+        if: always()
+        run: python tests/check-deployment.py
+      - name: Extended checks on GitHub Pages
+        if: always()
+        env:
+          QA_URL: https://miquelangelfuentes.github.io/transparencia-ia-presentacions/
+          QA_DIR: accessibility-evidence/public
+        run: node tests/vcer-extended.mjs
+      - name: Validate public downloads
+        if: always()
+        run: python tests/validate-exports.py accessibility-evidence/public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-evidence
+          path: accessibility-evidence/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:
