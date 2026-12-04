@@ -987,7 +987,9 @@
     .group-toggle-btn svg { width:16px; height:16px; flex:none; }
     .group-toggle-btn[aria-expanded=false] svg { transform:rotate(-90deg); }
     .group-toggle-btn:disabled { cursor:default; opacity:.85; }
-    .group-toggle-btn .count { font-size:var(--work-small); font-weight:400; }
+    .group-toggle-btn { min-width:0; }
+    .group-toggle-btn .group-title { min-width:0; overflow-wrap:break-word; }
+    .group-toggle-btn .count { font-size:var(--work-small); font-weight:400; white-space:nowrap; }
     .group.is-collapsed .chips { display:none; }
     .label-all { border:0; color:var(--accent); border-radius:0; padding:.35rem 0; flex:none; margin:0; }
     .label-all:hover { text-decoration:underline; }
@@ -1542,7 +1544,7 @@ SOFTWARE.
         const all = items.length > 1 ? `<button type="button" class="label-all" data-section="${section.id}" aria-haspopup="dialog" aria-label="Etiqueteu totes les ${items.length} tasques sense etiquetar de ${section.name}">Etiqueteu-ho tot</button>` : "";
         return `<fieldset class="group${collapsedGroups.has(section.id) ? " is-collapsed" : ""}" data-section="${section.id}" aria-label="${escapeHTML(section.name)}">
           <legend>${section.name}</legend>
-          <div class="group-toolbar"><button type="button" class="group-toggle-btn" data-fold="${section.id}" aria-expanded="${!collapsedGroups.has(section.id)}" aria-controls="group-chips-${section.id}"><svg aria-hidden="true" focusable="false" data-tabler-icon="chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 9l6 6l6 -6" /> </svg>${section.name}<span class="count">(${items.length})</span></button>${all}</div>
+          <div class="group-toolbar"><button type="button" class="group-toggle-btn" data-fold="${section.id}" aria-expanded="${!collapsedGroups.has(section.id)}" aria-controls="group-chips-${section.id}"><svg aria-hidden="true" focusable="false" data-tabler-icon="chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 9l6 6l6 -6" /> </svg><span class="group-title">${section.name} <span class="count">(${items.length})</span></span></button>${all}</div>
           <div class="chips" id="group-chips-${section.id}">${items.map(chipHTML).join("")}</div>
         </fieldset>`;
       }).join("");

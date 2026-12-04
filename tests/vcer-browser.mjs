@@ -27,6 +27,9 @@ try{
    await check('task column layout '+width,async()=>{
      const cards=await page.locator('#columns > .column').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,bottom:r.bottom,width:r.width};}));
      assert.equal(cards.length,4);
+     const counts=await page.locator('.group-toggle-btn .count').evaluateAll(nodes=>nodes.map(e=>{const r=document.createRange();r.selectNodeContents(e);return {text:e.textContent,lines:r.getClientRects().length,nowrap:getComputedStyle(e).whiteSpace};}));
+     assert.ok(counts.length>0);
+     assert.ok(counts.every(c=>c.lines===1&&c.nowrap==='nowrap'),JSON.stringify(counts));
      assert.ok(cards.every(c=>c.width>0));
      if(width<=860){
        assert.ok(cards.every((c,i)=>Math.abs(c.x-cards[0].x)<1&&(!i||c.y>=cards[i-1].bottom)),JSON.stringify(cards));
