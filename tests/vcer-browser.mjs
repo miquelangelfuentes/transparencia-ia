@@ -21,6 +21,24 @@ try{
  for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await chooseRadio('theme',theme);await scan('generator populated '+theme);}
  await check('PNG and PPTX downloads',async()=>{for(const [sel,signature] of [['#download','89504e470d0a1a0a'],['#download-pptx','504b0304']]){const [dl]=await Promise.all([page.waitForEvent('download'),page.locator(sel).click()]);const bytes=await fs.readFile(await dl.path());assert.ok(bytes.toString('hex',0,signature.length/2)===signature);}});
  for(const width of [390,320]){await page.setViewportSize({width,height:844});await page.locator('[data-workspace-view="tasks"]').click();await scan('generator mobile tasks '+width);await check('mobile tasks '+width,()=>noOverflow());await page.locator('[data-workspace-view="preview"]').click();await page.locator('#slide').waitFor({state:'visible'});await check('mobile preview '+width,()=>noOverflow());await scan('generator mobile preview '+width);}
+ for(const width of [320,390,560,700,860,861,1000,1280,1440]){
+   await page.setViewportSize({width,height:844});
+   if(width<=1000)await page.locator('[data-workspace-view="tasks"]').click();
+   await check('task column layout '+width,async()=>{
+     const cards=await page.locator('#columns > .column').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,bottom:r.bottom,width:r.width};}));
+     assert.equal(cards.length,4);
+     assert.ok(cards.every(c=>c.width>0));
+     if(width<=860){
+       assert.ok(cards.every((c,i)=>Math.abs(c.x-cards[0].x)<1&&(!i||c.y>=cards[i-1].bottom)),JSON.stringify(cards));
+       assert.ok(await page.locator('.axis-vertical').isVisible());
+       await noOverflow();
+     }else{
+       assert.ok(cards[1].x>cards[0].x&&Math.abs(cards[1].y-cards[0].y)<1,JSON.stringify(cards));
+       assert.ok(!(await page.locator('.axis-vertical').isVisible()));
+     }
+   });
+ }
+ await page.setViewportSize({width:320,height:844});
  await page.goto(new URL('mmmlabel.html',url).href);await scan('guide mobile 320');await check('guide mobile 320',()=>noOverflow());await page.setViewportSize({width:390,height:844});await scan('guide mobile 390');await check('guide mobile 390',()=>noOverflow());
  await page.setViewportSize({width:1280,height:900});
  for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await scan('guide '+theme);}
