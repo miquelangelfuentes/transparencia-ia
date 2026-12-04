@@ -1009,9 +1009,6 @@
     .zoom-toolbar input { max-width:130px; }
     .zoom-viewport { max-height:calc(94dvh - 130px); overflow:auto; background:var(--surface); }
     #zoom-canvas { display:block; width:100%; height:auto; max-width:none; }
-    /* El marc rasteritzat es redueix amb el canvas. A pantalla, manteniu-lo visible a 1 px CSS. */
-    .preview-card canvas.has-slide-border { border-color:#d4d4d4; border-radius:0; }
-    #zoom-canvas.has-slide-border { outline:1px solid #d4d4d4; outline-offset:-1px; border-radius:0; }
     #zoom-canvas.is-transparent { background:repeating-conic-gradient(var(--checker-a) 0 25%,var(--checker-b) 0 50%) 0 0 / 20px 20px; }
     @media(max-width:1350px) and (min-width:1001px) {
       .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1194,8 +1191,8 @@
           <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la vostra presentació)</span></span>
         </label>
         <label class="toggle group-toggle">
-          <input type="checkbox" id="slide-border">
-          <span>Afegiu un marc <span class="example">(1 px, gris clar)</span></span>
+          <input type="checkbox" id="icon-frame">
+          <span>Afegiu un marc a les icones <span class="example">(1 px, gris clar)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
@@ -1307,7 +1304,7 @@
       shape: "16:9", font: "inter",
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      transparent: false, slideBorder: false, iconBorder: "auto", uiTheme: "system",
+      transparent: false, iconFrame: false, iconBorder: "auto", uiTheme: "system",
       groupSections: false, // Agrupa només quan l’usuari ho demana.
       showDescriptions: false,
     });
@@ -1316,6 +1313,8 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === "object") {
         state = Object.assign(defaultState(), saved);
+        if (!Object.hasOwn(saved, "iconFrame")) state.iconFrame = saved.slideBorder === true;
+        delete state.slideBorder;
         if (!Object.hasOwn(saved, "uiTheme")) state.confirm = false;
       }
       if (state.font === "sansation") state.font = "inter";
@@ -1906,12 +1905,12 @@
     colorSchemeMq.addEventListener("change", () => { if (state.uiTheme === "system") applyTheme(); });
     $("#transparent").checked = state.transparent;
     $("#transparent").addEventListener("change", e => { state.transparent = e.target.checked; save(); render(); });
-    $("#slide-border").checked = state.slideBorder === true;
-    $("#slide-border").addEventListener("change", e => { state.slideBorder = e.target.checked; save(); render(currentPage); });
+    $("#icon-frame").checked = state.iconFrame === true;
+    $("#icon-frame").addEventListener("change", e => { state.iconFrame = e.target.checked; save(); render(currentPage); });
 
     $("#reset").addEventListener("click", () => {
       if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
-      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, slideBorder: state.slideBorder, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
+      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, iconFrame: state.iconFrame, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
       state = Object.assign(defaultState(), keep);
       collapsedGroups.clear();
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
@@ -2033,6 +2032,11 @@
       });
     }
 
+    // Marc exterior d'un píxel amb un píxel de separació, també per a les icones atenuades.
+    const iconFrameBounds = (x,y,size) => {
+      const left = Math.floor(x) - 2, top = Math.floor(y) - 2;
+      return { x:left, y:top, w:Math.ceil(x+size)+2-left, h:Math.ceil(y+size)+2-top };
+    };
     function drawIcon(level, x, y, size, alpha = 1) {
       const img = slideImages()[level];
       if (!img || !img.complete) return;
@@ -2040,6 +2044,15 @@
       ctx.globalAlpha = alpha;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, x, y, size, size);
+      if (state.iconFrame === true) {
+        const f = iconFrameBounds(x,y,size);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#d4d4d4";
+        ctx.fillRect(f.x,f.y,f.w,1);
+        ctx.fillRect(f.x,f.y+f.h-1,f.w,1);
+        ctx.fillRect(f.x,f.y+1,1,f.h-2);
+        ctx.fillRect(f.x+f.w-1,f.y+1,1,f.h-2);
+      }
       ctx.restore();
     }
 
@@ -2068,18 +2081,9 @@
 
       ctx.clearRect(0, 0, W, H);
       canvas.classList.toggle("is-transparent", state.transparent);
-      canvas.classList.toggle("has-slide-border", state.slideBorder === true);
       if (!state.transparent) {
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, W, H);
-      }
-      // Marc interior d’un píxel real, sense alterar les dimensions del PNG.
-      if (state.slideBorder === true) {
-        ctx.fillStyle = "#d4d4d4";
-        ctx.fillRect(0, 0, W, 1);
-        ctx.fillRect(0, H - 1, W, 1);
-        ctx.fillRect(0, 1, 1, H - 2);
-        ctx.fillRect(W - 1, 1, 1, H - 2);
       }
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
@@ -2161,7 +2165,7 @@
       const fontName = state.font === "system" ? "Arial" : "Inter";
       const humanLabel = getLabel(0);
       const layoutBase = {
-        W, H, M, contentW, wide, C, transparent: state.transparent, slideBorder: state.slideBorder === true, fontName,
+        W, H, M, contentW, wide, C, transparent: state.transparent, iconFrame: state.iconFrame === true, fontName,
         heading, headSize, byline, bylineLines, bylineStartY, bylineLineH, y,
         credit, creditY, showHumanLine, humanText, humanLineY,
         note, noteLines, noteTop, noteLineH,
@@ -2498,18 +2502,17 @@
         const id = nextId++;
         const alphaTag = alpha < 1 ? `<a:alphaModFix amt="${Math.round(alpha * 100000)}"/>` : "";
         shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+        if (L.iconFrame) {
+          const f = iconFrameBounds(x,y,size);
+          const frameId = nextId++;
+          shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${frameId}" name="${escapeXML("Marc de " + name)}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(f.x+.5)}" y="${EMU(f.y+.5)}"/><a:ext cx="${EMU(f.w-1)}" cy="${EMU(f.h-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="D4D4D4"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
+        }
       };
 
       const arrowLine = ({ x1, x2, y, color }) => {
         const id = nextId++;
         shapes.push(`<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Eix IA"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EMU(x1)}" y="${EMU(y)}"/><a:ext cx="${EMU(x2 - x1)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="${hex6(color)}"/></a:solidFill><a:tailEnd type="triangle" w="med" len="med"/></a:ln></p:spPr></p:cxnSp>`);
       };
-
-      // Marc editable, dins dels límits de la diapositiva: gruix equivalent a 1 px.
-      if (L.slideBorder) {
-        const id = nextId++;
-        shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Marc de la diapositiva"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(.5)}" y="${EMU(.5)}"/><a:ext cx="${EMU(L.W-1)}" cy="${EMU(L.H-1)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="${EMU(1)}"><a:solidFill><a:srgbClr val="D4D4D4"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr></p:sp>`);
-      }
 
       // Títol i subtítol
       if (L.pageTotal > 1) txBox({
@@ -2795,7 +2798,6 @@
       zoomCanvas.width=canvas.width; zoomCanvas.height=canvas.height;
       zoomCanvas.getContext("2d").drawImage(canvas,0,0);
       zoomCanvas.classList.toggle("is-transparent",state.transparent);
-      zoomCanvas.classList.toggle("has-slide-border",state.slideBorder === true);
       zoomCanvas.style.width=$("#zoom-range").value+"%";
       $("#zoom-value").textContent=$("#zoom-range").value+"%";
     };
