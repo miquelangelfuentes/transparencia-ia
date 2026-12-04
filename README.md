@@ -18,7 +18,7 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 
 ## Escala d'etiquetes
 
-Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a la diapositiva (segons el registre triat), i la *Descripció* es mostra com a text explicatiu a la interfície. El nivell `0` s'aplica opcionalment al pas 3 per declarar que la resta de tasques sense etiquetar s'han fet sense IA.
+Les columnes *Versió informal* i *Versió formal* són els noms que apareixen a la diapositiva (segons el registre triat), i la *Descripció* es mostra com a text explicatiu a la interfície (i opcionalment també a la diapositiva). El nivell `0` s'aplica opcionalment al pas 3 per declarar que la resta de tasques sense etiquetar s'han fet sense IA.
 
 | Nivell | Versió informal | Versió formal | Descripció |
 | :---: | :--- | :--- | :--- |
