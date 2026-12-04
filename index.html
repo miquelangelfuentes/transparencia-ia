@@ -900,7 +900,7 @@
           </div>
           <div class="field">
             <label for="presenter">El teu nom <span class="optional">(opcional)</span></label>
-            <input type="text" id="presenter" maxlength="60" placeholder="Anna Puig" autocomplete="name">
+            <input type="text" id="presenter" maxlength="60" placeholder="Pere Cullera" autocomplete="name">
           </div>
           <div class="field wide">
             <label for="note">Nota d'una línia <span class="optional">(opcional)</span></label>
@@ -1122,7 +1122,7 @@
     }
 
     function chipHTML(item) {
-      const subs = (item.subs || []).join(" · ");
+      const subs = (item.subs || []).join(" - ");
       return `<button type="button" class="chip" data-id="${item.id}" aria-haspopup="dialog">
           <img alt="" draggable="false">
           <span class="chip-name">${escapeHTML(item.name)}</span>
@@ -1621,17 +1621,17 @@
       dark: {
         bg: "#001824",
         text: "#e5edf0",
-        muted: "#9fb2bc",
-        dim: "#697f8b",
-        line: "#2e4a57",
+        muted: "#bfd0d9",
+        dim: "#a9bec9",
+        line: "#6c8b9a",
         labels: BASE_LABELS.map(l => l.color),
       },
       black: {
         bg: "#000000",
         text: "#f4f4f5",
-        muted: "#b4b4bc",
-        dim: "#7a7a85",
-        line: "#333338",
+        muted: "#ccccd4",
+        dim: "#b8b8c2",
+        line: "#767682",
         labels: BASE_LABELS.map(l => l.color),
       },
       // «Cool mist»: colors d'etiqueta més foscos sobre fons clar, amb contrast >= 5:1.
@@ -1739,7 +1739,7 @@
       ctx.fillStyle = C.text;
       ctx.fillText(heading, M, 168);
 
-      const byline = [state.title.trim(), state.presenter.trim()].filter(Boolean).join("   ·   ");
+      const byline = [state.title.trim(), state.presenter.trim()].filter(Boolean).join(" - ");
       let y = 168;
       let bylineLines = [];
       if (byline) {
@@ -1752,7 +1752,7 @@
       /*__ Peu: línia sense IA i crèdits. __*/
       const footerBaseline = H - 72;
       setFont(300, 22);
-      const credit = "Etiquetes: Me & My Machine (Fontys)  ·  mmmlabel.tech";
+      const credit = "Etiquetes: Me & My Machine (Fontys) - mmmlabel.tech";
       const creditW = ctx.measureText(credit).width;
       const showHumanLine = state.confirm && markedCount > 0;
       const humanText = "La resta: creat sense IA.";
