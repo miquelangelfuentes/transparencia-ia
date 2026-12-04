@@ -1,6 +1,6 @@
 # Rúbrica VCER: Recomanable (89 % provisional)
 
-**Versió avaluada:** [571b890](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/571b890120038b11349ad1208efa6700d8689aa6), 4 de desembre de 2026. Abast: generador, guia MMM, declaració d'ús d'IA i documentació. Autoavaluació tècnica de manteniment, no certificació externa. El criteri 5 continua sense puntuar fins a completar les verificacions manuals; la correspondència amb el desplegament públic tampoc s'ha verificat. Compleix l'essencial dels criteris puntuats; cal completar les verificacions i els permisos pendents. No es publicarà cap segell a la interfície.
+**Versió avaluada:** [21a72b1](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/21a72b18f3b87e651ddc57a97fee80706b5c342c), 4 de desembre de 2026. Abast: generador, guia MMM, declaració d'ús d'IA i documentació. Autoavaluació tècnica de manteniment, no certificació externa. Correspondència dels tres HTML amb el desplegament públic verificada a l'auditoria 11. El criteri 5 continua sense puntuar fins a completar les comprovacions amb lector de pantalla i PowerPoint; resten pendents els permisos de reutilització del criteri 6. No es publicarà cap segell a la interfície.
 
 ## Rúbrica
 
@@ -10,7 +10,7 @@
 | 2. Dades personals (eliminatori) | 2 | Camps opcionals, processament local, exportació sense nom, reinici i absència de codi d'analítica o enviament de dades introduïdes. |
 | 3. Entendre què fa | 2 | Genera declaracions PNG/PPTX a partir de tasques classificades; l'avís del formulari i el README expliquen la persistència local i l'absència d'enviaments a serveis externs. |
 | 4. Dependències | 2 | HTML, tipografies i icones locals; cap biblioteca o API remota requerida. Els enllaços externs són opcionals. |
-| 5. Accessibilitat | — | Auditoria 6: 14 escaneigs axe-core sense infraccions detectades i 10 proves funcionals superades. Queden comprovacions de contrast indeterminades, recorregut complet amb teclat i lector de pantalla. |
+| 5. Accessibilitat | — | Auditoria 11: 14 escaneigs axe-core sense infraccions detectades, 10/10 proves bàsiques i 39/39 ampliades per entorn, 15/15 contrastos complementaris i 6/6 variants d'exportació. Auditoria visual 3: 12/12 proves i 224 visites de focus per entorn, zoom real al 200 %. Pendent de comprovació específica amb lector de pantalla i PowerPoint. |
 | 6. Material aliè | 0 | Criteri conservador: autorització favorable de l'autor per crear una versió en una altra llengua amb atribució, però no hi consta una llicència general de redistribució del codi preexistent per tercers. Tampoc s'ha acreditat explícitament l'abast de la redistribució de les variants MMM modificades. No implica una infracció demostrada. |
 | 7. Rastre | 2 | DECISIONS.md, nota retrospectiva amb justificacions, i historial Git. |
 | 8. Ús d'IA | 2 | Declaració a transparencia-projecte.html, contribucions i comprovacions humanes descrites, limitacions explícites. |
@@ -168,3 +168,23 @@ S'ha afegit una descripció accessible del canvas independent del desplegable, a
 [Execució visual 3](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513560): 12/12 proves en cadascun dels dos entorns i 224 visites de focus sense incidències per entorn. [Auditoria general 10](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513520): 14 escaneigs axe-core sense infraccions detectades, 10/10 proves bàsiques, 38/39 proves ampliades en cadascun dels dos entorns. L'arbre AX valida la descripció del canvas en els tres estats (plegat, desplegat i ampliat). Les cinc variants PPTX que es van descarregar per entorn superen la validació del marcador de títol, l'XML i els textos alternatius. Els tres HTML publicats coincideixen amb el commit.
 
 La mateixa descàrrega (PNG negre transparent, onzena del recorregut) va excedir 45 segons en tots dos entorns, mentre el generador indicava que havia creat la imatge. El patró és compatible amb el límit de ràfegues de Blink: 10 sol·licituds i interval de reinici d'un segon (vegeu [kBurstDownloadLimit i ShouldThrottleDownload al codi font de Chromium](https://chromium.googlesource.com/chromium/src/+/20b282181eb210b1feaffcf88bdcc6c3be8c0727/third_party/blink/renderer/core/frame/local_frame.cc)). S'ha ajustat l'automatització perquè deixi un mínim de 1,2 segons entre descàrregues completades i l'acció següent; la hipòtesi encara s'ha de confirmar amb la nova execució. No s'ha alterat el generador per aquest motiu. S'ha reforçat la validació de contrast dels PPTX: ara la prova falla si qualsevol text queda per sota de 4,5:1 sobre el fons previst.
+
+## Resultat final de l'auditoria automatitzada 11 (4/12/2026)
+
+[Execució VCER QA 11](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47428433670), commit [21a72b1](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/21a72b18f3b87e651ddc57a97fee80706b5c342c): tots els passos han finalitzat correctament. L'ajust del ritme de descàrrega ha eliminat el timeout de les proves anteriors. No s'ha modificat el generador per aquest motiu.
+
+| Verificació | Local | Web públic |
+|---|---:|---:|
+| Proves estàtiques | Superades | No escau |
+| Escaneigs axe-core sense infraccions detectades | 14/14 | No executats en aquesta fase |
+| Proves funcionals bàsiques | 10/10 | No executades en aquesta fase |
+| Proves ampliades | 39/39 | 39/39 |
+| Contrast calculat de la interfície | 15/15 | 15/15 |
+| Variants PNG i PPTX descarregades i validades | 6/6 de cada format | 6/6 de cada format |
+| Errors JavaScript i peticions externes en les proves | 0 | 0 |
+
+Els quatre escaneigs amb comprovacions de contrast indeterminades d'axe-core queden coberts pels càlculs complementaris. Els sis PPTX de cada entorn superen la validació d'integritat ZIP i XML, del marcador semàntic de títol en primera posició, dels textos alternatius i del contrast textual mínim de 4,5:1 sobre el fons previst. Els tres HTML de GitHub Pages coincideixen byte a byte amb el commit. La descripció accessible del canvas supera la comprovació AX en estat plegat, desplegat i ampliat.
+
+La darrera auditoria visual del mateix codi HTML ([execució visual 3](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513560), commit 896feda) obté 12/12 proves i 224 visites de focus sense incidències per entorn, inclòs el zoom natiu al 200 %. El commit 21a72b1 només modifica les proves i la documentació, no els HTML.
+
+**Conclusió:** es tanca la fase de correccions tècniques, sense incidències automatitzades confirmades pendents. No es declara conformitat WCAG completa ni es dona per feta una prova amb NVDA, el Narrador de Windows o el comprovador de PowerPoint. La revisió visual amb Impress i PNG correspon a la mostra anterior; les exportacions transparents requereixen un fons de destinació adequat. El criteri VCER 5 continua sense puntuar en espera de les comprovacions específiques pendents; el criteri 6 conserva la puntuació anterior fins que s'acreditin els permisos. No s'incorpora cap segell públic.

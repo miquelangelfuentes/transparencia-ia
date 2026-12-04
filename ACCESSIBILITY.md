@@ -10,14 +10,14 @@ Autoavaluació interna del recurs, no certificació WCAG. Data: 4 de desembre de
 
 El workflow VCER QA executa tests/vcer-extended.mjs localment i sobre GitHub Pages, tests/validate-exports.py per comprovar fitxers i tests/check-deployment.py per comparar els tres HTML amb el commit. Els artefactes contenen els contrastos calculats a partir dels estils computats, recorreguts de focus, arbre AX de Chromium, fitxers PNG/PPTX i informe d'XML. Els contrasts de text exportat es calculen sobre el fons previst; amb transparència cal verificar el fons de destinació. No s'equipara l'arbre AX amb una prova d'un lector de pantalla. Les proves de teclat automatitzades no equivalen a una comprovació humana exhaustiva. Els PPTX es validen estructuralment, no amb PowerPoint.
 
-## Comprovacions humanes pendents
+## Estat de les comprovacions específiques
 
 | Comprovació | Estat | Evidència necessària |
 |---|---|---|
 | NVDA o Narrador de Windows | Pendent | Anuncis de controls i canvis de classificació, lectura de la versió textual, diàlegs i descàrregues |
-| Focus i ús complet amb teclat | Pendent de revisió humana | Ordre, visibilitat i absència de bloquejos, inclosos estats dinàmics |
-| Zoom real del navegador al 200 % | Pendent de revisió humana | Sense pèrdua de contingut o operabilitat |
-| PNG i PPTX | Pendent de revisió humana | Inspecció visual de les sis variants i comprovador d'accessibilitat de PowerPoint; fons de destinació per a la transparència |
+| Focus i ús complet amb teclat | Verificat amb proves de navegador | 224 visites de focus per entorn, amb contorn i sense obstruccions en la mostra; no equival a una revisió humana exhaustiva |
+| Zoom real del navegador al 200 % | Superat | Chromium: tres pàgines sense desbordament horitzontal, inclosa la previsualització |
+| PNG i PPTX | Validació estructural superada; PowerPoint pendent | Sis variants per entorn; inspecció visual i obertura amb Impress de la mostra anterior; contrast sobre el fons de destinació |
 
 Anoteu la data, el navegador/lector o aplicació, el commit, els passos i el resultat. No s'atribueix cap comprovació manual al responsable fins que la confirmi. El criteri VCER 5 es manté pendent fins a disposar d'evidències suficients. Referència: [WCAG 2.2](https://www.w3.org/TR/WCAG22/). El subconjunt d'axe-core configurat no cobreix tots els criteris WCAG 2.2.
 
@@ -46,3 +46,23 @@ S'ha afegit una descripció accessible del canvas independent del desplegable, a
 [Execució visual 3](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513560): 12/12 proves en cadascun dels dos entorns i 224 visites de focus sense incidències per entorn. [Auditoria general 10](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513520): 14 escaneigs axe-core sense infraccions detectades, 10/10 proves bàsiques, 38/39 proves ampliades en cadascun dels dos entorns. L'arbre AX valida la descripció del canvas en els tres estats (plegat, desplegat i ampliat). Les cinc variants PPTX que es van descarregar per entorn superen la validació del marcador de títol, l'XML i els textos alternatius. Els tres HTML publicats coincideixen amb el commit.
 
 La mateixa descàrrega (PNG negre transparent, onzena del recorregut) va excedir 45 segons en tots dos entorns, mentre el generador indicava que havia creat la imatge. El patró és compatible amb el límit de ràfegues de Blink: 10 sol·licituds i interval de reinici d'un segon (vegeu [kBurstDownloadLimit i ShouldThrottleDownload al codi font de Chromium](https://chromium.googlesource.com/chromium/src/+/20b282181eb210b1feaffcf88bdcc6c3be8c0727/third_party/blink/renderer/core/frame/local_frame.cc)). S'ha ajustat l'automatització perquè deixi un mínim de 1,2 segons entre descàrregues completades i l'acció següent; la hipòtesi encara s'ha de confirmar amb la nova execució. No s'ha alterat el generador per aquest motiu. S'ha reforçat la validació de contrast dels PPTX: ara la prova falla si qualsevol text queda per sota de 4,5:1 sobre el fons previst.
+
+## Resultat final de l'auditoria automatitzada 11 (4/12/2026)
+
+[Execució VCER QA 11](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47428433670), commit [21a72b1](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/21a72b18f3b87e651ddc57a97fee80706b5c342c): tots els passos han finalitzat correctament. L'ajust del ritme de descàrrega ha eliminat el timeout de les proves anteriors. No s'ha modificat el generador per aquest motiu.
+
+| Verificació | Local | Web públic |
+|---|---:|---:|
+| Proves estàtiques | Superades | No escau |
+| Escaneigs axe-core sense infraccions detectades | 14/14 | No executats en aquesta fase |
+| Proves funcionals bàsiques | 10/10 | No executades en aquesta fase |
+| Proves ampliades | 39/39 | 39/39 |
+| Contrast calculat de la interfície | 15/15 | 15/15 |
+| Variants PNG i PPTX descarregades i validades | 6/6 de cada format | 6/6 de cada format |
+| Errors JavaScript i peticions externes en les proves | 0 | 0 |
+
+Els quatre escaneigs amb comprovacions de contrast indeterminades d'axe-core queden coberts pels càlculs complementaris. Els sis PPTX de cada entorn superen la validació d'integritat ZIP i XML, del marcador semàntic de títol en primera posició, dels textos alternatius i del contrast textual mínim de 4,5:1 sobre el fons previst. Els tres HTML de GitHub Pages coincideixen byte a byte amb el commit. La descripció accessible del canvas supera la comprovació AX en estat plegat, desplegat i ampliat.
+
+La darrera auditoria visual del mateix codi HTML ([execució visual 3](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47427513560), commit 896feda) obté 12/12 proves i 224 visites de focus sense incidències per entorn, inclòs el zoom natiu al 200 %. El commit 21a72b1 només modifica les proves i la documentació, no els HTML.
+
+**Conclusió:** es tanca la fase de correccions tècniques, sense incidències automatitzades confirmades pendents. No es declara conformitat WCAG completa ni es dona per feta una prova amb NVDA, el Narrador de Windows o el comprovador de PowerPoint. La revisió visual amb Impress i PNG correspon a la mostra anterior; les exportacions transparents requereixen un fons de destinació adequat. El criteri VCER 5 continua sense puntuar en espera de les comprovacions específiques pendents; el criteri 6 conserva la puntuació anterior fins que s'acreditin els permisos. No s'incorpora cap segell públic.
