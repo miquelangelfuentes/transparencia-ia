@@ -6,7 +6,7 @@ Adaptació en català del generador de diapositives de transparència sobre l'ú
 
 1. **Dades de la presentació (opcional):** afegiu el títol, el vostre nom i una nota breu.
 2. **Classificació de tasques:** partiu d'una llista de tasques habituals d'una presentació (agrupades en blocs com recerca, planificació, redacció, elements visuals o accessibilitat) o afegiu-ne de pròpies; per a cadascuna on hagi intervingut la IA, feu-hi clic per triar-ne el nivell, arrossegueu-la fins a la columna d'etiqueta corresponent o premeu `1`–`4` per assignar-li un nivell (`0` per tornar-la a *Sense etiquetar*).
-3. **Confirmació i exportació:** marqueu si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), trieu el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Negre**, **Clar** o fons transparent), i descarregueu la diapositiva en **PNG** o en **PPTX** editable (també podeu reiniciar-ho tot amb *Torneu a començar*).
+3. **Confirmació i exportació:** marqueu si la resta de tasques s'han creat sense IA (això afegeix una línia final de confirmació a la diapositiva), trieu el registre (**Formal** o **Informal**), el format (`16:9` o `4:3`), la tipografia (**Inter** o **Sistema**) i el tema (**Fosc**, **Negre**, **Clar** o fons transparent), i opcionalment si voleu mostrar la descripció de cada etiqueta a la diapositiva; finalment, descarregueu la diapositiva en **PNG** o en **PPTX** editable (també podeu reiniciar-ho tot amb *Torneu a començar*).
 
 ## Característiques
 

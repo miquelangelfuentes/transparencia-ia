@@ -987,6 +987,10 @@
           <input type="checkbox" id="group-sections">
           <span>Agrupeu blocs de tasques sencers sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
         </label>
+        <label class="toggle group-toggle">
+          <input type="checkbox" id="show-descriptions">
+          <span>Mostreu la descripció de cada etiqueta <span class="example">(explica què significa cada nivell a la diapositiva)</span></span>
+        </label>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div class="actions">
           <button class="btn primary" id="download" type="button">Descarregueu PNG</button>
@@ -1080,6 +1084,7 @@
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
       transparent: false,
       groupSections: false, // false: llista les tasques; agrupa seccions senceres només quan una columna desborda.
+      showDescriptions: false,
     });
     let state = defaultState();
     try {
@@ -1557,6 +1562,9 @@
     $("#group-sections").checked = state.groupSections;
     $("#group-sections").addEventListener("change", e => { state.groupSections = e.target.checked; save(); render(); });
 
+    $("#show-descriptions").checked = state.showDescriptions;
+    $("#show-descriptions").addEventListener("change", e => { state.showDescriptions = e.target.checked; save(); render(); });
+
     $("#confirm").checked = state.confirm;
     $("#confirm").addEventListener("change", e => { state.confirm = e.target.checked; save(); render(); });
 
@@ -1586,7 +1594,7 @@
 
     $("#reset").addEventListener("click", () => {
       if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
-      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, transparent: state.transparent, groupSections: state.groupSections };
+      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, transparent: state.transparent, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
       state = Object.assign(defaultState(), keep);
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
       $("#confirm").checked = false;
@@ -1859,11 +1867,20 @@
       const maxLabelLines = Math.max(...wrappedLabels.map(lines => lines.length));
       const labelStartY = top + iconSize + 50;
 
+      const descFont = wide ? 21 : 18;
+      const descLineH = Math.round(descFont * 1.3);
+      setFont(400, descFont);
+      const wrappedDescs = state.showDescriptions ? [1, 2, 3, 4].map(level => wrapLines(getLabel(level).desc, colW, 4)) : [];
+      const maxDescLines = wrappedDescs.length ? Math.max(...wrappedDescs.map(lines => lines.length)) : 0;
+      const descStartY = labelStartY + (maxLabelLines - 1) * labelLineH + 34;
+
       const itemFont = wide ? 31 : 28;
       const lineH = Math.round(itemFont * 1.28);
       const itemGap = 14;
 
-      const listTop = labelStartY + (maxLabelLines - 1) * labelLineH + 34;
+      const listTop = state.showDescriptions
+        ? descStartY + (maxDescLines - 1) * descLineH + 34
+        : labelStartY + (maxLabelLines - 1) * labelLineH + 34;
 
       // Calcula la disposició de les tasques d'una columna i quantes hi caben.
       function fitColumn(entries) {
@@ -1917,6 +1934,7 @@
 
         layoutCols.push({
           level, x, labelName,
+          desc: getLabel(level).desc,
           wrappedLabel: wrappedLabels[level - 1],
           drawnItems: items.slice(0, fit.drawn),
           hidden, empty, alpha,
@@ -1930,6 +1948,15 @@
         ctx.fillStyle = C.labels[level];
         wrappedLabels[level - 1].forEach((line, idx) => ctx.fillText(line, x, labelStartY + idx * labelLineH));
         ctx.restore();
+
+        if (state.showDescriptions) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          setFont(400, descFont);
+          ctx.fillStyle = C.muted;
+          wrappedDescs[level - 1].forEach((line, idx) => ctx.fillText(line, x, descStartY + idx * descLineH));
+          ctx.restore();
+        }
 
         let iy = listTop;
         if (empty) {
@@ -1957,6 +1984,7 @@
       lastLayout = {
         ...layoutBase, gap, colW, iconSize, axisY,
         labelFont, labelLineH, labelStartY, itemFont, lineH, itemGap, listTop,
+        showDescriptions: state.showDescriptions, descFont, descLineH, descStartY, maxDescLines,
         columns: layoutCols,
       };
       showNotes();
@@ -2138,6 +2166,13 @@
             x: col.x, y: L.labelStartY - Math.round(L.labelFont * 0.92), w: L.colW, h: L.labelLineH * 2 + 12,
             paragraphs: [{ text: col.labelName, size: L.labelFont, bold: true, color: L.C.labels[col.level], alpha: col.alpha }],
           });
+          if (L.showDescriptions) {
+            txBox({
+              name: `Descripció ${col.level}`,
+              x: col.x, y: L.descStartY - Math.round(L.descFont * 0.92), w: L.colW, h: L.maxDescLines * L.descLineH + 14,
+              paragraphs: [{ text: col.desc, size: L.descFont, bold: false, color: L.C.muted, alpha: col.alpha }],
+            });
+          }
           if (col.empty) {
             txBox({
               name: `Tasques ${col.level}`,
