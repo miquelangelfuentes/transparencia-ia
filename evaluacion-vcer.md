@@ -1,6 +1,6 @@
 # Rúbrica VCER: Recomanable (89 % provisional)
 
-**Versió avaluada:** [db9ef6c](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/db9ef6c893b5aa6259740ddb48a2a12fd1214503), 4 de desembre de 2026. Abast: generador, guia MMM, declaració d'ús d'IA i documentació. Autoavaluació tècnica de manteniment, no certificació externa. El criteri 5 queda sense puntuar fins a completar les proves de navegador; la correspondència amb el desplegament públic tampoc s'ha verificat. Compleix l'essencial dels criteris puntuats; cal completar les verificacions i els permisos pendents. No es publicarà cap segell a la interfície.
+**Versió avaluada:** [571b890](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/571b890120038b11349ad1208efa6700d8689aa6), 4 de desembre de 2026. Abast: generador, guia MMM, declaració d'ús d'IA i documentació. Autoavaluació tècnica de manteniment, no certificació externa. El criteri 5 continua sense puntuar fins a completar les verificacions manuals; la correspondència amb el desplegament públic tampoc s'ha verificat. Compleix l'essencial dels criteris puntuats; cal completar les verificacions i els permisos pendents. No es publicarà cap segell a la interfície.
 
 ## Rúbrica
 
@@ -10,7 +10,7 @@
 | 2. Dades personals (eliminatori) | 2 | Camps opcionals, processament local, exportació sense nom, reinici i absència de codi d'analítica o enviament de dades introduïdes. |
 | 3. Entendre què fa | 2 | Genera declaracions PNG/PPTX a partir de tasques classificades; l'avís del formulari i el README expliquen la persistència local i l'absència d'enviaments a serveis externs. |
 | 4. Dependències | 2 | HTML, tipografies i icones locals; cap biblioteca o API remota requerida. Els enllaços externs són opcionals. |
-| 5. Accessibilitat | — | Inspecció del codi i proves aïllades de l'alternativa textual superades; falta comprovar axe-core, recorregut real amb teclat, contrast i pantalla estreta. |
+| 5. Accessibilitat | — | Auditoria 6: 14 escaneigs axe-core sense infraccions detectades i 10 proves funcionals superades. Queden comprovacions de contrast indeterminades, recorregut complet amb teclat i lector de pantalla. |
 | 6. Material aliè | 0 | Criteri conservador: autorització favorable de l'autor per crear una versió en una altra llengua amb atribució, però no hi consta una llicència general de redistribució del codi preexistent per tercers. Tampoc s'ha acreditat explícitament l'abast de la redistribució de les variants MMM modificades. No implica una infracció demostrada. |
 | 7. Rastre | 2 | DECISIONS.md, nota retrospectiva amb justificacions, i historial Git. |
 | 8. Ús d'IA | 2 | Declaració a transparencia-projecte.html, contribucions i comprovacions humanes descrites, limitacions explícites. |
@@ -88,3 +88,55 @@ Els quatre pictogrames d'interfície s'han substituït pels equivalents oficials
 ### Correcció de les incidències de la tercera auditoria
 
 L'[execució 3](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47422019203) va detectar contrast insuficient als dos botons principals de la guia en els temes clar i fosc (1,57:1 i 2,4:1), desbordament de la previsualització a 390 px i resultats incomplets d'axe-core en el contrast de la previsualització i l'atribut ARIA del grup de descàrregues. Es van superar classificació amb teclat, persistència i alternativa textual, signatures de PNG i PPTX, ZIP de la guia i absència d'errors JavaScript i peticions externes. S'ha eliminat la transició de color de fons dels botons (evita contrast transitori en canviar de tema), afegit role=group al contenidor de descàrregues, establert un fons opac a la previsualització i ajustat mides mínimes, salts de línia i columnes dels controls mòbils. Les proves inclouen ara amplades de 320 i 390 px, diagnòstic de desbordament i espera de fonts i renderització. Les verificacions encara no equivalen a una certificació WCAG.
+
+## Resultat de la sisena auditoria automatitzada (4/12/2026)
+
+**Commit del recurs:** [571b890](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/571b890120038b11349ad1208efa6700d8689aa6). **Execució:** [VCER QA núm. 6](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47423389426), finalitzada amb èxit. Entorn: Ubuntu 24.04, Node.js 22, Playwright 1.56.1, Chromium i axe-core 4.10.3. Les proves es fan sobre el codi servit localment per HTTP, no sobre GitHub Pages.
+
+### Auditoria axe-core (WCAG 2.0 i 2.1, A i AA)
+
+| Escenari | Infraccions detectades | Comprovacions indeterminades |
+|---|---:|---|
+| generator initial | 0 | Cap |
+| generator populated light | 0 | color-contrast (2 elements) |
+| generator populated dark | 0 | color-contrast (2 elements) |
+| generator populated black | 0 | color-contrast (2 elements) |
+| generator mobile tasks 390 | 0 | Cap |
+| generator mobile preview 390 | 0 | Cap |
+| generator mobile tasks 320 | 0 | Cap |
+| generator mobile preview 320 | 0 | color-contrast (1 elements) |
+| guide mobile 320 | 0 | Cap |
+| guide mobile 390 | 0 | Cap |
+| guide light | 0 | Cap |
+| guide dark | 0 | Cap |
+| guide black | 0 | Cap |
+| disclosure | 0 | Cap |
+
+Resultat: 14 escaneigs sense infraccions detectades. Deu escaneigs sense comprovacions indeterminades; quatre amb contrast pendent de verificació. Cal comprovar el títol de previsualització i el botó Amplieu en els tres temes, i el botó Previsualització a 320 px. Una comprovació indeterminada no és una infracció confirmada ni una prova superada.
+
+### Proves funcionals
+
+| Prova | Resultat |
+|---|---|
+| keyboard classification | Superada |
+| persisted form and text preview | Superada |
+| PNG and PPTX downloads | Superada |
+| mobile tasks 390 | Superada |
+| mobile preview 390 | Superada |
+| mobile tasks 320 | Superada |
+| mobile preview 320 | Superada |
+| guide mobile 320 | Superada |
+| guide mobile 390 | Superada |
+| guide ZIP download | Superada |
+
+Total: 10/10. Cap error JavaScript, cap petició a serveis externs i cap error d'execució. Les descàrregues PNG, PPTX i ZIP s'han validat per la seva signatura binària; no s'ha comprovat l'obertura ni l'accessibilitat dels fitxers amb aplicacions d'escriptori. Les proves estàtiques també han passat.
+
+### Verificacions finals pendents
+
+- Revisar els contrastos que axe-core no ha pogut determinar.
+- Completar el recorregut amb teclat i lector de pantalla.
+- Validar visualment les exportacions PNG i PPTX, també amb fons transparent, i comprovar el PPTX amb una aplicació de presentacions.
+- Verificar la correspondència amb el desplegament públic.
+- Aclarir els permisos de redistribució del codi original LearnWithAI i de les etiquetes MMM modificades.
+
+El favicon, Inter i les quatre icones Tabler tenen la procedència documentada. La puntuació continua sent provisional: 16/18 (89 %), amb el criteri 5 sense puntuar. Aquesta execució no acredita per si sola la conformitat WCAG ni modifica la puntuació del criteri 6.
