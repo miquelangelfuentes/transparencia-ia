@@ -908,7 +908,7 @@
           <input type="text" id="custom-name" maxlength="40" placeholder="Alguna altra cosa? p. ex. Preguntes del qüestionari" autocomplete="off">
           <button class="btn" type="submit">Afegeix</button>
         </form>
-        <p class="tip">Teclat: prem Tab fins a una tasca i després prem <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a la safata.</p>
+        <p class="tip">Teclat: prem Tab fins a una tasca i després prem <kbd>1</kbd>–<kbd>4</kbd> per etiquetar-la o <kbd>0</kbd> per tornar-la a «Sense etiquetar».</p>
       </section>
 
       <section class="step" aria-labelledby="step3">
@@ -923,6 +923,7 @@
     </main>
 
     <aside class="preview-column" aria-label="Previsualització de la diapositiva">
+      <h2 class="visually-hidden">Previsualització i opcions de la diapositiva</h2>
       <div class="preview-card">
         <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA"></canvas>
         <div class="options">
@@ -961,7 +962,7 @@
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="group-sections">
-          <span>Agrupa seccions senceres sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
+          <span>Agrupa blocs de tasques sencers sota el seu nom <span class="example">(p. ex. Idees + Estructura → Planificació)</span></span>
         </label>
         <div id="slide-notes" class="slide-notes" aria-live="polite"></div>
         <div class="actions">
@@ -1215,7 +1216,7 @@
         <button type="button" class="opt" data-level="${l.level}" style="--c:var(--mmm-${l.level})" aria-pressed="${current === l.level}" title="${l.desc}">
           <img src="${ICONS[l.level]}" alt=""><span>${l.name}</span><kbd>${l.level}</kbd>
         </button>`).join("");
-      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torna a la safata <kbd>0</kbd></button>` : "";
+      const back = current > 0 ? `<button type="button" class="btn quiet" data-level="0">Sense IA: torna a «Sense etiquetar» <kbd>0</kbd></button>` : "";
       const del = isCustom ? `<button type="button" class="btn quiet" data-delete>Elimina aquesta tasca</button>` : "";
       picker.innerHTML = `<p class="picker-title">${escapeHTML(title)}</p>
         <div class="picker-options">${options}</div>
@@ -1846,9 +1847,9 @@
         }
         if (autoGrouped.length === 1) {
           const s = autoGrouped[0];
-          notes.push(`Per encabir-ho a la columna «${labelName}», ${joinWords(s.items.map(i => i.name))} es mostren com a «${s.name}». Marca «Agrupa seccions senceres» per fer-ho sempre.`);
+          notes.push(`Per encabir-ho a la columna «${labelName}», ${joinWords(s.items.map(i => i.name))} es mostren com a «${s.name}». Marca «Agrupa blocs de tasques sencers» per fer-ho sempre.`);
         } else if (autoGrouped.length > 1) {
-          notes.push(`Per encabir-ho a la columna «${labelName}», algunes tasques es mostren pel nom de la secció: ${joinWords(autoGrouped.map(s => `«${s.name}»`))}.`);
+          notes.push(`Per encabir-ho a la columna «${labelName}», algunes tasques es mostren pel nom del bloc: ${joinWords(autoGrouped.map(s => `«${s.name}»`))}.`);
         }
         const hidden = items.length - fit.drawn;
         if (hidden > 0) {
