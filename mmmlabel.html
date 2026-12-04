@@ -119,7 +119,7 @@
     .segmented label:has(input:checked) { background:var(--surface-raised); color:var(--text); font-weight:700; }
     .segmented label:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:-2px; }
     .intro { padding-top:clamp(2rem,4vw,3.8rem); padding-bottom:2.4rem; display:grid; gap:1.15rem; }
-    .intro h1 { font-size:clamp(2.5rem,5.5vw,4.7rem); line-height:1.02; letter-spacing:-.05em; max-width:19ch; font-weight:760; }
+    .intro h1 { font-size:clamp(2.5rem,5.5vw,4.7rem); line-height:1.02; letter-spacing:-.05em; max-width:25ch; font-weight:760; }
     .intro p { max-width:66ch; color:var(--text-muted); }
     .source-line { font-size:var(--small-size); }
     .scale { padding-bottom:3.5rem; scroll-margin-top:1rem; }
@@ -128,7 +128,7 @@
     .scale-axis { display:grid; grid-template-columns:auto minmax(24px,1fr) auto; align-items:center; gap:1rem; margin:1.4rem 0 1.7rem; font-size:var(--small-size); font-weight:650; color:var(--text-muted); }
     .axis-line { height:1px; background:var(--line-strong); position:relative; }
     .axis-line::after { content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:1px solid var(--text-muted); border-right:1px solid var(--text-muted); transform:rotate(45deg); }
-    .labels-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 1.3rem; padding:0; margin:0; list-style:none; }
+    .labels-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 1.3rem; grid-auto-rows:auto; padding:0; margin:0; list-style:none; }
     .label-item { min-width:0; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:1rem; padding:1.2rem 0 1.4rem; border-top:3px solid var(--c); }
     .label-symbol { display:flex; gap:.65rem; align-items:flex-start; justify-content:space-between; }
     .label-symbol img { width:clamp(76px,8vw,112px); height:auto; aspect-ratio:1; object-fit:contain; display:block; }
@@ -139,6 +139,9 @@
     .label-original { color:var(--text-muted); font-size:var(--small-size); line-height:1.5; }
     .label-original span { display:block; }
     .label-item p { color:var(--text); line-height:1.65; }
+    @supports not (grid-template-rows:subgrid) {
+      .label-item { grid-row:auto; grid-template-rows:auto auto auto 1fr; }
+    }
     .actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.3rem 2rem; padding:1.5rem 0 0; border-top:1px solid var(--line); align-items:center; }
     .actions p { max-width:64ch; color:var(--text-muted); }
     .action-links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; }
@@ -245,33 +248,33 @@
         <p>Denominació formal, informal i original en anglès.</p>
       </div>
       <div class="scale-axis"><span>Menys IA</span><span class="axis-line" aria-hidden="true"></span><span>Més IA</span></div>
-      <ol class="labels-list" start="0">
+      <ol class="labels-list" start="0" role="list">
         <li class="label-item" style="--c:var(--mmm-0)">
-          <div class="label-symbol"><img alt="" data-icon="0" width="112" height="112"><span class="level">0</span></div>
+          <div class="label-symbol"><img alt="" data-icon="0" width="112" height="112"><span class="level" aria-hidden="true">0</span></div>
           <h3 class="label-title"><span class="formal">Sense IA</span><span class="informal">De collita pròpia</span></h3>
           <div class="label-original" lang="en"><span>Man-Made</span><span>Made without GenAI</span></div>
           <p>El producte s'ha elaborat sense utilitzar IA generativa.</p>
         </li>
         <li class="label-item" style="--c:var(--mmm-1)">
-          <div class="label-symbol"><img alt="" data-icon="1" width="112" height="112"><span class="level">1</span></div>
+          <div class="label-symbol"><img alt="" data-icon="1" width="112" height="112"><span class="level" aria-hidden="true">1</span></div>
           <h3 class="label-title"><span class="formal">Amb suport de la IA</span><span class="informal">Un cop de mà</span></h3>
           <div class="label-original" lang="en"><span>Handyman</span><span>Assisted by GenAI</span></div>
           <p>La IA ha servit de suport, per exemple per inspirar o corregir. També pot haver-se utilitzat intensament si la persona hi ha dedicat encara més esforç, com ara en la programació o la personalització.</p>
         </li>
         <li class="label-item" style="--c:var(--mmm-2)">
-          <div class="label-symbol"><img alt="" data-icon="2" width="112" height="112"><span class="level">2</span></div>
+          <div class="label-symbol"><img alt="" data-icon="2" width="112" height="112"><span class="level" aria-hidden="true">2</span></div>
           <h3 class="label-title"><span class="formal">Cocreació</span><span class="informal">Colze a colze</span></h3>
           <div class="label-original" lang="en"><span>Cyborg</span><span>Made together with GenAI</span></div>
           <p>La persona i la IA han elaborat el producte conjuntament. El procés pot incloure indicacions elaborades, assistents personalitzats, generació de contingut multimèdia i revisió o reescriptura dels resultats.</p>
         </li>
         <li class="label-item" style="--c:var(--mmm-3)">
-          <div class="label-symbol"><img alt="" data-icon="3" width="112" height="112"><span class="level">3</span></div>
+          <div class="label-symbol"><img alt="" data-icon="3" width="112" height="112"><span class="level" aria-hidden="true">3</span></div>
           <h3 class="label-title"><span class="formal">Majoritàriament IA</span><span class="informal">A collibè</span></h3>
           <div class="label-original" lang="en"><span>Piggybacker</span><span>Mostly Made by GenAI</span></div>
           <p>La persona ha formulat indicacions bàsiques, les ha reformulat i ha seleccionat els resultats. La IA ha fet la major part de la feina.</p>
         </li>
         <li class="label-item" style="--c:var(--mmm-4)">
-          <div class="label-symbol"><img alt="" data-icon="4" width="112" height="112"><span class="level">4</span></div>
+          <div class="label-symbol"><img alt="" data-icon="4" width="112" height="112"><span class="level" aria-hidden="true">4</span></div>
           <h3 class="label-title"><span class="formal">Gairebé íntegrament IA</span><span class="informal">En safata</span></h3>
           <div class="label-original" lang="en"><span>Lazy Prompter</span><span>Made by GenAI</span></div>
           <p>La IA ha generat gairebé tot el producte. La intervenció humana s'ha limitat a donar algunes indicacions bàsiques i, si escau, fer-hi retocs mínims.</p>
@@ -292,7 +295,7 @@
         <h3>Un sistema de declaració</h3>
         <p>Les etiquetes MMM, creades per la Fontys University of Applied Sciences als Països Baixos, són gratuïtes i descriuen el grau de participació de la IA generativa en un producte.</p>
         <h3>Fer visible el procés de creació</h3>
-        <p>Quan compartim un text, codi, una imatge, un vídeo o una cançó, indicar quina part hem fet nosaltres i en quina ha intervingut la IA ajuda qui rep el producte a valorar-lo i a parlar amb més criteri de la qualitat del treball.</p>
+        <p>Quan compartim un text, codi, una imatge, un vídeo o una cançó, indicar quina part hem fet nosaltres i en quina ha intervingut la IA és una mostra de cortesia envers qui rep el producte. Aquesta informació permet valorar el treball i conversar sobre la seva qualitat amb més criteri.</p>
       </div>
     </section>
 
@@ -330,7 +333,7 @@
     <section class="block editorial" id="sobre-el-projecte" aria-labelledby="h-sobre">
       <h2 id="h-sobre">Sobre el projecte MMM</h2>
       <div class="prose">
-        <p>Me &amp; My Machine és una iniciativa de la <strong>Fontys University of Applied Sciences</strong>, <a href="https://welgeen.nl/" target="_blank" rel="noopener">welgeen</a> i <a href="https://technofilosofie.com/" target="_blank" rel="noopener">technofilosofie.com</a>. Els seus impulsors expliquen que fan servir les etiquetes habitualment en l'ensenyament de les TIC i en proposen l'ús en altres àmbits.</p>
+        <p>Me &amp; My Machine és una iniciativa de la <strong>Fontys University of Applied Sciences</strong>, <a href="https://welgeen.nl/" target="_blank" rel="noopener">welgeen</a> i <a href="https://technofilosofie.com/" target="_blank" rel="noopener">technofilosofie.com</a>. Els seus impulsors expliquen que fan servir habitualment les etiquetes en l'ensenyament de les TIC, amb bons resultats, i en proposen l'ús en altres àmbits.</p>
         <p>Per col·laborar amb el projecte original o enviar-hi preguntes i suggeriments, podeu escriure a <a href="mailto:info@technofilosofie.com">info@technofilosofie.com</a>.</p>
         <div class="disclosure">
           <img alt="" data-icon="1" width="64" height="64">
