@@ -1253,12 +1253,12 @@ SOFTWARE.
           <fieldset class="option-set">
             <legend>Vora de les icones</legend>
             <div class="segmented">
-              <label><input type="radio" name="icon-border" value="auto">Segons el tema</label>
+              <label><input type="radio" name="icon-border" value="auto" checked>Segons el tema</label>
               <label><input type="radio" name="icon-border" value="white">Blanca</label>
               <label><input type="radio" name="icon-border" value="black">Negra</label>
               <label><input type="radio" name="icon-border" value="gray">Grisa</label>
               <label><input type="radio" name="icon-border" value="transparent">Transparent</label>
-              <label><input type="radio" name="icon-border" value="inverted" checked>Invertida</label>
+              <label><input type="radio" name="icon-border" value="inverted">Invertida</label>
             </div>
           </fieldset>
         </div>
@@ -1402,7 +1402,7 @@ SOFTWARE.
       shape: "16:9", font: "inter",
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      transparent: false, iconFrame: false, iconBorder: "inverted", iconDefaultVersion: 2, uiTheme: "system",
+      transparent: false, iconFrame: false, iconBorder: "auto", iconDefaultVersion: 3, uiTheme: "system",
       groupSections: false, // Agrupa només quan l’usuari ho demana.
       showDescriptions: false,
     });
@@ -1411,8 +1411,8 @@ SOFTWARE.
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === "object") {
         state = Object.assign(defaultState(), saved);
-        if (saved.iconDefaultVersion !== 2 && state.iconBorder === "auto") state.iconBorder = "inverted";
-        state.iconDefaultVersion = 2;
+        if (saved.iconDefaultVersion !== 3 && (state.iconBorder === "auto" || state.iconBorder === "inverted")) state.iconBorder = "auto";
+        state.iconDefaultVersion = 3;
         if (!Object.hasOwn(saved, "iconFrame")) state.iconFrame = saved.slideBorder === true;
         delete state.slideBorder;
         if (!Object.hasOwn(saved, "uiTheme")) state.confirm = false;
@@ -1424,7 +1424,7 @@ SOFTWARE.
       if (state.font === "sansation") state.font = "inter";
       if (state.iconBorder === "mono-white") state.iconBorder = "white";
       if (state.iconBorder === "mono-black") state.iconBorder = "black";
-      if (!["auto", "white", "black", "gray", "transparent", "inverted"].includes(state.iconBorder)) state.iconBorder = "inverted";
+      if (!["auto", "white", "black", "gray", "transparent", "inverted"].includes(state.iconBorder)) state.iconBorder = "auto";
       // Migra les tasques que s’havien classificat individualment com a Sense IA.
       // Tornen a la safata; es conserva la selecció de la casella global.
       if (state.marks && typeof state.marks === "object") {
@@ -1452,8 +1452,8 @@ SOFTWARE.
     /*__________ Icones com a imatges (per al canvas) i src (per al formulari). __________*/
     const colorSchemeMq = matchMedia("(prefers-color-scheme: light)");
     const isDarkUi = () => state.uiTheme === "dark" || state.uiTheme === "black" || (state.uiTheme === "system" && !colorSchemeMq.matches);
-    const uiIconSrc = level => ICONS_INVERTED[level];
-    const slideIconBorder = () => state.iconBorder === "auto" ? (state.theme === "light" ? "black" : "white") : state.iconBorder;
+    const uiIconSrc = level => (isDarkUi() ? ICONS_INVERTED : ICONS_GRAY)[level];
+    const slideIconBorder = () => state.iconBorder === "auto" ? (state.theme === "light" ? "gray" : "inverted") : state.iconBorder;
 
     const iconImages = {}, iconImagesWhite = {}, iconImagesGray = {}, iconImagesTransparent = {}, iconImagesInverted = {};
     const slideImages = () => ({ white: iconImagesWhite, gray: iconImagesGray, transparent: iconImagesTransparent, inverted: iconImagesInverted }[slideIconBorder()] || iconImages);
