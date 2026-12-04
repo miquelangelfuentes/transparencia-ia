@@ -1198,7 +1198,8 @@ SOFTWARE.
     <aside id="preview" class="preview-column" aria-label="Previsualització de la diapositiva">
       <div class="preview-heading"><h2>Previsualització</h2><button class="text-btn expand-preview" id="expand-preview" type="button" aria-label="Amplieu la previsualització"><svg aria-hidden="true" focusable="false" data-tabler-icon="maximize" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 8v-2a2 2 0 0 1 2 -2h2" /> <path d="M4 16v2a2 2 0 0 0 2 2h2" /> <path d="M16 4h2a2 2 0 0 1 2 2v2" /> <path d="M16 20h2a2 2 0 0 0 2 -2v-2" /> </svg> Amplieu</button></div>
       <div class="preview-card">
-        <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA" aria-describedby="slide-text"></canvas>
+        <canvas id="slide" width="1920" height="1080" role="img" aria-label="Previsualització de la diapositiva de transparència d'IA" aria-describedby="slide-description"></canvas>
+        <p id="slide-description" hidden></p>
         <div id="page-nav" class="page-nav" hidden>
           <button type="button" class="btn" id="prev-page" aria-label="Diapositiva anterior">Anterior</button>
           <span id="page-count" aria-live="polite"></span>
@@ -1262,7 +1263,7 @@ SOFTWARE.
         </div>
         <label class="toggle group-toggle">
           <input type="checkbox" id="transparent">
-          <span>Fons transparent <span class="example">(per col·locar-la sobre el fons de la vostra presentació)</span></span>
+          <span>Fons transparent <span class="example">(feu servir un fons de destinació clar amb el tema clar i fosc amb els temes fosc i negre)</span></span>
         </label>
         <label class="toggle group-toggle">
           <input type="checkbox" id="icon-frame">
@@ -2226,7 +2227,9 @@ SOFTWARE.
       if (L.note) add("p", L.note);
       if (L.showHumanLine) add("p", L.humanText);
       add("p", L.credit);
-      $("#zoom-text").textContent = root.innerText || Array.from(root.querySelectorAll("p,h3,li")).map(n => n.textContent).join(". ");
+      const description = Array.from(root.querySelectorAll("p,h3,li")).map(n => n.textContent).join(". ");
+      $("#slide-description").textContent = description;
+      $("#zoom-text").textContent = description;
     }
     function pageNavigation(page, total) {
       currentPage = page; pageTotal = total;
@@ -2651,14 +2654,14 @@ SOFTWARE.
       let nextId = 2;
       const shapes = [];
 
-      const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", spaceAfterPt = 0 }) => {
+      const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", spaceAfterPt = 0, isTitle = false }) => {
         const id = nextId++;
         const ps = paragraphs.map(p => {
           const alphaTag = p.alpha !== undefined && p.alpha < 1 ? `<a:alpha val="${Math.round(p.alpha * 100000)}"/>` : "";
           const spcTag = spaceAfterPt ? `<a:spcAft><a:spcPts val="${Math.round(spaceAfterPt * 100)}"/></a:spcAft>` : "";
           return `<a:p><a:pPr algn="${align}">${spcTag}</a:pPr><a:r><a:rPr lang="ca-ES" sz="${SZ(p.size)}" b="${p.bold ? 1 : 0}" dirty="0"><a:solidFill><a:srgbClr val="${hex6(p.color)}">${alphaTag}</a:srgbClr></a:solidFill><a:latin typeface="${escapeXML(L.fontName)}"/><a:cs typeface="${escapeXML(L.fontName)}"/></a:rPr><a:t>${escapeXML(p.text)}</a:t></a:r></a:p>`;
         }).join("");
-        shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(w)}" cy="${EMU(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${valign}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${ps}</p:txBody></p:sp>`);
+        shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvSpPr${isTitle ? "" : ' txBox="1"'}/><p:nvPr>${isTitle ? '<p:ph type="title"/>' : ""}</p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(w)}" cy="${EMU(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${valign}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${ps}</p:txBody></p:sp>`);
       };
 
       // Un quadre de text editable per línia: mateixa posició que al canvas.
@@ -2687,15 +2690,15 @@ SOFTWARE.
       };
 
       // Títol i subtítol
+      txBox({
+        name: "Títol", isTitle: true, x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
+        paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
+      });
+      if (L.byline) lineBox("Subtítol", L.bylineLines, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.secondaryText);
       if (L.pageTotal > 1) txBox({
         name: "Número de diapositiva", x: L.W - L.M - 200, y: 76, w: 200, h: 36, align: "r",
         paragraphs: [{ text: `${L.page + 1}/${L.pageTotal}`, size: 22, bold: false, color: L.C.muted }],
       });
-      txBox({
-        name: "Títol", x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
-        paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
-      });
-      if (L.byline) lineBox("Subtítol", L.bylineLines, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.secondaryText);
 
       // Contingut principal: estat buit o 4 columnes
       if (L.markedCount === 0) {

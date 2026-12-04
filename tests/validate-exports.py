@@ -21,10 +21,16 @@ for case in data['exports']:
             if f.endswith(('.xml','.rels')): ET.fromstring(z.read(f))
         slides=[f for f in z.namelist() if f.startswith('ppt/slides/slide') and f.endswith('.xml')]
         assert slides
-        alt=[]; texts=[]; ratios=[]
+        alt=[]; texts=[]; ratios=[]; titles=[]
         bg={'light':'edf2f5','dark':'001824','black':'000000'}[case['theme']]
         for f in slides:
             tree=ET.fromstring(z.read(f))
+            shapes=tree.findall('./p:cSld/p:spTree/p:sp',ns)
+            title_shapes=[sp for sp in shapes if any(ph.get('type')=='title' for ph in sp.findall('./p:nvSpPr/p:nvPr/p:ph',ns))]
+            assert len(title_shapes)==1 and shapes[0] is title_shapes[0], 'Missing title placeholder or reading order'
+            title=' '.join(t.text or '' for t in title_shapes[0].findall('.//a:t',ns)).strip()
+            assert title
+            titles.append(title)
             for pic in tree.findall('.//p:pic/p:nvPicPr/p:cNvPr',ns):
                 assert pic.get('descr','').strip()
                 alt.append(pic.get('descr'))
@@ -42,7 +48,7 @@ for case in data['exports']:
                         ratios.append({'text':text,'ratio':round(contrast(color,bg),2)})
         assert alt and any('Prova VCER' in t for t in texts)
         assert any('Nota de prova' in t for t in texts)
-        out.append({'file':case['pptx'],'status':'pass','slides':len(slides),'altText':alt,'textRuns':len(texts),'contrastAgainstIntendedBackground':ratios,'below4_5':[x for x in ratios if x['ratio']<4.5]})
+        out.append({'file':case['pptx'],'status':'pass','slides':len(slides),'altText':alt,'titles':titles,'textRuns':len(texts),'contrastAgainstIntendedBackground':ratios,'below4_5':[x for x in ratios if x['ratio']<4.5]})
     except Exception as e:
         out.append({'file':case['pptx'],'status':'fail','error':repr(e)})
 (root/'export-validation.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))

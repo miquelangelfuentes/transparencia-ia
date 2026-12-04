@@ -12,13 +12,13 @@ assert.equal(Object.keys(groups).length,66);assert.equal(listed.length,330);asse
 const map=s=>s.match(/const ICONS_INVERTED = \{[\s\S]*?\n    \};/)[0];assert.equal(map(a),map(b));
 const extract=(x,y)=>a.slice(a.indexOf(x),a.indexOf(y));
 const mk=tag=>({tag,children:[],textContent:'',append(n){this.children.push(n)},replaceChildren(){this.children=[]},querySelectorAll(sel){const tags=sel.split(','),nodes=[];function visit(n){if(tags.includes(n.tag))nodes.push(n);n.children.forEach(visit)}this.children.forEach(visit);return nodes}});
-const root=mk('div'),zoom=mk('p');
-const preview=new Function('$','document',extract('    function updateTextPreview','    function pageNavigation')+';return updateTextPreview;')(s=>s==='#slide-text'?root:zoom,{createElement:mk});
+const root=mk('div'),zoom=mk('p'),description=mk('p');
+const preview=new Function('$','document',extract('    function updateTextPreview','    function pageNavigation')+';return updateTextPreview;')(s=>s==='#slide-text'?root:s==='#slide-description'?description:zoom,{createElement:mk});
 const base={heading:'Ús de la IA',byline:'Títol - Nom',page:0,pageTotal:1,markedCount:0,confirm:false,humanLabel:{name:'Sense IA',desc:'Sense IA generativa'},credit:'Font MMM',note:'Nota <test>',showHumanLine:false,columns:[]};
 preview(base);assert.match(zoom.textContent,/Classifiqueu les tasques/);assert.ok(zoom.textContent.includes('Nota <test>'));
 preview({...base,confirm:true});assert.ok(zoom.textContent.includes('Sense IA: Sense IA generativa'));
 preview({...base,page:1,pageTotal:3,markedCount:2,showDescriptions:true,showHumanLine:true,humanText:'Resta: Sense IA',columns:[{labelName:'Cocreació',desc:'Treball conjunt',empty:false,drawnItems:['Recerca','Text <test>']},{labelName:'Majoritàriament IA',desc:'Predomini IA',empty:true}]});
-for(const x of ['2 de 3','Cocreació','Treball conjunt','Recerca','Text <test>','Cap tasca','Resta: Sense IA','Font MMM'])assert.ok(zoom.textContent.includes(x),x);assert.equal(root.querySelectorAll('li').length,2);
+for(const x of ['2 de 3','Cocreació','Treball conjunt','Recerca','Text <test>','Cap tasca','Resta: Sense IA','Font MMM'])assert.ok(zoom.textContent.includes(x),x);assert.equal(root.querySelectorAll('li').length,2);assert.equal(description.textContent,zoom.textContent);
 const z=new Function(extract('    const CRC_TABLE =','    function buildPptxParts')+';return {buildZip,crc32};')();
 assert.equal(z.crc32(new TextEncoder().encode('123456789')),0xcbf43926);
 const files=[{name:'à.txt',data:new Uint8Array([1,2,3])},{name:'b.txt',data:new Uint8Array([4,5])}];
