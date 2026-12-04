@@ -1386,13 +1386,13 @@
     /*__________ Icones com a imatges (per al canvas) i src (per al formulari). __________*/
     const colorSchemeMq = matchMedia("(prefers-color-scheme: light)");
     const isDarkUi = () => state.uiTheme === "dark" || state.uiTheme === "black" || (state.uiTheme === "system" && !colorSchemeMq.matches);
-    const uiIconSrc = level => (isDarkUi() ? ICONS_WHITE : ICONS)[level];
+    const uiIconSrc = level => (isDarkUi() ? cleanedWhitePngs[level] || ICONS_WHITE[level] : cleanedColorPngs[level] || ICONS[level]);
     const slideIconBorder = () => state.iconBorder === "auto" ? (state.theme === "light" ? "black" : "white") : state.iconBorder;
 
     const iconImages = {}, iconImagesWhite = {}, iconImagesTransparent = {}, iconImagesInverted = {};
     const slideImages = () => ({ white: iconImagesWhite, transparent: iconImagesTransparent, inverted: iconImagesInverted }[slideIconBorder()] || iconImages);
-    const cleanedTransparentPngs = {};
-    const slidePngSource = level => ({ white: ICONS_WHITE, transparent: cleanedTransparentPngs, inverted: ICONS_INVERTED }[slideIconBorder()] || ICONS)[level];
+    const cleanedColorPngs = {}, cleanedWhitePngs = {}, cleanedTransparentPngs = {};
+    const slidePngSource = level => ({ white: cleanedWhitePngs, transparent: cleanedTransparentPngs, inverted: ICONS_INVERTED }[slideIconBorder()] || cleanedColorPngs)[level];
     // Els PNG transparents originals deixen un petit rombe de color i traces
     // residuals entre els quatre quadrants. Elimineu només aquestes franges.
     // Les coordenades s'han verificat sobre els cinc PNG originals de 512 px.
@@ -1401,21 +1401,34 @@
       c.clearRect(236, 0, 39, 512);
       c.clearRect(0, 237, 512, 38);
     }
-    const preloadCleanTransparentIcons = () => Object.entries(ICONS_TRANSPARENT).map(async ([level, src]) => {
+    // A les variants amb vora, el punt central forma part de la creu de color
+    // blanc o negre: neutralitzeu-lo sense esborrar la vora ni modificar l'alfa.
+    function clearColoredCenter(raster, borderValue) {
+      const c = raster.getContext("2d");
+      const patch = c.getImageData(236, 236, 40, 40);
+      for (let i=0; i<patch.data.length; i+=4) {
+        const d=patch.data;
+        if (d[i+3] && (d[i] !== d[i+1] || d[i] !== d[i+2])) {
+          d[i]=d[i+1]=d[i+2]=borderValue;
+        }
+      }
+      c.putImageData(patch,236,236);
+    }
+    const preloadCleanIcons = (sourceMap, imageMap, pngMap, clean) => Object.entries(sourceMap).map(async ([level, src]) => {
       const original = new Image();
       original.src = src;
       await original.decode();
-      if (original.naturalWidth !== 512 || original.naturalHeight !== 512) throw new Error("Mida inesperada de la icona transparent");
+      if (original.naturalWidth !== 512 || original.naturalHeight !== 512) throw new Error("Mida inesperada de la icona");
       const raster = document.createElement("canvas");
       raster.width = raster.height = 512;
       raster.getContext("2d").drawImage(original, 0, 0);
-      clearTransparentSeams(raster);
+      clean(raster);
       const cleaned = raster.toDataURL("image/png");
       const img = new Image();
       img.src = cleaned;
       await img.decode();
-      cleanedTransparentPngs[level] = cleaned;
-      iconImagesTransparent[level] = img;
+      pngMap[level] = cleaned;
+      imageMap[level] = img;
     });
     const preloadIcons = (map, target) => Object.entries(map).map(([level, src]) => {
       const img = new Image();
@@ -1423,7 +1436,7 @@
       target[level] = img;
       return img.decode().catch(() => { });
     });
-    const iconsReady = Promise.all([...preloadIcons(ICONS, iconImages), ...preloadIcons(ICONS_WHITE, iconImagesWhite), ...preloadCleanTransparentIcons(), ...preloadIcons(ICONS_INVERTED, iconImagesInverted)]);
+    const iconsReady = Promise.all([...preloadCleanIcons(ICONS, iconImages, cleanedColorPngs, r => clearColoredCenter(r,0)), ...preloadCleanIcons(ICONS_WHITE, iconImagesWhite, cleanedWhitePngs, r => clearColoredCenter(r,255)), ...preloadCleanIcons(ICONS_TRANSPARENT, iconImagesTransparent, cleanedTransparentPngs, clearTransparentSeams), ...preloadIcons(ICONS_INVERTED, iconImagesInverted)]);
     document.querySelectorAll("img[data-icon]").forEach(img => img.src = uiIconSrc(img.dataset.icon));
 
     /*__________ Fitxes de tasca: sense etiquetar a la safata, etiquetades a la columna corresponent. __________*/
@@ -2054,6 +2067,7 @@
         bg: "#001824",
         text: "#e5edf0",
         muted: "#bfd0d9",
+        secondaryText: "#A3A3A3",
         dim: "#a9bec9",
         line: "#6c8b9a",
         axisLine: "#A3A3A3",
@@ -2065,6 +2079,7 @@
         bg: "#000000",
         text: "#f4f4f5",
         muted: "#ccccd4",
+        secondaryText: "#A3A3A3",
         dim: "#b8b8c2",
         line: "#767682",
         axisLine: "#A3A3A3",
@@ -2077,6 +2092,7 @@
         bg: "#edf2f5",
         text: "#13262f",
         muted: "#4a5e68",
+        secondaryText: "#4a5e68",
         dim: "#52646e",
         line: "#bccad2",
         axisLine: "#bccad2",
@@ -2223,7 +2239,7 @@
       let bylineLines = [];
       if (byline) {
         setFont(400, 34);
-        ctx.fillStyle = C.muted;
+        ctx.fillStyle = C.secondaryText;
         bylineLines = wrapLines(byline, contentW, 2);
         bylineLines.forEach((line, i) => { y = bylineStartY + i * bylineLineH; ctx.fillText(line, M, y); });
       }
@@ -2263,7 +2279,7 @@
         setFont(300, 34);
         noteLines = wrapLines(note, contentW, 2);
         noteTop = bottom - noteLines.length * noteLineH + 10;
-        ctx.fillStyle = C.muted;
+        ctx.fillStyle = C.secondaryText;
         noteLines.forEach((line, i) => ctx.fillText(line, M, noteTop + (i + 1) * noteLineH - 10));
         bottom = noteTop - 36;
       }
@@ -2290,7 +2306,7 @@
           ctx.fillStyle = C.labels[0];
           ctx.fillText(humanLabel.name, W / 2, midY + size / 2 + 40);
           setFont(400, 32);
-          ctx.fillStyle = C.muted;
+          ctx.fillStyle = C.secondaryText;
           ctx.fillText(humanLabel.desc, W / 2, midY + size / 2 + 92);
         } else {
           setFont(400, 34);
@@ -2443,7 +2459,7 @@
           ctx.save();
           ctx.globalAlpha = alpha;
           setFont(400, descFont);
-          ctx.fillStyle = C.muted;
+          ctx.fillStyle = C.secondaryText;
           wrappedDescs[index].forEach((line, idx) => ctx.fillText(line, x, descStartY + idx * descLineH));
           ctx.restore();
         }
@@ -2630,7 +2646,7 @@
         name: "Títol", x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
         paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
       });
-      if (L.byline) lineBox("Subtítol", L.bylineLines, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.muted);
+      if (L.byline) lineBox("Subtítol", L.bylineLines, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.secondaryText);
 
       // Contingut principal: estat buit o 4 columnes
       if (L.markedCount === 0) {
@@ -2643,7 +2659,7 @@
           });
           txBox({
             name: "Descripció Sense IA", x: L.M, y: L.midY + size / 2 + 92 - 30, w: L.contentW, h: 52, align: "ctr",
-            paragraphs: [{ text: L.humanLabel.desc, size: 32, bold: false, color: L.C.muted }],
+            paragraphs: [{ text: L.humanLabel.desc, size: 32, bold: false, color: L.C.secondaryText }],
           });
         } else {
           txBox({
@@ -2666,7 +2682,7 @@
           picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
           lineBox("Etiqueta "+col.level, col.wrappedLabel, col.x, L.labelStartY, L.colW, L.labelFont, L.labelLineH, L.C.labels[col.level], true, col.alpha);
           if (L.showDescriptions) {
-            lineBox("Descripció "+col.level, col.wrappedDesc, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.muted, false, col.alpha);
+            lineBox("Descripció "+col.level, col.wrappedDesc, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
           }
           if (col.empty) {
             lineBox("Tasques "+col.level, ["—"], col.x, L.listTop+L.lineH, L.colW, L.itemFont, L.lineH, L.C.dim, false, .6);
@@ -2682,7 +2698,7 @@
       }
 
       // Nota
-      if (L.note) lineBox("Nota", L.noteLines, L.M, L.noteTop+L.noteLineH-10, L.contentW, 34, L.noteLineH, L.C.muted);
+      if (L.note) lineBox("Nota", L.noteLines, L.M, L.noteTop+L.noteLineH-10, L.contentW, 34, L.noteLineH, L.C.secondaryText);
 
       // Peu sense IA i crèdits
       if (L.showHumanLine) {
@@ -2929,7 +2945,7 @@
     /*__________ Inici. __________*/
     refreshAspects();
     render();
-    Promise.all([iconsReady, fontsReady]).then(render);
+    Promise.all([iconsReady, fontsReady]).then(() => { refreshUiIcons(); render(currentPage); });
   </script>
 </body>
 
