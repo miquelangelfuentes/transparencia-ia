@@ -990,6 +990,14 @@
     .appearance-panel fieldset.option-set { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
     .appearance-panel fieldset.option-set>legend { float:none; margin-right:auto; }
     .appearance-panel .segmented { flex-wrap:wrap; max-width:100%; }
+    .custom-register { flex:1 1 100%; min-width:0; display:grid; gap:.55rem; padding:.7rem 0 .25rem; }
+    .custom-register[hidden] { display:none; }
+    .custom-register p { margin:0; font-size:var(--work-small); color:var(--text-muted); }
+    #custom-register-choices { display:grid; gap:6px; }
+    .custom-register-row { display:grid; grid-template-columns:30px minmax(0,1fr); align-items:center; gap:9px; }
+    .custom-register-row img { width:28px; height:28px; object-fit:contain; }
+    .custom-register-row select { width:100%; min-width:0; min-height:40px; padding:6px 9px; font:inherit; font-size:var(--work-small); color:var(--text); background:var(--surface-raised); border:1px solid var(--line-strong); border-radius:6px; }
+    .custom-register-row select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .group-toggle { margin-top:.85rem; display:flex; }
     .reset-area { border-top:1px solid var(--line); margin-top:1.4rem; padding-top:1rem; }
     #picker { width:min(480px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); overflow:auto; padding:12px; }
@@ -1154,6 +1162,11 @@
             <div class="segmented">
               <label><input type="radio" name="register" value="formal" checked>Formal</label>
               <label><input type="radio" name="register" value="informal">Informal</label>
+              <label><input type="radio" name="register" value="custom">Personalitzar</label>
+            </div>
+            <div class="custom-register" id="custom-register" hidden>
+              <p>Trieu la denominació de cada etiqueta.</p>
+              <div id="custom-register-choices"></div>
             </div>
           </fieldset>
           <fieldset class="option-set">
@@ -1317,7 +1330,7 @@
     const defaultState = () => ({
       title: "", presenter: "", note: "",
       marks: {}, custom: [], confirm: false,
-      register: "formal",
+      register: "formal", customRegisterChoices: null,
       shape: "16:9", font: "inter",
       // Si no hi ha cap preferència desada, comença amb el mode del sistema operatiu.
       theme: matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
@@ -1334,6 +1347,10 @@
         delete state.slideBorder;
         if (!Object.hasOwn(saved, "uiTheme")) state.confirm = false;
       }
+      if (!["formal", "informal", "custom"].includes(state.register)) state.register = "formal";
+      if (Array.isArray(state.customRegisterChoices)) state.customRegisterChoices = BASE_LABELS.map(b => state.customRegisterChoices[b.level] === "informal" ? "informal" : "formal");
+      else state.customRegisterChoices = null;
+      if (state.register === "custom" && !state.customRegisterChoices) state.customRegisterChoices = BASE_LABELS.map(() => "formal");
       if (state.font === "sansation") state.font = "inter";
       if (state.iconBorder === "mono-white") state.iconBorder = "white";
       if (state.iconBorder === "mono-black") state.iconBorder = "black";
@@ -1354,7 +1371,8 @@
 
     const getLabel = level => {
       const b = BASE_LABELS[level];
-      return { ...b, name: state.register === "informal" ? b.informal : b.formal };
+      const register = state.register === "custom" ? state.customRegisterChoices?.[level] : state.register;
+      return { ...b, name: register === "informal" ? b.informal : b.formal };
     };
     const getAiLabels = () => [1, 2, 3, 4].map(getLabel);
 
@@ -1888,12 +1906,52 @@
         r.addEventListener("change", () => { state[key] = r.value; save(); after && after(); render(); });
       });
     };
+    // Les tries personalitzades es conserven quan es canvia de registre.
+    const customRegister = $("#custom-register");
+    const customRegisterChoices = $("#custom-register-choices");
+    BASE_LABELS.forEach(b => {
+      const row = document.createElement("label");
+      row.className = "custom-register-row";
+      const img = document.createElement("img");
+      img.alt = ""; img.dataset.icon = b.level; img.src = uiIconSrc(b.level);
+      const select = document.createElement("select");
+      select.dataset.level = b.level;
+      select.setAttribute("aria-label", "Nivell " + b.level + ": " + b.formal);
+      for (const register of ["formal", "informal"]) {
+        const option = document.createElement("option");
+        option.value = register;
+        option.textContent = b[register];
+        select.append(option);
+      }
+      select.addEventListener("change", () => {
+        if (state.register !== "custom") return;
+        state.customRegisterChoices[b.level] = select.value;
+        save(); applyRegister(); render(currentPage);
+      });
+      row.append(img,select);
+      customRegisterChoices.append(row);
+    });
     const applyRegister = () => {
+      customRegister.hidden = state.register !== "custom";
+      customRegisterChoices.querySelectorAll("select").forEach(select => {
+        select.value = state.customRegisterChoices?.[Number(select.dataset.level)] || "formal";
+      });
       $("#confirm-label-name").textContent = getLabel(0).name;
       closePicker(false);
       refreshAspects();
     };
-    bindRadio("register", "register", applyRegister);
+    document.querySelectorAll('input[name="register"]').forEach(r => {
+      r.checked = r.value === state.register;
+      r.addEventListener("change", () => {
+        if (!r.checked) return;
+        if (r.value === "custom" && !state.customRegisterChoices) {
+          const previous = state.register === "informal" ? "informal" : "formal";
+          state.customRegisterChoices = BASE_LABELS.map(() => previous);
+        }
+        state.register = r.value;
+        save(); applyRegister(); render();
+      });
+    });
     applyRegister();
 
     const applyFontClass = () => document.body.classList.toggle("system-font", state.font === "system");
@@ -1927,7 +1985,7 @@
 
     $("#reset").addEventListener("click", () => {
       if (!confirm("Voleu esborrar totes les seleccions i tornar a començar?")) return;
-      const keep = { register: state.register, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, iconFrame: state.iconFrame, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
+      const keep = { register: state.register, customRegisterChoices: state.customRegisterChoices, shape: state.shape, font: state.font, theme: state.theme, iconBorder: state.iconBorder, uiTheme: state.uiTheme, transparent: state.transparent, iconFrame: state.iconFrame, groupSections: state.groupSections, showDescriptions: state.showDescriptions };
       state = Object.assign(defaultState(), keep);
       collapsedGroups.clear();
       ["#talk-title", "#presenter", "#note", "#search", "#custom-name"].forEach(s => $(s).value = "");
