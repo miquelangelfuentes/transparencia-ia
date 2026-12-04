@@ -24,9 +24,9 @@ Si totes les tasques d'un bloc tenen la mateixa etiqueta, l'opció d'agrupació 
 | Nivell | Versió informal | Versió formal | Descripció |
 | :---: | :--- | :--- | :--- |
 | 0 | De collita pròpia | Sense IA | Elaborat sense utilitzar IA generativa. |
-| 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però la persona ha fet la major part de la feina. |
-| 2 | Colze a colze | Cocreació | La persona i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
-| 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de la persona, que n'ha seleccionat el resultat. |
+| 1 | Un cop de mà | Amb suport de la IA | La IA ha donat suport a la tasca, però les persones usuàries han fet la major part de la feina. |
+| 2 | Colze a colze | Cocreació | Les persones usuàries i la IA han contribuït a elaborar i revisar el contingut en un procés iteratiu. |
+| 3 | A collibè | Majoritàriament IA | La IA ha fet la major part de la feina sota l'orientació de les persones usuàries, que n'han seleccionat el resultat. |
 | 4 | En safata | Gairebé íntegrament IA | La IA ha generat el contingut amb indicacions i retocs humans mínims. Ha pres gairebé totes les decisions. |
 
 El nivell 0 es declara amb la casella de confirmació del tercer pas. La drecera de teclat 0 retira una etiqueta, no assigna el nivell 0. «No aplicable» exclou una tasca de la declaració i no és un nivell MMM.
