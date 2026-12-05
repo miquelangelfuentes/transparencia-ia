@@ -17,7 +17,7 @@ El workflow VCER QA executa tests/vcer-extended.mjs localment i sobre GitHub Pag
 | NVDA o Narrador de Windows | Pendent | Anuncis de controls i canvis de classificació, lectura de la versió textual, diàlegs i descàrregues |
 | Focus i ús complet amb teclat | Verificat amb proves de navegador | 224 visites de focus per entorn, amb contorn i sense obstruccions en la mostra; no equival a una revisió humana exhaustiva |
 | Zoom real del navegador al 200 % | Superat | Chromium: tres pàgines sense desbordament horitzontal, inclosa la previsualització |
-| PNG i PPTX | Validació automatitzada actual superada; pendent de revalidació a PowerPoint | La verificació prèvia a Microsoft PowerPoint (6 variants principals i 1 amb marc) va donar 0 problemes, però cal repetir-la sobre l'exportació actual en quadres per paràgrafs; les variants fosc i negre transparents requereixen fons fosc de destinació |
+| PNG i PPTX | Validació automatitzada superada; pendent de nova comprovació a PowerPoint | La prova feta a Microsoft PowerPoint (6 variants principals i 1 amb marc) va donar 0 problemes, però cal repetir-la sobre els fitxers generats pel codi actual; les variants fosc i negre transparents requereixen fons fosc de destinació |
 
 Anoteu la data, el navegador/lector o aplicació, el commit, els passos i el resultat. No s'atribueix cap comprovació manual al responsable fins que la confirmi. El criteri VCER 5 es manté pendent fins a disposar d'evidències suficients. Referència: [WCAG 2.2](https://www.w3.org/TR/WCAG22/). El subconjunt d'axe-core configurat no cobreix tots els criteris WCAG 2.2.
 
@@ -73,11 +73,11 @@ La darrera auditoria visual del mateix codi HTML ([execució visual 3](https://g
 2. **Inspecció visual de renderitzats i PNG**: revisats visualment els 7 renderitzats generats per PowerPoint (`1920x1080`) i les composicions dels 3 PNG transparents (`clar`, `fosc` i `negre`) sobre el seu fons previst, sense retalls ni solapaments. Es confirma visualment que els `.pptx` transparents `fosc` i `negre` sobre el fons blanc per defecte de PowerPoint requereixen aplicar un fons fosc a la diapositiva de destinació per mantenir la llegibilitat (el comprovador automàtic de PowerPoint no ho marca com a error).
 3. **Capa UI Automation (UIA) de Windows a Microsoft Edge `158.0.4370.45`**: inspeccionat l'arbre UIA (`UIAutomationCore.dll`) sobre el generador (`index.html`), la guia d'etiquetes (`mmmlabel.html`) i la declaració d'ús d'IA (`transparencia-projecte.html`). S'hi exposen la descripció accessible del llenç de previsualització i del diàleg ampliat, les 4 regions `aria-live="polite"`, els 3 selectors de descàrrega de la guia i l'estructura d'encapçalaments i enllaços. Aquesta inspecció tècnica no substitueix una prova humana amb **NVDA o Narrador de Windows**, que continua pendent per completar l'avaluació del criteri de manteniment VCER 5 (definit a [evaluacion-vcer.md](evaluacion-vcer.md)).
 
-## Estat actual i revalidació automatitzada (5/12/2026)
+## Validació automatitzada (5/12/2026)
 
-L'estat vigent del repositori supera totes les proves automatitzades d'accessibilitat i exportació a GitHub Actions (tant en local com sobre el desplegament públic a GitHub Pages):
+Els workflows automatitzats de GitHub Actions (vegeu [tests/README.md](tests/README.md) per executar-los en local) superen totes les comprovacions en local i sobre el desplegament públic a GitHub Pages:
 
 - **VCER QA** ([execució `47499625199`](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47499625199)): proves estàtiques, escaneigs `axe-core` sense infraccions, comprovacions d'amplada mòbil, proves funcionals amb teclat, comparació del desplegament públic i validació d'XML, ordre del títol semàntic, textos alternatius i contrast de text (≥ 4,5:1) dels sis PNG i sis PPTX exportats.
-- **Zoom real i focus de teclat** ([execució `47499625236`](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47499625236)): zoom natiu de Chromium al 200 % sense desbordament horitzontal i recorreguts complets de focus sense obstruccions a les tres pàgines (`index.html`, `mmmlabel.html` i `transparencia-projecte.html`).
+- **Visual accessibility and real browser zoom** ([execució `47499625236`](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47499625236)): zoom natiu de Chromium al 200 % sense desbordament horitzontal i recorreguts complets de focus sense obstruccions a les tres pàgines (`index.html`, `mmmlabel.html` i `transparencia-projecte.html`).
 
-Pendents per tancar les comprovacions manuals: revalidació en Microsoft PowerPoint sobre l'exportació actual amb textos per paràgrafs i prova humana amb **NVDA o Narrador de Windows**.
+Queden pendents les comprovacions manuals de la taula superior (nova prova en Microsoft PowerPoint i lectura amb NVDA o Narrador de Windows).
