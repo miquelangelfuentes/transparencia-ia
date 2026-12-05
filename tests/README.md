@@ -17,4 +17,4 @@ El workflow GitHub Actions, si està habilitat, es pot executar manualment des d
 
 ## Proves ampliades
 
-Executeu `node tests/vcer-extended.mjs` amb el servidor local en marxa, després `python tests/validate-exports.py accessibility-evidence/local`. Amb QA_URL i QA_DIR podeu provar la versió pública i desar resultats separats. `python tests/check-deployment.py` compara els HTML desplegats amb el commit. Els resultats, arbres AX i exportacions es desen a accessibility-evidence/. Vegeu [ACCESSIBILITY.md](../ACCESSIBILITY.md) per al protocol manual.
+Executeu `node tests/vcer-extended.mjs` amb el servidor local en marxa, després `python tests/validate-exports.py accessibility-evidence/local`. Amb `QA_URL` i `QA_DIR` podeu provar la versió pública i desar resultats separats. `python tests/check-deployment.py` compara els HTML desplegats amb el commit. Per verificar el zoom natiu al 200 % i la visibilitat del focus de teclat, executeu `node tests/vcer-visual.mjs` (o el workflow `.github/workflows/vcer-visual.yml`). Els resultats, arbres AX i exportacions es desen a `accessibility-evidence/`. Vegeu [ACCESSIBILITY.md](../ACCESSIBILITY.md) per al protocol manual.

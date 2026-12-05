@@ -1,6 +1,6 @@
 # Verificació d'accessibilitat
 
-Autoavaluació interna del recurs, no certificació WCAG. Data: 4 de desembre de 2026.
+Autoavaluació interna del recurs, no certificació WCAG. Data: 4 de desembre de 2026 (actualitzat el 5 de desembre de 2026).
 
 ## Evidència prèvia confirmada
 
@@ -72,3 +72,12 @@ La darrera auditoria visual del mateix codi HTML ([execució visual 3](https://g
 1. **Microsoft PowerPoint 16.0 Build 20625 (totes les variants PPTX)**: exportades des de Microsoft Edge `158.0.4370.45` les 6 variants del generador `index.html` (temes clar, fosc i negre, amb fons opac i transparent) més una variant amb marc a les icones. L'script `tests/validate-exports.py` confirma les 6 variants principals amb tots els textos a contrast igual o superior a `4,5:1` sobre el fons previst (`#edf2f5`, `#001824` i `#000000`). En obrir totes 7 presentacions amb Microsoft PowerPoint, totes es carreguen amb marcador semàntic de títol en primera posició, text alternatiu a les icones MMM i marcatge decoratiu (`adec:decorative`) a la línia de l'eix horitzontal i als marcs opcionals; l'Asistente de accesibilidad indica **0 problemes** a totes les categories (contrast de text, text alternatiu, títols, ordre de lectura, taules i accés programàtic).
 2. **Inspecció visual de renderitzats i PNG**: revisats visualment els 7 renderitzats generats per PowerPoint (`1920x1080`) i les composicions dels 3 PNG transparents (`clar`, `fosc` i `negre`) sobre el seu fons previst, sense retalls ni solapaments. Es confirma visualment que els `.pptx` transparents `fosc` i `negre` sobre el fons blanc per defecte de PowerPoint requereixen aplicar un fons fosc a la diapositiva de destinació per mantenir la llegibilitat (el comprovador automàtic de PowerPoint no ho marca com a error).
 3. **Capa UI Automation (UIA) de Windows a Microsoft Edge `158.0.4370.45`**: inspeccionat l'arbre UIA (`UIAutomationCore.dll`) sobre el generador (`index.html`), la guia d'etiquetes (`mmmlabel.html`) i la declaració d'ús d'IA (`transparencia-projecte.html`). S'hi exposen la descripció accessible del llenç de previsualització i del diàleg ampliat, les 4 regions `aria-live="polite"`, els 3 selectors de descàrrega de la guia i l'estructura d'encapçalaments i enllaços. Aquesta inspecció tècnica no substitueix una prova humana amb **NVDA o Narrador de Windows**, que continua pendent per completar l'avaluació del criteri de manteniment VCER 5 (definit a [evaluacion-vcer.md](evaluacion-vcer.md)).
+
+## Revalidació automatitzada posterior (5/12/2026)
+
+Els canvis posteriors fins al commit [`a4429b0`](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/commit/a4429b0) —vora grisa `#505050` en tema clar, categories MMM en una sola columna a mòbil (`≤ 860 px`) i comptadors en una sola línia, redacció de l'eix «menys / més mediació de la IA» i de les descripcions amb «l'equip autor», exportació PPTX en quadres editables per paràgrafs (`paraBox`), passos numerats (`1.`, `2.`, `3.`) i botó d'alt contrast per a la guia MMM a la capçalera— han superat les dues execucions automàtiques de GitHub Actions:
+
+- **[VCER QA (`47499625199`)](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47499625199)**: proves estàtiques, escaneigs `axe-core`, comprovacions de disposició mòbil i comptadors en una línia, proves ampliades en local i sobre GitHub Pages, comparació del desplegament i validació XML/contrast dels sis PNG i sis PPTX exportats (superat).
+- **[Visual accessibility and real browser zoom (`47499625236`)](https://github.com/miquelangelfuentes/transparencia-ia-presentacions/actions/runs/47499625236)**: zoom real al 200 % i recorreguts de focus de teclat sense obstruccions en local i sobre GitHub Pages (superat).
+
+La revalidació manual en Microsoft PowerPoint després de la conversió a quadres editables per paràgrafs (commit `13c16e2`) i la prova humana amb **NVDA o Narrador de Windows** continuen pendents.
