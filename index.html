@@ -2312,7 +2312,7 @@ SOFTWARE.
       const creditW = ctx.measureText(credit).width;
       const confirmed = state.confirm && countUnmarked() > 0;
       const showHumanLine = confirmed && markedCount > 0;
-      const humanText = `La resta de tasques aplicables: ${getLabel(0).name}.`;
+      const humanText = `Resta de tasques: ${getLabel(0).name}.`;
       let creditY = footerBaseline;
       let humanLineY = footerBaseline;
       if (showHumanLine) {
