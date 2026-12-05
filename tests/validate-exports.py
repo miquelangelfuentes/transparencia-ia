@@ -33,6 +33,7 @@ for case in data['exports']:
             titles.append(title)
             for pic in tree.findall('.//p:pic/p:nvPicPr/p:cNvPr',ns):
                 assert pic.get('descr','').strip()
+                assert pic.get('title','').strip()
                 alt.append(pic.get('descr'))
             for run in tree.findall('.//a:r',ns):
                 text=run.findtext('a:t','',ns)

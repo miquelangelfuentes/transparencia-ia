@@ -1374,6 +1374,7 @@ SOFTWARE.
       {
         id: "D", name: "Elements visuals i multimèdia", items: [
           { id: "D1", name: "Imatges", subs: ["Generar imatges", "Generar il·lustracions"], syn: "imatge foto fotografia figures dibuixos" },
+          { id: "D6", name: "Tria d'icones", subs: ["Seleccionar icones o pictogrames", "Generar o adaptar icones"], syn: "icona icones pictograma símbol gràfic svg selecció tria" },
           { id: "D5", name: "Diagrames i infografies", subs: ["Crear diagrames", "Crear infografies", "Elaborar esquemes visuals"], syn: "diagrama infografia esquema visual mapa conceptual flux procés" },
           { id: "D2", name: "Disseny de diapositives", subs: ["Definir la maquetació", "Triar colors", "Triar plantilles"], syn: "tema maquetació disseny estil estètica" },
           { id: "D3", name: "Codi i demostracions", subs: ["Escriure codi mostrat a la presentació", "Escriure codi executat en directe"], syn: "programació programari demo aplicació script" },
@@ -2690,10 +2691,12 @@ SOFTWARE.
         });
       };
 
-      const picBox = ({ rId, name, x, y, size, alpha = 1 }) => {
+      const picBox = ({ rId, name, title, descr, x, y, size, alpha = 1 }) => {
         const id = nextId++;
         const alphaTag = alpha < 1 ? `<a:alphaModFix amt="${Math.round(alpha * 100000)}"/>` : "";
-        shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}" descr="${escapeXML("Etiqueta MMM: " + name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+        const altTitle = title || `Etiqueta MMM: ${name}`;
+        const altDescr = descr || altTitle;
+        shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${escapeXML(name)}" descr="${escapeXML(altDescr)}" title="${escapeXML(altTitle)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}">${alphaTag}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(size)}" cy="${EMU(size)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
         if (L.iconFrame) {
           const f = iconFrameBounds(x,y,size);
           const frameId = nextId++;
@@ -2721,7 +2724,7 @@ SOFTWARE.
       if (L.markedCount === 0) {
         if (L.confirm) {
           const size = 200;
-          picBox({ rId: "rId2", name: L.humanLabel.name, x: L.W / 2 - size / 2, y: L.midY - size / 2 - 40, size });
+          picBox({ rId: "rId2", name: L.humanLabel.name, title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM «${L.humanLabel.name}» (nivell 0): ${L.humanLabel.desc}`, x: L.W / 2 - size / 2, y: L.midY - size / 2 - 40, size });
           txBox({
             name: "Sense IA", x: L.M, y: L.midY + size / 2 + 40 - 48, w: L.contentW, h: 72, align: "ctr",
             paragraphs: [{ text: L.humanLabel.name, size: 52, bold: true, color: L.C.labels[0] }],
@@ -2748,7 +2751,7 @@ SOFTWARE.
         });
 
         for (const col of L.columns) {
-          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
+          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, title: `Etiqueta MMM (nivell ${col.level}): ${col.labelName}`, descr: `Icona de l'etiqueta MMM «${col.labelName}» (nivell ${col.level}): ${col.desc}`, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
           paraBox("Etiqueta " + col.level, col.labelName, col.wrappedLabel.length, col.x, L.labelStartY, L.colW, L.labelFont, L.labelLineH, L.C.labels[col.level], true, col.alpha);
           if (L.showDescriptions) {
             paraBox("Descripció " + col.level, col.desc, col.wrappedDesc.length, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
@@ -2767,7 +2770,7 @@ SOFTWARE.
 
       // Peu sense IA i crèdits
       if (L.showHumanLine) {
-        picBox({ rId: "rId2", name: "Icona Sense IA", x: L.M, y: L.humanLineY - 38, size: 48 });
+        picBox({ rId: "rId2", name: "Icona Sense IA", title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM «${L.humanLabel.name}» (nivell 0): ${L.humanLabel.desc}`, x: L.M, y: L.humanLineY - 38, size: 48 });
         txBox({
           name: "Text Sense IA", x: L.M + 80, y: L.humanLineY - Math.round(30 * 0.92), w: L.contentW - 80, h: 48,
           paragraphs: [{ text: L.humanText, size: 30, bold: false, color: L.C.text }],
