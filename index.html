@@ -921,8 +921,9 @@
     .workspace-header-inner { max-width:1600px; margin:auto; padding:16px clamp(18px,3vw,40px); display:flex; align-items:center; gap:1rem 2rem; }
     .workspace-brand { font-weight:750; font-size:1.1rem; color:var(--text); text-decoration:none; letter-spacing:-.02em; }
     .workspace-header nav { margin-left:auto; }
-    .workspace-header nav a { font-size:var(--work-small); color:var(--text-muted); text-decoration:none; }
-    .workspace-header nav a:hover { text-decoration:underline; }
+    .workspace-header nav a { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:36px; padding:.45rem .9rem; border:1px solid var(--accent); border-radius:var(--radius); background:var(--accent); color:var(--on-accent); font-size:var(--work-small); font-weight:700; line-height:1.2; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
+    .workspace-header nav a:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); text-decoration:none; }
+    .workspace-header nav a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     .workspace-header .ui-theme { margin:0; flex:none; }
     .page { grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); gap:clamp(20px,3vw,42px); padding:28px clamp(18px,3vw,40px) 60px; }
     header.intro h1 { font-size:clamp(1.7rem,2.4vw,2.35rem); letter-spacing:-.035em; line-height:1.15; }
@@ -1062,6 +1063,7 @@
       .columns-axis>.axis-vertical { display:inline; }
     }
     @media(max-width:560px) {
+      .workspace-header nav a { min-height:44px; }
       .workspace-header .ui-theme { min-inline-size:0; max-width:100%; }
       .workspace-header .ui-theme .segmented { flex-wrap:wrap; max-width:100%; }
       .workspace-header .ui-theme .segmented label { padding:.35rem .55rem; }
