@@ -2673,23 +2673,28 @@ SOFTWARE.
       const shapes = [];
       const decorativeExt = `<a:extLst><a:ext uri="{C183D7F6-B498-43B3-948B-1728B52AA6E4}"><adec:decorative xmlns:adec="http://schemas.microsoft.com/office/drawing/2017/decorative" val="1"/></a:ext></a:extLst>`;
 
-      const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", spaceAfterPt = 0, isTitle = false }) => {
+      const txBox = ({ name, x, y, w, h, paragraphs, align = "l", valign = "t", lineH = 0, spaceAfterPx = 0, isTitle = false }) => {
         const id = nextId++;
-        const ps = paragraphs.map(p => {
+        const ps = paragraphs.map((p, idx) => {
           const alphaTag = p.alpha !== undefined && p.alpha < 1 ? `<a:alpha val="${Math.round(p.alpha * 100000)}"/>` : "";
-          const spcTag = spaceAfterPt ? `<a:spcAft><a:spcPts val="${Math.round(spaceAfterPt * 100)}"/></a:spcAft>` : "";
-          return `<a:p><a:pPr algn="${align}">${spcTag}</a:pPr><a:r><a:rPr lang="ca-ES" sz="${SZ(p.size)}" b="${p.bold ? 1 : 0}" dirty="0"><a:solidFill><a:srgbClr val="${hex6(p.color)}">${alphaTag}</a:srgbClr></a:solidFill><a:latin typeface="${escapeXML(L.fontName)}"/><a:cs typeface="${escapeXML(L.fontName)}"/></a:rPr><a:t>${escapeXML(p.text)}</a:t></a:r></a:p>`;
+          const lnH = p.lineH !== undefined ? p.lineH : lineH;
+          const lnSpcTag = lnH ? `<a:lnSpc><a:spcPts val="${SZ(lnH)}"/></a:lnSpc>` : "";
+          const spcAft = p.spaceAfterPx !== undefined ? p.spaceAfterPx : (idx < paragraphs.length - 1 ? spaceAfterPx : 0);
+          const spcTag = spcAft ? `<a:spcAft><a:spcPts val="${SZ(spcAft)}"/></a:spcAft>` : "";
+          return `<a:p><a:pPr algn="${align}">${lnSpcTag}${spcTag}</a:pPr><a:r><a:rPr lang="ca-ES" sz="${SZ(p.size)}" b="${p.bold ? 1 : 0}" dirty="0"><a:solidFill><a:srgbClr val="${hex6(p.color)}">${alphaTag}</a:srgbClr></a:solidFill><a:latin typeface="${escapeXML(L.fontName)}"/><a:cs typeface="${escapeXML(L.fontName)}"/></a:rPr><a:t>${escapeXML(p.text)}</a:t></a:r></a:p>`;
         }).join("");
         shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${escapeXML(name)}"/><p:cNvSpPr${isTitle ? "" : ' txBox="1"'}/><p:nvPr>${isTitle ? '<p:ph type="title"/>' : ""}</p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EMU(x)}" y="${EMU(y)}"/><a:ext cx="${EMU(w)}" cy="${EMU(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${valign}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${ps}</p:txBody></p:sp>`);
       };
 
-      // Un quadre de text editable per línia: mateixa posició que al canvas.
-      const lineBox = (name, lines, x, baseline, w, size, lineH, color, bold=false, alpha=1) => {
-        lines.forEach((line,i) => txBox({
-          name: name+" "+(i+1), x, y: baseline + i*lineH - Math.round(size*.92),
-          w, h: Math.ceil(size*1.35),
-          paragraphs: [{text:line,size,bold,color,alpha}],
-        }));
+      // Un sol quadre de text editable per bloc multilínia o llista de paràgrafs.
+      const paraBox = (name, texts, lineCount, x, baseline, w, size, lineH, color, bold = false, alpha = 1, spaceAfterPx = 0) => {
+        const items = Array.isArray(texts) ? texts : [texts];
+        const lines = Math.max(1, lineCount || items.length);
+        const h = Math.ceil((lines - 1) * lineH + Math.max(0, items.length - 1) * spaceAfterPx + size * 1.35);
+        txBox({
+          name, x, y: baseline - Math.round(size * 0.92), w, h, lineH, spaceAfterPx,
+          paragraphs: items.map(text => ({ text, size, bold, color, alpha })),
+        });
       };
 
       const picBox = ({ rId, name, x, y, size, alpha = 1 }) => {
@@ -2713,7 +2718,7 @@ SOFTWARE.
         name: "Títol", isTitle: true, x: L.M, y: 168 - Math.round(L.headSize * 0.92), w: L.contentW, h: Math.round(L.headSize * 1.4),
         paragraphs: [{ text: L.heading, size: L.headSize, bold: true, color: L.C.text }],
       });
-      if (L.byline) lineBox("Subtítol", L.bylineLines, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.secondaryText);
+      if (L.byline) paraBox("Subtítol", L.bylineLines.join(" "), L.bylineLines.length, L.M, L.bylineStartY, L.contentW, 34, L.bylineLineH, L.C.secondaryText);
       if (L.pageTotal > 1) txBox({
         name: "Número de diapositiva", x: L.W - L.M - 200, y: 76, w: 200, h: 36, align: "r",
         paragraphs: [{ text: `${L.page + 1}/${L.pageTotal}`, size: 22, bold: false, color: L.C.muted }],
@@ -2751,25 +2756,21 @@ SOFTWARE.
 
         for (const col of L.columns) {
           picBox({ rId: `rId${col.level + 2}`, name: col.labelName, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
-          lineBox("Etiqueta "+col.level, col.wrappedLabel, col.x, L.labelStartY, L.colW, L.labelFont, L.labelLineH, L.C.labels[col.level], true, col.alpha);
+          paraBox("Etiqueta " + col.level, col.labelName, col.wrappedLabel.length, col.x, L.labelStartY, L.colW, L.labelFont, L.labelLineH, L.C.labels[col.level], true, col.alpha);
           if (L.showDescriptions) {
-            lineBox("Descripció "+col.level, col.wrappedDesc, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
+            paraBox("Descripció " + col.level, col.desc, col.wrappedDesc.length, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
           }
           if (col.empty) {
-            lineBox("Tasques "+col.level, ["—"], col.x, L.listTop+L.lineH, L.colW, L.itemFont, L.lineH, L.C.dim, false, 1);
+            paraBox("Tasques " + col.level, "—", 1, col.x, L.listTop + L.lineH, L.colW, L.itemFont, L.lineH, L.C.dim, false, 1);
           } else {
-            let iy=L.listTop;
-            col.wrappedItems.forEach((lines,i)=>{
-              if(i)iy+=L.itemGap;
-              lineBox("Tasca "+col.level+"."+i, lines, col.x, iy+L.lineH, L.colW, L.itemFont, L.lineH, L.C.text);
-              iy+=lines.length*L.lineH;
-            });
+            const totalTaskLines = col.wrappedItems.reduce((sum, lines) => sum + lines.length, 0);
+            paraBox("Tasques " + col.level, col.drawnItems, totalTaskLines, col.x, L.listTop + L.lineH, L.colW, L.itemFont, L.lineH, L.C.text, false, 1, L.itemGap);
           }
         }
       }
 
       // Nota
-      if (L.note) lineBox("Nota", L.noteLines, L.M, L.noteTop+L.noteLineH-10, L.contentW, 34, L.noteLineH, L.C.secondaryText);
+      if (L.note) paraBox("Nota", L.noteLines.join(" "), L.noteLines.length, L.M, L.noteTop + L.noteLineH - 10, L.contentW, 34, L.noteLineH, L.C.secondaryText);
 
       // Peu sense IA i crèdits
       if (L.showHumanLine) {
