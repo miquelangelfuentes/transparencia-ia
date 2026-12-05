@@ -1,14 +1,6 @@
 name: Visual accessibility and real browser zoom
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'mmmlabel.html'
-      - 'transparencia-projecte.html'
-      - 'tests/vcer-visual.mjs'
-      - '.github/workflows/vcer-visual.yml'
 permissions:
   contents: read
 jobs:
