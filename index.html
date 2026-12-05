@@ -214,14 +214,6 @@
     .step>h2 {
       font-size: 1.05rem;
       color: var(--accent);
-      display: flex;
-      align-items: baseline;
-      gap: .6em;
-    }
-
-    .step>h2 .num {
-      color: var(--text-dim);
-      font-weight: 400;
     }
 
     .step>p.help {
@@ -936,7 +928,6 @@
     header.intro h1 { font-size:clamp(1.7rem,2.4vw,2.35rem); letter-spacing:-.035em; line-height:1.15; }
     header.intro p { font-size:var(--work-body); max-width:55ch; }
     .step h2,.preview-heading h2 { font-size:var(--work-heading); line-height:1.25; letter-spacing:-.025em; }
-    .step h2 .num { background:none; color:var(--text-muted); border:0; font-size:var(--work-small); width:auto; padding:0; margin-right:.45rem; }
     .field label,.help,.column .desc,.column .empty,.tip,.toggle,.segmented label,fieldset.option-set>legend,.label-all,.chip,.label-all,.status,.credits { font-size:var(--work-small); }
     input[type=text],input[type=search] { font-size:var(--work-body); }
     .classification-progress { margin:1.2rem 0 1.4rem; }
@@ -1144,7 +1135,7 @@ SOFTWARE.
       </header>
 
       <section class="step" aria-labelledby="step1">
-        <h2 id="step1"><span class="num">1</span>Dades de la presentació</h2>
+        <h2 id="step1">1. Dades de la presentació</h2>
         <div class="fields">
           <div class="field">
             <label for="talk-title">Títol de la presentació <span class="optional">(opcional)</span></label>
@@ -1164,7 +1155,7 @@ SOFTWARE.
 
       <section class="step" aria-labelledby="step2">
         
-        <h2 id="step2"><span class="num">2</span>Classificació de les tasques</h2>
+        <h2 id="step2">2. Classificació de les tasques</h2>
         <p class="help">Feu clic en una tasca i trieu quin paper hi ha tingut la IA<span class="drag-hint"> o arrossegueu-la fins a una etiqueta</span>. En cas de dubte entre dues etiquetes, trieu la que indiqui més intervenció de la IA. Si una tasca no forma part de la presentació, marqueu-la com a no aplicable.</p>
         <div class="classification-progress">
           <div class="progress-label"><span id="progress-text" aria-live="polite"></span><span id="progress-percent"></span></div>
@@ -1194,7 +1185,7 @@ SOFTWARE.
       </section>
 
       <section class="step" aria-labelledby="step3">
-        <h2 id="step3"><span class="num">3</span>Tasques fetes sense IA</h2>
+        <h2 id="step3">3. Tasques fetes sense IA</h2>
         <label class="confirm">
           <input type="checkbox" id="confirm">
           <img alt="" data-icon="0">
