@@ -37,7 +37,7 @@ jobs:
       - name: Extended checks on GitHub Pages
         if: always()
         env:
-          QA_URL: https://miquelangelfuentes.github.io/transparencia-ia-presentacions/
+          QA_URL: https://miquelangelfuentes.github.io/transparencia-ia/
           QA_DIR: accessibility-evidence/public
         run: node tests/vcer-extended.mjs
       - name: Validate public downloads

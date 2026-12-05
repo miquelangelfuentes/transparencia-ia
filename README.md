@@ -2,7 +2,7 @@
 
 Generador de diapositives per explicar com s'ha utilitzat la intel·ligència artificial generativa en l'elaboració d'una presentació. Adaptació al català del [generador de LearnWithAI.org](https://learnwithai.org/ai_discloser/), basat en les etiquetes [Me & My Machine (MMM)](https://mmmlabel.tech).
 
-**[Obriu el generador](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/)** - **[Més informació sobre les etiquetes MMM](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/mmmlabel.html)** (traducció al català de `mmmlabel.tech`)
+**[Obriu el generador](https://miquelangelfuentes.github.io/transparencia-ia/)** - **[Més informació sobre les etiquetes MMM](https://miquelangelfuentes.github.io/transparencia-ia/mmmlabel.html)** (traducció al català de `mmmlabel.tech`)
 
 Adaptació catalana: Miquel Àngel Fuentes Arjona. Consulteu la [declaració d’ús d’IA](transparencia-projecte.html), el [registre de decisions](DECISIONS.md) i la [guia de manteniment](CONTRIBUTING.md).
 
@@ -41,7 +41,7 @@ En una presentació, podeu haver verificat les fonts sense IA, revisat el text a
 
 ## Ús en local i privacitat
 
-Per fer-lo servir sense connexió, descarregueu el repositori i obriu [`index.html`](index.html) o [`mmmlabel.html`](mmmlabel.html) al navegador: la tipografia Inter i les icones MMM hi són incrustades i no es carrega cap recurs extern. El paquet complet d'etiquetes (PNG, SVG i PDF en set variants) és a [`mmmlabels/`](mmmlabels/) i també es pot descarregar des de la [guia MMM](https://miquelangelfuentes.github.io/transparencia-ia-presentacions/mmmlabel.html#descarregues).
+Per fer-lo servir sense connexió, descarregueu el repositori i obriu [`index.html`](index.html) o [`mmmlabel.html`](mmmlabel.html) al navegador: la tipografia Inter i les icones MMM hi són incrustades i no es carrega cap recurs extern. El paquet complet d'etiquetes (PNG, SVG i PDF en set variants) és a [`mmmlabels/`](mmmlabels/) i també es pot descarregar des de la [guia MMM](https://miquelangelfuentes.github.io/transparencia-ia/mmmlabel.html#descarregues).
 
 Totes les dades del formulari, la classificació i les preferències es desen únicament al navegador (`localStorage`) i els fitxers exportats es generen al dispositiu, sense enviar res a cap servidor. El nom és opcional i el botó de reinici esborra els continguts conservant les preferències; en dispositius compartits, eviteu dades personals i reinicieu el formulari en acabar.
 

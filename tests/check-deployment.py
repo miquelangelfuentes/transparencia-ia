@@ -1,5 +1,5 @@
 import hashlib, json, pathlib, urllib.request, sys
-url='https://miquelangelfuentes.github.io/transparencia-ia-presentacions/'
+url='https://miquelangelfuentes.github.io/transparencia-ia/'
 root=pathlib.Path('accessibility-evidence')
 root.mkdir(exist_ok=True)
 result=[]

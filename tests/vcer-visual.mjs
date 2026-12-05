@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-const url=process.env.QA_URL||'https://miquelangelfuentes.github.io/transparencia-ia-presentacions/';
+const url=process.env.QA_URL||'https://miquelangelfuentes.github.io/transparencia-ia/';
 const dir=path.resolve(process.env.QA_DIR||'visual-accessibility-evidence');
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'vcer-zoom-'));
 const extension=path.join(tmp,'extension');
