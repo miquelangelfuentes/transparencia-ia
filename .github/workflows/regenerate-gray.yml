@@ -1,10 +1,5 @@
 name: Regenerate gray MMM assets
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tools/regenerate-gray.py'
-      - 'mmmlabels/MMMLABELS-color-gray/svg/**'
   workflow_dispatch:
 permissions:
   contents: write
