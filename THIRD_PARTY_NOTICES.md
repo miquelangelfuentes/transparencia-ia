@@ -10,8 +10,11 @@
 ## Me & My Machine (MMM)
 
 - Origen: [mmmlabel.tech](https://mmmlabel.tech/), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com.
-- Ús: cinc etiquetes en set variants (385 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant invertida és la predeterminada.
-- Condicions: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals; la llicència GPL v3 del codi propi no els cobreix.
+- Ús: cinc etiquetes en set variants (385 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant amb vora grisa és la predeterminada en tema clar i la variant invertida en els temes fosc i negre.
+- Condicions originals: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals.
+- Permís escrit: El 7 de desembre de 2026, Rens van der Vorst (technofilosofie.com), en resposta a la petició de permisos del responsable de l’adaptació, va concedir per correu electrònic permís escrit per utilitzar les etiquetes MMM de la manera descrita a la petició: traducció i adaptació al català, modificació dels recursos gràfics, integració al generador i distribució dels originals i les variants adaptades en PNG, SVG i PDF al web i al repositori públic, amb finalitat educativa i no comercial. El projecte manté l’atribució a MMM.
+- Llicència i reutilització per tercers: Aquest permís empara l’adaptació i la seva distribució dins l’abast indicat, però no estableix una llicència oberta general per a tercers. La possible aplicació de CC BY 4.0 a les traduccions i els recursos gràfics MMM resta pendent de confirmació expressa dels titulars dels drets; no es concedeix aquesta llicència en aquest moment. La GPL v3 del codi propi no cobreix aquests recursos.
+- Evidència: correu electrònic del 7 de desembre de 2026, aportat pel responsable de l’adaptació. Se’n documenta l’abast sense publicar la correspondència privada.
 
 ## Inter
 
@@ -21,7 +24,7 @@
 
 El codi propi de l'adaptació es regeix per la GNU GPL v3 (GPL-3.0-only), amb text íntegre a [LICENSE](LICENSE) i abast delimitat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). La llicència no substitueix ni amplia els permisos de tercers.
 
-Les variants en color amb vora negra, blanca, grisa (#A3A3A3) i transparent s'han ajustat per eliminar el color residual entre el centre i els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquesta adaptació no modifica les condicions d'ús dels originals.
+Les variants en color amb vora negra, blanca, grisa (#505050) i transparent s'han ajustat per eliminar el color residual entre el centre i els quadrants, conservant els traços originals i la transparència. Els PNG, SVG i PDF es generen a partir de la mateixa geometria. Aquestes modificacions estan incloses en el permís escrit del 7 de desembre de 2026; no alteren les condicions generals d’ús dels originals.
 
 ## Altres elements gràfics
 

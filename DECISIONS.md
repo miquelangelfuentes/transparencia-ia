@@ -1,6 +1,6 @@
 # Registre de decisions
 
-Nota retrospectiva redactada el 4 de desembre de 2026 i actualitzada el 5 de desembre de 2026 a partir del codi i l'historial.
+Nota retrospectiva redactada el 4 de desembre de 2026 i actualitzada el 7 de desembre de 2026 a partir del codi i l'historial.
 
 | Decisió | Motiu |
 |---|---|
@@ -17,5 +17,6 @@ Nota retrospectiva redactada el 4 de desembre de 2026 i actualitzada el 5 de des
 | Regeneració automatitzada de la variant grisa (`tools/regenerate-gray.py`) | Mantenir sincronitzats els SVG, PNG, PDF i mapes base64 incrustats de la variant pròpia grisa des d'una única font vectorial. |
 | Alternativa textual de cada diapositiva | Fer disponible el contingut del canvas a lectors de pantalla. |
 | GPL limitada al codi propi | No atribuir al projecte drets sobre materials de tercers. |
+| Permís escrit per a l’adaptació MMM (7/12/2026) | Documentar l’autorització de Rens van der Vorst per a la traducció, les variants gràfiques i la distribució dins el projecte; mantenir pendent la confirmació d’una llicència oberta general per a aquests materials. |
 
 Consulteu l'historial de commits per als canvis concrets i [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) per als permisos.
