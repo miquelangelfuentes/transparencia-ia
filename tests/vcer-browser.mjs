@@ -18,7 +18,7 @@ try{
  await scan('generator initial');
  await check('keyboard classification',async()=>{const chip=page.locator('#aspects .chip').first();const id=await chip.getAttribute('data-id');await chip.focus();await page.keyboard.press('Enter');await page.locator('#picker').waitFor({state:'visible'});await page.keyboard.press('1');await page.waitForFunction(id=>JSON.parse(localStorage.getItem('transparencia-ia-diapositiva-v1')).marks[id]===1,id);});
  await check('persisted form and text preview',async()=>{await page.locator('#talk-title').fill('Prova VCER');await page.locator('#presenter').fill('');await page.locator('#note').fill('Nota de prova');await page.reload();assert.equal(await page.locator('#talk-title').inputValue(),'Prova VCER');await page.locator('.text-preview summary').click();assert.match(await page.locator('#slide-text').innerText(),/Prova VCER/);assert.match(await page.locator('#slide-text').innerText(),/Nota de prova/);});
- for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await chooseRadio('theme',theme);await scan('generator populated '+theme);}
+ for(const theme of ['light','dark','black','white']){await chooseRadio('ui-theme',theme);await chooseRadio('theme',theme);await scan('generator populated '+theme);}
  await check('PNG and PPTX downloads',async()=>{for(const [sel,signature] of [['#download','89504e470d0a1a0a'],['#download-pptx','504b0304']]){const [dl]=await Promise.all([page.waitForEvent('download'),page.locator(sel).click()]);const bytes=await fs.readFile(await dl.path());assert.ok(bytes.toString('hex',0,signature.length/2)===signature);}});
  for(const width of [390,320]){await page.setViewportSize({width,height:844});await page.locator('[data-workspace-view="tasks"]').click();await scan('generator mobile tasks '+width);await check('mobile tasks '+width,()=>noOverflow());await page.locator('[data-workspace-view="preview"]').click();await page.locator('#slide').waitFor({state:'visible'});await check('mobile preview '+width,()=>noOverflow());await scan('generator mobile preview '+width);}
  for(const width of [320,390,560,700,860,861,1000,1280,1440]){
@@ -44,7 +44,7 @@ try{
  await page.setViewportSize({width:320,height:844});
  await page.goto(new URL('mmmlabel.html',url).href);await scan('guide mobile 320');await check('guide mobile 320',()=>noOverflow());await page.setViewportSize({width:390,height:844});await scan('guide mobile 390');await check('guide mobile 390',()=>noOverflow());
  await page.setViewportSize({width:1280,height:900});
- for(const theme of ['light','dark','black']){await chooseRadio('ui-theme',theme);await scan('guide '+theme);}
+ for(const theme of ['light','dark','black','white']){await chooseRadio('ui-theme',theme);await scan('guide '+theme);}
  await check('guide ZIP download',async()=>{await page.locator('#download-variant').selectOption('color-inverted');const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#download-selection').click()]);const bytes=await fs.readFile(await dl.path());assert.equal(bytes.toString('hex',0,4),'504b0304');});
  await page.goto(new URL('transparencia-projecte.html',url).href);await scan('disclosure');
 }catch(e){report.errors.push(e.stack||e.message);}

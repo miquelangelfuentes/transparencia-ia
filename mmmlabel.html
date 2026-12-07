@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Adaptació al català de mmmlabel.tech (Me & My Machine Labels, Fontys University of Applied Sciences).
      Pàgina informativa complementària del generador de diapositives de transparència d'IA.
-     Comparteix la tipografia Inter (SIL OFL 1.1), les icones MMM incrustades i els temes (Sistema, Fosc, Negre, Clar). -->
+     Comparteix la tipografia Inter (SIL OFL 1.1), les icones MMM incrustades i els temes (Sistema, Fosc, Negre, Clar, Blanc). -->
 <html lang="ca">
 
 <head>
@@ -67,6 +67,22 @@
 
     :root[data-theme="light"] {
       color-scheme: light;
+    }
+
+    :root[data-theme="white"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-raised: #ffffff;
+      --line: #d4d4d4;
+      --line-strong: #737373;
+      --text: #171717;
+      --text-muted: #525252;
+      --text-dim: #525252;
+      --accent: #262626;
+      --accent-hover: #000000;
+      --on-accent: #ffffff;
+      --shadow: rgb(0 0 0 / .14);
     }
 
     :root[data-theme="black"] {
@@ -262,6 +278,7 @@
         <label><input type="radio" name="ui-theme" value="dark">Fosc</label>
         <label><input type="radio" name="ui-theme" value="black">Negre</label>
         <label><input type="radio" name="ui-theme" value="light">Clar</label>
+        <label><input type="radio" name="ui-theme" value="white">Blanc</label>
       </div>
     </div>
   </header>
@@ -425,7 +442,7 @@
     };
 
     const STORAGE_KEY = "transparencia-ia-diapositiva-v1";
-    const VALID_THEMES = new Set(["system", "dark", "black", "light"]);
+    const VALID_THEMES = new Set(["system", "dark", "black", "light", "white"]);
     const radios = document.querySelectorAll('input[name="ui-theme"]');
     const colorSchemeMq = matchMedia("(prefers-color-scheme: light)");
     const isDarkUi = theme => theme === "dark" || theme === "black" || (theme === "system" && !colorSchemeMq.matches);

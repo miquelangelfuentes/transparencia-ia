@@ -22,9 +22,12 @@ for case in data['exports']:
         slides=[f for f in z.namelist() if f.startswith('ppt/slides/slide') and f.endswith('.xml')]
         assert slides
         alt=[]; texts=[]; ratios=[]; titles=[]
-        bg={'light':'edf2f5','dark':'001824','black':'000000'}[case['theme']]
+        bg={'light':'edf2f5','dark':'001824','black':'000000','white':'ffffff'}[case['theme']]
         for f in slides:
             tree=ET.fromstring(z.read(f))
+            if case['theme']=='white':
+                fill=tree.find('./p:cSld/p:bg/p:bgPr/a:solidFill/a:srgbClr',ns)
+                assert (fill is None if case['transparent'] else fill is not None and fill.get('val')=='FFFFFF'), 'Incorrect white slide background'
             shapes=tree.findall('./p:cSld/p:spTree/p:sp',ns)
             title_shapes=[sp for sp in shapes if any(ph.get('type')=='title' for ph in sp.findall('./p:nvSpPr/p:nvPr/p:ph',ns))]
             assert len(title_shapes)==1 and shapes[0] is title_shapes[0], 'Missing title placeholder or reading order'
@@ -56,4 +59,4 @@ for case in data['exports']:
         out.append({'file':case['pptx'],'status':'fail','error':repr(e)})
 (root/'export-validation.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 print(json.dumps(out,ensure_ascii=False,indent=2))
-if len(out)!=6 or any(x['status']=='fail' for x in out): sys.exit(1)
+if len(out)!=8 or any(x['status']=='fail' for x in out): sys.exit(1)
