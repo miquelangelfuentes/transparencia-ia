@@ -357,7 +357,12 @@
         <p id="download-status" role="status" aria-live="polite"></p>
         <p class="download-local-note" id="download-local-note" hidden>En obrir el fitxer HTML directament des del disc, el navegador pot impedir la creació de ZIP. Podeu obrir o desar cada etiqueta individualment o accedir als fitxers de la carpeta mmmlabels.</p>
         <noscript><p>Amb JavaScript desactivat, consulteu <a href="https://github.com/miquelangelfuentes/transparencia-ia/tree/main/mmmlabels">els fitxers originals al repositori</a>.</p></noscript>
-        <p class="download-source">Condicions d'ús: les etiquetes es poden utilitzar gratuïtament en qualsevol context, segons <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">el projecte original</a>. La GPL del codi propi no s'aplica a les imatges.</p>
+        <div id="atribucio-mmm" class="download-source">
+          <h3>Atribució per copiar</h3>
+          <p>Les traduccions al català i els gràfics adaptats es publiquen sota <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>. Podeu compartir-los i adaptar-los amb atribució, i heu d’indicar si hi feu canvis.</p>
+          <blockquote><p><a href="https://mmmlabel.tech/">Me &amp; My Machine (MMM)</a>, de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>.</p></blockquote>
+          <p><a href="mmmlabels/ATRIBUCIO.txt" download>Descarregueu l’atribució en text pla</a>. Els fitxers originals sense modificar mantenen les <a href="https://mmmlabel.tech/">condicions del projecte original</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -420,7 +425,7 @@
     <div class="shell">
       <p>Adaptació al català de <a href="https://mmmlabel.tech/" target="_blank" rel="noopener">Me &amp; My Machine</a>. Generador de diapositives adaptat de <a href="https://learnwithai.org/ai_discloser/" target="_blank" rel="noopener">LearnWithAI.org</a>. Tipografia Inter de Rasmus Andersson (SIL OFL 1.1).</p>
       <a href="index.html">Torneu al generador</a>
-      <div style="flex-basis:100%"><p class="license-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> | <a href="https://github.com/miquelangelfuentes/transparencia-ia" target="_blank" rel="noopener">Codi font</a> | <a href="transparencia-projecte.html">Transparència del projecte</a></p><p class="license-scope">Llicència aplicable al codi propi. Les etiquetes MMM s’adapten i es distribueixen amb permís escrit del 7 de desembre de 2026. La resta de recursos de tercers mantenen les seves condicions originals. La llicència oberta general de les etiquetes adaptades resta pendent de confirmació. <a href="https://github.com/miquelangelfuentes/transparencia-ia/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener">Abast de la llicència</a>.</p></div>
+      <div style="flex-basis:100%"><p class="license-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> | <a href="https://github.com/miquelangelfuentes/transparencia-ia" target="_blank" rel="noopener">Codi font</a> | <a href="transparencia-projecte.html">Transparència del projecte</a></p><p class="license-scope">La GPL v3 s’aplica al codi propi. Les traduccions al català i els gràfics adaptats de MMM es publiquen sota <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>. Els originals sense modificar i la resta de recursos de tercers mantenen les seves condicions. <a href="https://github.com/miquelangelfuentes/transparencia-ia/blob/main/LICENSE-SCOPE.md" target="_blank" rel="noopener">Abast de la llicència</a>.</p></div>
     </div>
   </footer>
 
@@ -574,7 +579,10 @@
             files.push(...batch);
             status.textContent="Preparant la descàrrega ("+files.length+" de "+paths.length+")...";
           }
-          const blob=makeZip(files), url=URL.createObjectURL(blob), a=document.createElement("a");
+          const attribution=await fetch("mmmlabels/ATRIBUCIO.txt",{credentials:"same-origin"});
+          if(!attribution.ok)throw new Error("Fitxer d’atribució no disponible");
+          const archiveFiles=[...files,{name:keepFolders?"mmmlabels/ATRIBUCIO.txt":"ATRIBUCIO.txt",data:new Uint8Array(await attribution.arrayBuffer())}];
+          const blob=makeZip(archiveFiles), url=URL.createObjectURL(blob), a=document.createElement("a");
           a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
           setTimeout(()=>URL.revokeObjectURL(url),60000);
           status.textContent="Fitxer ZIP preparat: "+files.length+" etiquetes.";

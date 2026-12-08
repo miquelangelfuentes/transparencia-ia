@@ -47,10 +47,18 @@ Totes les dades del formulari, la classificació i les preferències es desen ú
 
 ## Crèdits i reutilització
 
+Les traduccions al català i els gràfics adaptats de les etiquetes MMM es publiquen sota la llicència [Creative Commons Reconeixement 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ca), amb el vistiplau per escrit de Rens van der Vorst del 7 de desembre de 2026. La llicència no s’estén als fitxers originals sense modificar ni al codi.
+
+Atribució per copiar:
+
+> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
+
+[Descarregueu l’atribució en text pla](mmmlabels/ATRIBUCIO.txt).
+
 - Generador original: [LearnWithAI.org](https://learnwithai.org/ai_discloser/), iniciativa de la Universitat de Maine.
 - Etiquetes i icones: [Me & My Machine](https://mmmlabel.tech), iniciativa de Fontys University of Applied Sciences, welgeen i technofilosofie.com. El web original indica que es poden utilitzar gratuïtament en qualsevol context. El 7 de desembre de 2026, Rens van der Vorst (technofilosofie.com) va concedir per escrit permís per a la traducció catalana, les variants gràfiques i la seva integració i distribució dins d’aquest projecte educatiu no comercial.
 - Tipografia Inter: Rasmus Andersson, [SIL Open Font License 1.1](https://openfontlicense.org/).
 - Icones d'interfície: [Tabler Icons](https://github.com/tabler/tabler-icons), Paweł Kuna i col·laboradors, [llicència MIT](licenses/Tabler-MIT.txt).
 - Favicon: creació pròpia del responsable de l'adaptació amb IA generativa.
 
-El codi font propi de l'adaptació es publica sota la [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), amb l'abast especificat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). Els recursos de tercers mantenen les seves llicències i condicions. El permís escrit per a les etiquetes MMM no equival a una llicència oberta general: la possibilitat de publicar les traduccions i els recursos gràfics MMM sota CC BY 4.0 encara està pendent de confirmació. Consulteu [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) abans de redistribuir o modificar el conjunt. Pel que fa al generador original, Jon Ippolito ha donat una resposta favorable a la petició de crear una versió en una altra llengua amb citació de l’original ([conversa de LinkedIn](https://lnkd.in/p/d2GgV7fa), 4/12/2026). El permís específic per redistribuir el codi original sota una llicència lliure no consta a la conversa aportada. Les versions anteriors distribuïdes sota MIT conserven els permisos concedits ([avís MIT original](licenses/MIT-previous.txt)).
+El codi font propi de l'adaptació es publica sota la [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), amb l'abast especificat a [LICENSE-SCOPE.md](LICENSE-SCOPE.md). Els recursos de tercers mantenen les seves llicències i condicions. Consulteu [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) abans de redistribuir o modificar el conjunt. Pel que fa al generador original, Jon Ippolito ha donat una resposta favorable a la petició de crear una versió en una altra llengua amb citació de l’original ([conversa de LinkedIn](https://lnkd.in/p/d2GgV7fa), 4/12/2026). El permís específic per redistribuir el codi original sota una llicència lliure no consta a la conversa aportada. Les versions anteriors distribuïdes sota MIT conserven els permisos concedits ([avís MIT original](licenses/MIT-previous.txt)).

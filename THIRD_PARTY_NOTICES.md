@@ -13,8 +13,14 @@
 - Ús: cinc etiquetes en set variants (385 fitxers PNG, SVG i PDF) a [`mmmlabels/`](mmmlabels/), amb subconjunts PNG incrustats al generador i la guia. Inclouen adaptacions gràfiques de les icones i una traducció de l’escala. La variant amb vora grisa és la predeterminada en tema clar i la variant invertida en els temes fosc i negre.
 - Condicions originals: el web indica que les etiquetes es poden utilitzar gratuïtament en qualsevol context. No identifica una llicència estàndard de programari o continguts per als fitxers originals.
 - Permís escrit: El 7 de desembre de 2026, Rens van der Vorst (technofilosofie.com), en resposta a la petició de permisos del responsable de l’adaptació, va concedir per correu electrònic permís escrit per utilitzar les etiquetes MMM de la manera descrita a la petició: traducció i adaptació al català, modificació dels recursos gràfics, integració al generador i distribució dels originals i les variants adaptades en PNG, SVG i PDF al web i al repositori públic, amb finalitat educativa i no comercial. El projecte manté l’atribució a MMM.
-- Llicència i reutilització per tercers: Aquest permís empara l’adaptació i la seva distribució dins l’abast indicat, però no estableix una llicència oberta general per a tercers. La possible aplicació de CC BY 4.0 a les traduccions i els recursos gràfics MMM resta pendent de confirmació expressa dels titulars dels drets; no es concedeix aquesta llicència en aquest moment. La GPL v3 del codi propi no cobreix aquests recursos.
-- Evidència: correu electrònic del 7 de desembre de 2026, aportat pel responsable de l’adaptació. Se’n documenta l’abast sense publicar la correspondència privada.
+- Llicència de l’adaptació: Les traduccions al català i els gràfics adaptats de les etiquetes MMM es publiquen sota la llicència [Creative Commons Reconeixement 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ca), amb el vistiplau per escrit de Rens van der Vorst del 7 de desembre de 2026. La llicència no s’estén als fitxers originals sense modificar ni al codi.
+- Evidència: dos correus del 7 de desembre de 2026. Se’n documenta l’abast sense publicar la correspondència privada.
+
+Atribució per copiar:
+
+> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
+
+Per citar-la fora del web, podeu fer servir el [fitxer de text pla](mmmlabels/ATRIBUCIO.txt). Si feu canvis, indiqueu-los en l’atribució.
 
 ## Inter
 

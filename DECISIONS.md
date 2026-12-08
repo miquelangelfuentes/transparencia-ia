@@ -17,6 +17,7 @@ Nota retrospectiva redactada el 4 de desembre de 2026 i actualitzada el 7 de des
 | Regeneració automatitzada de la variant grisa (`tools/regenerate-gray.py`) | Mantenir sincronitzats els SVG, PNG, PDF i mapes base64 incrustats de la variant pròpia grisa des d'una única font vectorial. |
 | Alternativa textual de cada diapositiva | Fer disponible el contingut del canvas a lectors de pantalla. |
 | GPL limitada al codi propi | No atribuir al projecte drets sobre materials de tercers. |
-| Permís escrit per a l’adaptació MMM (7/12/2026) | Documentar l’autorització de Rens van der Vorst per a la traducció, les variants gràfiques i la distribució dins el projecte; mantenir pendent la confirmació d’una llicència oberta general per a aquests materials. |
+| Permís escrit per a l’adaptació MMM (7/12/2026) | Documentar l’autorització de Rens van der Vorst per a la traducció, les variants gràfiques i la distribució dins el projecte dins l’abast de la petició. |
+| CC BY 4.0 per a l’adaptació MMM (7/12/2026) | Publicar la traducció catalana i els gràfics adaptats amb atribució al projecte original, després del vistiplau de Rens van der Vorst. La llicència del codi i les condicions dels originals es mantenen. |
 
 Consulteu l'historial de commits per als canvis concrets i [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) per als permisos.
