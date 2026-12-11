@@ -1,6 +1,6 @@
 Atribució de les etiquetes MMM adaptades al català
 
-Me & My Machine (MMM), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. CC BY 4.0.
+Me & My Machine (MMM), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica del projecte Transparència en IA. CC BY 4.0.
 
 Projecte original: https://mmmlabel.tech/
 Adaptació catalana: https://miquelangelfuentes.github.io/transparencia-ia/mmmlabel.html#descarregues

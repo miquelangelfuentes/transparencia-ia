@@ -1,6 +1,6 @@
 MIT License (aportacions pròpies / original contributions only)
 
-Copyright (c) 2026 Miquel Àngel Fuentes (miquelangelfuentes)
+Copyright (c) 2026 Col·laboradors del projecte Transparència en IA
 
 This license applies only to original contributions to this Catalan adaptation
 for which the contributor owns the copyright. It does not apply to the

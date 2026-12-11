@@ -4,7 +4,7 @@ Generador de diapositives per explicar com s'ha utilitzat la intel·ligència ar
 
 **[Obriu el generador](https://miquelangelfuentes.github.io/transparencia-ia/)** - **[Més informació sobre les etiquetes MMM](https://miquelangelfuentes.github.io/transparencia-ia/mmmlabel.html)** (traducció al català de `mmmlabel.tech`)
 
-Adaptació catalana: Miquel Àngel Fuentes Arjona. Consulteu la [declaració d’ús d’IA](transparencia-projecte.html), el [registre de decisions](DECISIONS.md) i la [guia de manteniment](CONTRIBUTING.md).
+Consulteu la [declaració d’ús d’IA](transparencia-projecte.html), el [registre de decisions](DECISIONS.md) i la [guia de manteniment](CONTRIBUTING.md).
 
 ## Com funciona
 
@@ -51,7 +51,7 @@ Les traduccions al català i els gràfics adaptats de les etiquetes MMM es publi
 
 Atribució per copiar:
 
-> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
+> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica del projecte Transparència en IA. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
 
 [Descarregueu l’atribució en text pla](mmmlabels/ATRIBUCIO.txt).
 

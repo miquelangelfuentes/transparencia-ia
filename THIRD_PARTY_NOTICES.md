@@ -18,7 +18,7 @@
 
 Atribució per copiar:
 
-> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica de Miquel Àngel Fuentes Arjona. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
+> [Me & My Machine (MMM)](https://mmmlabel.tech/), de Fontys University of Applied Sciences, welgeen i technofilosofie.com. Traducció al català i adaptació gràfica del projecte Transparència en IA. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca).
 
 Per citar-la fora del web, podeu fer servir el [fitxer de text pla](mmmlabels/ATRIBUCIO.txt). Si feu canvis, indiqueu-los en l’atribució.
 
@@ -34,6 +34,7 @@ Les variants en color amb vora negra, blanca, grisa (#505050) i transparent s'ha
 
 ## Altres elements gràfics
 
-- Favicon SVG i PNG: gràfic creat amb IA generativa pel responsable de l’adaptació, Miquel Àngel Fuentes Arjona, segons la seva confirmació directa del 4 de desembre de 2026. És un recurs propi del projecte, no una icona atribuïda a una biblioteca externa. La GPL del codi propi no pressuposa drets d’autoria sobre contingut generat per IA més enllà dels drets que el responsable pugui concedir.
+- Favicon SVG i icona de marca actuals: [Layers de Lucide](https://lucide.dev/icons/layers), amb adaptació cromàtica. Llicència ISC a [LICENSE-LUCIDE.txt](LICENSE-LUCIDE.txt). El PNG antic es conserva com a recurs històric i no es referencia des de les pàgines.
+
 - Quatre pictogrames SVG d’interfície: Tabler Icons (Paweł Kuna i col·laboradors), llicència MIT. Icones [maximize](https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/maximize.svg), [list](https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/list.svg), [photo](https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/photo.svg), [chevron-down](https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/chevron-down.svg). Geometria original incrustada a index.html, amb atributs d’accessibilitat i identificació afegits. Text íntegre de la llicència a [licenses/Tabler-MIT.txt](licenses/Tabler-MIT.txt) i al mateix HTML.
 - Diapositiva d’exemple: composició del projecte que incorpora les etiquetes MMM; se’n conserva el crèdit.

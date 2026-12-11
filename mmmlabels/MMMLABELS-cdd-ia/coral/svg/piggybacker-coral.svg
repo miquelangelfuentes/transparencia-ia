@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
-<!-- Me &amp; My Machine; traducció i adaptació gràfica Miquel Àngel Fuentes Arjona, CC BY 4.0; variant CDD-IA coral. -->
+<!-- Me &amp; My Machine; traducció i adaptació gràfica del projecte Transparència en IA, CC BY 4.0; variant CDD-IA coral. -->
 <defs><clipPath id="quadrants"><path d="M58.77 0 L5.44 0 C2.5 0 0.11 2.38 0.11 5.33 L0.11 58.68 C0.11 61.63 2.5 64.01 5.44 64.01 L58.77 64.01 C61.71 64.01 64.1 61.62 64.1 58.68 L64.1 5.33 C64.1 2.38 61.71 0 58.77 0 Z"/>
 <path d="M58.61 63.97 L5.28 63.97 C2.33 63.97 -0.05 66.36 -0.05 69.3 L-0.05 122.65 C-0.05 125.6 2.34 127.98 5.28 127.98 L58.61 127.98 C61.55 127.98 63.94 125.59 63.94 122.65 L63.94 69.3 C63.94 66.35 61.55 63.97 58.61 63.97 Z"/>
 <path d="M69.28 127.99 L122.61 127.99 C125.56 127.99 127.94 125.6 127.94 122.66 L127.94 69.31 C127.94 66.36 125.55 63.98 122.61 63.98 L69.28 63.98 C66.34 63.98 63.95 66.37 63.95 69.31 L63.95 122.66 C63.95 125.61 66.34 127.99 69.28 127.99 Z"/>
