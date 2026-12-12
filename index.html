@@ -2756,7 +2756,7 @@ SOFTWARE.
       if (L.markedCount === 0) {
         if (L.confirm) {
           const size = 200;
-          picBox({ rId: "rId2", name: L.humanLabel.name, title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM «${L.humanLabel.name}» (nivell 0): ${L.humanLabel.desc}`, x: L.W / 2 - size / 2, y: L.midY - size / 2 - 40, size });
+          picBox({ rId: "rId2", name: L.humanLabel.name, title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM "${L.humanLabel.name}" (nivell 0): ${L.humanLabel.desc}`, x: L.W / 2 - size / 2, y: L.midY - size / 2 - 40, size });
           txBox({
             name: "Sense IA", x: L.M, y: L.midY + size / 2 + 40 - 48, w: L.contentW, h: 72, align: "ctr",
             paragraphs: [{ text: L.humanLabel.name, size: 52, bold: true, color: L.C.labels[0] }],
@@ -2783,7 +2783,7 @@ SOFTWARE.
         });
 
         for (const col of L.columns) {
-          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, title: `Etiqueta MMM (nivell ${col.level}): ${col.labelName}`, descr: `Icona de l'etiqueta MMM «${col.labelName}» (nivell ${col.level}): ${col.desc}`, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
+          picBox({ rId: `rId${col.level + 2}`, name: col.labelName, title: `Etiqueta MMM (nivell ${col.level}): ${col.labelName}`, descr: `Icona de l'etiqueta MMM "${col.labelName}" (nivell ${col.level}): ${col.desc}`, x: col.x, y: L.top, size: L.iconSize, alpha: col.empty ? 0.35 : 1 });
           paraBox("Etiqueta " + col.level, col.labelName, col.wrappedLabel.length, col.x, L.labelStartY, L.colW, L.labelFont, L.labelLineH, L.C.labels[col.level], true, col.alpha);
           if (L.showDescriptions) {
             paraBox("Descripció " + col.level, col.desc, col.wrappedDesc.length, col.x, L.descStartY, L.colW, L.descFont, L.descLineH, L.C.secondaryText, false, col.alpha);
@@ -2802,7 +2802,7 @@ SOFTWARE.
 
       // Peu sense IA i crèdits
       if (L.showHumanLine) {
-        picBox({ rId: "rId2", name: "Icona Sense IA", title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM «${L.humanLabel.name}» (nivell 0): ${L.humanLabel.desc}`, x: L.M, y: L.humanLineY - 38, size: 48 });
+        picBox({ rId: "rId2", name: "Icona Sense IA", title: `Etiqueta MMM (nivell 0): ${L.humanLabel.name}`, descr: `Icona de l'etiqueta MMM "${L.humanLabel.name}" (nivell 0): ${L.humanLabel.desc}`, x: L.M, y: L.humanLineY - 38, size: 48 });
         txBox({
           name: "Text Sense IA", x: L.M + 80, y: L.humanLineY - Math.round(30 * 0.92), w: L.contentW - 80, h: 48,
           paragraphs: [{ text: L.humanText, size: 30, bold: false, color: L.C.text }],
